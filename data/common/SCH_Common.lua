@@ -100,11 +100,11 @@ sets.precast.FC = {
 
 sets.precast.FC.DT = set_combine(sets.precast.FC, {})
 
-sets.precast.FC.Arts = set_combine{sets.precast.FC, {}}
+sets.precast.FC.Arts = set_combine(sets.precast.FC, {})
 sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {})
 sets.precast.FC['Elemental Magic'] = set_combine(sets.precast.FC, {left_ring="Kishar Ring", back=gear.jse_mab_back,})
 
-sets.precast.FC.Arts.DT = set_combine{sets.precast.FC.DT, {}}
+sets.precast.FC.Arts.DT = set_combine(sets.precast.FC.DT, {})
 sets.precast.FC['Enhancing Magic'].DT = set_combine(sets.precast.FC.DT, {})
 sets.precast.FC['Elemental Magic'].DT = set_combine(sets.precast.FC.DT, {left_ring="Kishar Ring", back=gear.jse_mab_back,})
 
@@ -254,15 +254,13 @@ sets.midcast.Shell = set_combine(sets.midcast['Enhancing Magic'], {})
 sets.midcast.Shellra = sets.midcast.Shell
 
 --MEVA sets
-sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'].DT, {neck="Nodens Gorget",waist="Siegel Sash",})
-sets.midcast.Refresh = set_combine(sets.midcast['Enhancing Magic'].DT, {head="Amalric Coif +1"})
-sets.midcast.Aquaveil = set_combine(sets.midcast['Enhancing Magic'].DT, {main="Vadose Rod",sub="Ammurapi Shield",head="Amalric Coif +1",hands="Regal Cuffs"})
-sets.midcast.BarElement = set_combine(sets.precast.FC['Enhancing Magic'].DT, {})
-sets.midcast.Storm = set_combine(sets.midcast['Enhancing Magic'].DT, {}) -- feet="Peda. Loafers +1"
-sets.midcast.Protect = set_combine(sets.midcast['Enhancing Magic'].DT, {})
-sets.midcast.Protectra = sets.midcast.Protect
-sets.midcast.Shell = set_combine(sets.midcast['Enhancing Magic'].DT, {})
-sets.midcast.Shellra = sets.midcast.Shell
+sets.midcast.Stoneskin.DT = set_combine(sets.midcast['Enhancing Magic'].DT, {neck="Nodens Gorget",waist="Siegel Sash",})
+sets.midcast.Refresh.DT = set_combine(sets.midcast['Enhancing Magic'].DT, {head="Amalric Coif +1"})
+sets.midcast.Aquaveil.DT = set_combine(sets.midcast['Enhancing Magic'].DT, {main="Vadose Rod",sub="Ammurapi Shield",head="Amalric Coif +1",hands="Regal Cuffs"})
+sets.midcast.BarElement.DT = set_combine(sets.precast.FC['Enhancing Magic'].DT, {})
+sets.midcast.Storm.DT = set_combine(sets.midcast['Enhancing Magic'].DT, {}) -- feet="Peda. Loafers +1"
+sets.midcast.Protect.DT = set_combine(sets.midcast['Enhancing Magic'].DT, {}) -- Protectra shares this table
+sets.midcast.Shell.DT = set_combine(sets.midcast['Enhancing Magic'].DT, {}) -- Shellra shares this table
 
 
 -- Custom spell classes

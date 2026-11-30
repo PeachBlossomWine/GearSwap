@@ -349,7 +349,7 @@ sets.midcast.LightWeatherCure = {
     back="Solemnity Cape",
 }
 
-sets.midcast.LightDayCure = set_combine(sets.midcast.LightWeatherCuree, {})
+sets.midcast.LightDayCure = set_combine(sets.midcast.LightWeatherCure, {})
 	
 sets.midcast.Cursna =  set_combine(sets.midcast.Cure, {neck="Debilis Medallion",left_ring="Haoma's Ring",right_ring="Menelaus's Ring"})
 sets.midcast.StatusRemoval = set_combine(sets.midcast.FastRecast, {})

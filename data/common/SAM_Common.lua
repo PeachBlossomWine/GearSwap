@@ -65,7 +65,7 @@ sets.weapons.Kusanagi = {main="Kusanagi",sub="Utu Grip"}
 sets.weapons.Masamune = {main="Masamune",sub="Utu Grip"}
 sets.weapons.Dojikiri = {main="Dojikiri Yasutsuna",sub="Utu Grip"}
 sets.weapons.ShiningOne = {main="Shining One",sub="Utu Grip"}
-sets.weapons.Norifusa = {main="Norifusa +1",sub=="Utu Grip"}
+sets.weapons.Norifusa = {main="Norifusa +1",sub="Utu Grip"}
 sets.weapons.Yoichinoyumi = {main="Kustawi +1",sub=empty, range="Yoichinoyumi", ammo="Yoichi's Arrow"}
 
 -- Precast Sets
@@ -404,4 +404,4 @@ sets.buff.Sekkanoki = {hands=gear.jse_empy_hands}
 sets.buff.Sengikori = {feet=gear.jse_empy_feet}
 sets.buff['Meikyo Shisui'] = {}
 
-sets.buff.Sleep = set_combine(sets.buff.Sleep, {neck="Vim Torque +1"})
+sets.buff.Sleep = {neck="Vim Torque +1"}

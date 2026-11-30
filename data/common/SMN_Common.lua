@@ -218,7 +218,7 @@ sets.midcast['Bio II'] = set_combine(sets.midcast['Enfeebling Magic'], sets.Trea
 sets.midcast.Impact = set_combine(sets.midcast['Enfeebling Magic'], {head=empty, body=gear.impact_body})
 sets.midcast.Impact.OccultAcumen = set_combine(sets.midcast.Impact, {})
 
-sets.midcast['Dispelga'] = set_combine(sets.midcast['Enfeebling Magic'].Resistant, {main="Daybreak"})
+sets.midcast['Dispelga'] = set_combine(sets.midcast['Enfeebling Magic'], {main="Daybreak"})
 
 sets.midcast['Divine Magic'] = set_combine(sets.midcast['Elemental Magic'], {})
 

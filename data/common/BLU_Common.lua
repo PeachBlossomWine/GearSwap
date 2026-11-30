@@ -365,7 +365,7 @@ sets.midcast['Enhancing Magic'] = {
 sets.midcast.Refresh = set_combine(sets.midcast['Enhancing Magic'], {head="Amalric Coif +1"})
 sets.midcast.Aquaveil = set_combine(sets.midcast['Enhancing Magic'], {head="Amalric Coif +1",hands="Regal Cuffs"})
 sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], {waist="Siegel Sash"})
-sets.midcast.BarElement = set_combine(sets.precast.FC['Enhancing Magic'], {})
+sets.midcast.BarElement = set_combine(sets.midcast['Enhancing Magic'], {})
 
 sets.midcast.Protect = set_combine(sets.midcast['Enhancing Magic'], {})
 sets.midcast.Protectra = set_combine(sets.midcast['Enhancing Magic'], {})

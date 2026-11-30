@@ -22,7 +22,7 @@ else
 	gear.jse_empy_feet = "Skulker's Poulaines +1"
 end
 
-sets.TreasureHunter = set_combine(sets.TreasureHunterTHF, {hands="Plunderer's Armlets +3", waist="Chaac Belt", feet=gear.jse_empy_feet})
+sets.TreasureHunter = set_combine(sets.TreasureHunter, {hands="Plunderer's Armlets +3", waist="Chaac Belt", feet=gear.jse_empy_feet})
 sets.Kiting = {feet="Jute Boots +1"}
 
 sets.buff.Doom = set_combine(sets.buff.Doom, {})

@@ -544,7 +544,7 @@ function set_elemental_obi_cape_ring(spell, spellMap)
 			equip({waist="Orpheus's Sash"})
 		end
 	
-		if spell.element == world.day_element and spell.english ~= 'Impact' and not spell.skill == 'Divine Magic' and item_available("Zodiac Ring") then
+		if spell.element == world.day_element and spell.english ~= 'Impact' and spell.skill ~= 'Divine Magic' and item_available("Zodiac Ring") then
 			gear.ElementalRing.name = "Zodiac Ring"
 		else
 			gear.ElementalRing.name = gear.default.obi_ring

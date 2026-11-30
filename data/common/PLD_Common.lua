@@ -537,7 +537,7 @@ sets.engaged.DTLite = {
 }
 	
 sets.engaged.Reraise = set_combine(sets.engaged.Tank, sets.Reraise)
-sets.engaged.Acc.Reraise = set_combine(sets.engaged.Acc.Tank, sets.Reraise)
+sets.engaged.Acc.Reraise = set_combine(sets.engaged.Tank, sets.Reraise)
 	
 --------------------------------------
 -- Custom buff sets

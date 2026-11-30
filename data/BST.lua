@@ -473,6 +473,7 @@ function job_aftercast(spell, spellMap, eventArgs)
         -- If Pet TP, before bonuses, is less than a certain value then equip Nukumi Manoplas +1
 		
         if tp_based_ready_moves:contains(spell.english) then
+			local PetJob = pet_info[state.JugMode.value] and pet_info[state.JugMode.value]:match('(%a+)%s*$')
 			if pet.tp < 1900 or (PetJob ~= 'Warrior' and pet.tp < 2400) then
 				equip(sets.midcast.Pet.TPBonus)
 			end

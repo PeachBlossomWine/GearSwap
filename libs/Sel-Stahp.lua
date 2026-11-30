@@ -315,7 +315,7 @@ function check_reaction(act)
 						windower.chat.input('/pet "Shock Squall" <t>') return
 					elseif (player.main_job == 'SAM') and player.merits.blade_bash and abil_recasts[137] < latency then
 						windower.chat.input('/ja "Blade Bash" <t>') return
-					elseif not player.status == 'Engaged' then
+					elseif player.status ~= 'Engaged' then
 					
 					elseif (player.main_job == 'DNC' or player.sub_job == 'DNC') and abil_recasts[221] < latency then
 						windower.chat.input('/ja "Violent Flourish" <t>') return

@@ -109,7 +109,7 @@ sets.precast.CorsairShot = {
 }
 	
 sets.precast.CorsairShot.Damage = sets.precast.CorsairShot
-sets.precast.CorsairShot.Resistant = set_combine({sets.precast.CorsairShot, feet=gear.jse_empy_feet,})
+sets.precast.CorsairShot.Resistant = set_combine(sets.precast.CorsairShot, {feet=gear.jse_empy_feet,})
 
 sets.precast.CorsairShot['Light Shot'] = {
 	ammo=gear.QDbullet,

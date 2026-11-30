@@ -252,7 +252,6 @@ sets.Kiting = {feet="Hermes' Sandals"}
 -- Normal melee group
 sets.engaged = {
 	head="Malignance Chapeau",
-	hands="Mpaca's Gloves",	
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Mpaca's Boots",

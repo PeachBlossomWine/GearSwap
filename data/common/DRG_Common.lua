@@ -322,7 +322,7 @@ sets.engaged.DT = {
 	back=gear.jse_da_back,		
 }
 
-sets.engaged.DT.DW = {
+sets.engaged.DW.DT = {
 	ammo="Aurgelmir Orb +1",
     head="Flam. Zucchetto +2",
     neck="Vim Torque +1",

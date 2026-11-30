@@ -136,6 +136,9 @@ sets.weapons.Tishtrya = {main="Tishtrya",sub="Genmei Shield"}
 sets.weapons.Maxentius = {main="Maxentius",sub="Genmei Shield"}
 sets.weapons.LorgMor = {main="Lorg Mor",sub="Genmei Shield"}
 sets.weapons.DualWeapons = {main="Tishtrya",sub="Daybreak"}
+sets.weapons.DualYag = {main="Yagrush",sub="Daybreak"}
+sets.weapons.DualTish = {main="Tishtrya",sub="Daybreak"}
+sets.weapons.DualMaxen = {main="Maxentius",sub="Daybreak"}
 sets.weapons.Blue = {main="Maxentius",sub="Genmei Shield"}
 
 sets.buff.Sublimation = {waist="Embla Sash"}
@@ -667,6 +670,7 @@ sets.midcast['Enfeebling Magic'].Resistant = set_combine(sets.midcast['Enfeeblin
 	waist="Luminary Sash",
 })
 sets.midcast['Enfeebling Magic'].Duration = set_combine(sets.midcast['Enfeebling Magic'], {ring1="Kishar Ring",})
+sets.midcast['Enfeebling Magic'].DT = set_combine(sets.midcast['Enfeebling Magic'], {})
 
 sets.midcast.Silence = sets.midcast['Enfeebling Magic'].Resistant
 
