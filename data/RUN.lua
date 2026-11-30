@@ -210,7 +210,9 @@ function job_aftercast(spell)
 	elseif spell.english == 'Freezebite' and not spell.interrupted then
 		windower.send_command:schedule(1.2, 'mc autosc Freezebite')
 	elseif spell.english == 'Frostbite' and not spell.interrupted then
-		windower.send_command:schedule(1.2, 'mc autosc Frostbite')
+		windower.send_command:schedule(1.2, 'mc autosc Frostbite')	
+	elseif spell.english == 'Flash Nova' and not spell.interrupted then
+		windower.send_command:schedule(1.2, 'mc autosc FlashNova')
 	elseif spell.english == 'Upheaval' and not spell.interrupted then
 		windower.send_command:schedule(1.2, 'mc autosc Upheaval')
 		windower.chat.input('/p '..str_using..' '..auto_translate('Upheaval')..' -<t>-')

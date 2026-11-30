@@ -156,7 +156,7 @@ sets.idle = {
 	body="Gleti's Cuirass",
 	hands="Gleti's Gauntlets",
 	legs="Malignance Tights",
-	feet="Malignance Boots",
+	feet="Pillager's Poulaines +3",
 	neck="Sanctity Necklace",
 	waist=gear.dt_waist,
 	left_ear="Infused Earring",
@@ -169,7 +169,7 @@ sets.idle = {
 sets.idle.DT = set_combine(sets.idle, {
 	head="Null Masque",
 	legs="Nyame Flanchard",
-	feet="Nyame Sollerets",
+	feet="Pillager's Poulaines +3",
 	neck="Loricate Torque +1",
 })
 
@@ -178,7 +178,7 @@ sets.idle.Town = set_combine(sets.idle, {
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet="Nyame Sollerets",
+	feet="Pillager's Poulaines +3",
 })
 
 sets.DayIdle = {}

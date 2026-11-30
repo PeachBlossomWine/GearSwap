@@ -382,11 +382,15 @@ local function monitor_target(id, data, modified, injected, blocked)
     if (id == 0xe) and target then
         local p = packets.parse('incoming', data)
         if (p.NPC == target) and ((p.Mask % 8) > 3) then
+            -- Only clear if HP% is 0 AND the mob is gone from the world
             if not (p['HP %'] > 0) then
-                target = nil
-                pending = nil
-                completion = false
-                queue:clear()
+                local mob = windower.ffxi.get_mob_by_id(target)
+                if not mob or not mob.valid_target then
+                    target = nil
+                    pending = nil
+                    completion = false
+                    queue:clear()
+                end
             end
         end
     end

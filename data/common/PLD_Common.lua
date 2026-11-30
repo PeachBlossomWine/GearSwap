@@ -1,10 +1,10 @@
 
 autows_list = {['Aegis']='Atonement',['Duban']='Atonement',['Srivatsa']='Atonement',['Excalibur']='Knights of Round',['Sakpata']='Savage Blade',['Naegling']='Savage Blade',}
 
---sets.weapons.Ochain = {main="Burtgang", sub="Ochain"}
-sets.weapons.Aegis = {main="Burtgang", sub="Aegis"}
-sets.weapons.Duban = {main="Burtgang", sub="Duban"}
-sets.weapons.Srivatsa = {main="Burtgang", sub="Srivatsa"}
+--sets.weapons.Ochain = {main="Excalibur", sub="Ochain"}
+sets.weapons.Aegis = {main="Excalibur", sub="Aegis"}
+sets.weapons.Duban = {main="Excalibur", sub="Duban"}
+sets.weapons.Srivatsa = {main="Excalibur", sub="Genesis Shield"}
 sets.weapons.Excalibur = {main="Excalibur", sub="Aegis"}
 sets.weapons.ExcalDuban = {main="Excalibur", sub="Duban"}
 sets.weapons.Sakpata = {main="Sakpata's Sword",sub="Duban"}
@@ -31,13 +31,6 @@ if item_available("Crepuscular Mail") then
 	gear.idle_refresh_body = "Crepuscular Mail"
 else
 	gear.idle_refresh_body = "Sakpata's Plate"
-end
-
---Relic
-if item_available("Cab. Coronet +4") then
-	gear.jse_relic_head = "Cab. Coronet +4"
-else
-	gear.jse_relic_head = "Cab. Coronet +3"
 end
 
 --------------------------------------
@@ -83,14 +76,14 @@ sets.Enmity.SIRD = {																						-- SIRD	/	PDT	/ Enmity
 }
 	
 -- Precast sets to enhance JAs
-sets.precast.JA['Invincible'] = set_combine(sets.Enmity,{legs={name="Cab. Breeches +2",priority=52}, left_ear={name="Tuisto Earring",priority=150},})
-sets.precast.JA['Holy Circle'] = set_combine(sets.Enmity,{feet="Rev. Leggings +1"})
-sets.precast.JA['Sentinel'] = set_combine(sets.Enmity,{feet="Cab. Leggings +3", left_ear={name="Tuisto Earring",priority=150},})
-sets.precast.JA['Rampart'] = set_combine(sets.Enmity,{head={name=gear.jse_relic_head,priority=96}, left_ear={name="Tuisto Earring",priority=150},})
-sets.precast.JA['Fealty'] = set_combine(sets.Enmity,{body={name="Cab. Surcoat +2",priority=118}, left_ear={name="Tuisto Earring",priority=150},})
+sets.precast.JA['Invincible'] = set_combine(sets.Enmity,{legs={name="Cab. Breeches +4",priority=52}, left_ear={name="Tuisto Earring",priority=150},})
+sets.precast.JA['Holy Circle'] = set_combine(sets.Enmity,{feet="Rev. Leggings +4"})
+sets.precast.JA['Sentinel'] = set_combine(sets.Enmity,{feet="Cab. Leggings +4", left_ear={name="Tuisto Earring",priority=150},})
+sets.precast.JA['Rampart'] = set_combine(sets.Enmity,{head={name="Cab. Coronet +4",priority=96}, left_ear={name="Tuisto Earring",priority=150},})
+sets.precast.JA['Fealty'] = set_combine(sets.Enmity,{body={name="Cab. Surcoat +4",priority=118}, left_ear={name="Tuisto Earring",priority=150},})
 sets.precast.JA['Divine Emblem'] = set_combine(sets.Enmity,{feet={name="Chev. Sabatons +3",priority=22}, left_ear={name="Tuisto Earring",priority=150},})
-sets.precast.JA['Cover'] = set_combine(sets.Enmity, {body={name="Cab. Surcoat +2",priority=118}, left_ear={name="Tuisto Earring",priority=150},}) 	-- head="Rev. Coronet +1", 
-sets.precast.JA['Shield Bash'] = set_combine(sets.Enmity, {hands="Cab. Gauntlets +3",})
+sets.precast.JA['Cover'] = set_combine(sets.Enmity, {body={name="Cab. Surcoat +4",priority=118}, left_ear={name="Tuisto Earring",priority=150},}) 	-- head="Rev. Coronet +1", 
+sets.precast.JA['Shield Bash'] = set_combine(sets.Enmity, {hands="Cab. Gauntlets +4",})
 sets.precast.JA['Palisade'] = set_combine(sets.Enmity, {})
 sets.precast.JA['Intervene'] = set_combine(sets.Enmity, {})
 
@@ -99,7 +92,7 @@ sets.precast.JA['Chivalry'] = {
 	ammo="Hydrocera",
 	head={name="Hjarrandi Helm",priority=114},
 	body={name="Nyame Mail",priority=136},
-	hands={name="Cab. Gauntlets +3",priority=124},
+	hands={name="Cab. Gauntlets +4",priority=124},
 	legs={name="Nyame Flanchard",priority=114},
 	feet={name="Nyame Sollerets",priority=68},
 	neck={name="Unmoving Collar +1", priority=200},			-- For HP
@@ -132,7 +125,7 @@ sets.precast.JA['Animated Flourish'] = set_combine(sets.Enmity, {})
 sets.precast.FC = {
 	ammo="Sapience Orb",																		-- 2%
 	head={name="Carmine Mask +1",priority=38},													-- 14%
-	body={name="Rev. Surcoat +3",priority=254},													-- 10%
+	body={name="Rev. Surcoat +4",priority=254},													-- 10%
 	hands={name="Leyline Gloves",priority=5},													-- 8%
 	legs={name="Enif Cosciales",priority=45},													-- 8%
 	feet={name="Chev. Sabatons +3",priority=42},												-- 13%
@@ -350,19 +343,21 @@ sets.midcast['Protect V'].SIRD = set_combine(sets.midcast['Enhancing Magic'], {m
 sets.midcast.Shell = set_combine(sets.midcast['Enhancing Magic'], {})
 sets.midcast.Shell.SIRD = set_combine(sets.midcast['Enhancing Magic'], {})
 
+-- 430 Skill -> -32
+-- Next tiers are at 443/472/500
 sets.midcast.Phalanx = {
 	ammo="Staunch Tathlum +1",																				-- 11	/	3	/
 	head={name="Souveran Schaller +1",priority=280},														-- 20			/	9
 --	body={name="Shab. Cuirass +1",priority=115},															--		/	10	/	20
-	body=gear.valorous_phalanx_body,
+	body="Sworn Platemail",																					-- 6 Phalanx
 	hands={name="Souv. Handsch. +1",priority=239},															-- 10
 	legs={name="Sakpata's Cuisses", priority=114},
 	feet={name="Souveran Schuhs +1",priority=227},
-	neck="Incanter's Torque",																				-- 15	/		/	15
+	neck="Hoxne Torque",																				-- 15	/		/	15
 	waist="Audumbla Sash",																					-- 10	/	4
 	left_ear={name="Tuisto Earring",priority=500},
 	right_ear={name="Odnowa Earring +1",priority=500},														--		/	3
-	left_ring="Defending Ring",																				--		/	5
+	left_ring="Murky Ring",																				--		/	5
 	right_ring={name="Gelatinous Ring +1",priority=500},													-- 		/	7	/	
 	back=gear.phalanx_jse_back,	
 }
@@ -549,4 +544,4 @@ sets.engaged.Acc.Reraise = set_combine(sets.engaged.Acc.Tank, sets.Reraise)
 --------------------------------------
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
 sets.buff.Sleep = set_combine(sets.buff.Sleep, {main="Caliburnus"})
-sets.buff.Cover = {body="Cab. Surcoat +2"}
+sets.buff.Cover = {body="Cab. Surcoat +4"}

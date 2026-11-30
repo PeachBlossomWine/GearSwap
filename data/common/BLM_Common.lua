@@ -15,7 +15,7 @@ end
 sets.weapons.Khatvanga = {main="Khatvanga",sub="Khonsu"}
 sets.weapons.Marin = {main="Marin Staff +1",sub="Khonsu"}
 sets.weapons.Xoanon = {main="Xoanon",sub="Khonsu"}
-sets.weapons.Opashoro = {main="Opashoro",sub="Khonsu"}
+sets.weapons.Opashoro = {main="Opashoro",sub="Enki Strap"}
 
 
 sets.buff.Sublimation = {waist="Embla Sash"}
@@ -84,20 +84,22 @@ sets.precast.WS = {
 	back=gear.dt_moon_back,
 }
 
+-- ~575MP at 1k TP?
+-- WAS 382MP at 1k TP
 sets.precast.WS['Myrkr'] = {
-	ammo=gear.dt_ammo,
-	head="Nyame Helm",
-	body="Nyame Mail",
-	hands="Nyame Gauntlets",
-	legs="Nyame Flanchard",
-	feet="Nyame Sollerets",
+	ammo="Ghastly Tathlum +1",			-- Strobilus 45MP
+	head="Amalric Coif +1",
+	body="Amalric Doublet +1",
+	hands="Spae. Gloves +3",
+	legs="Wicce Chausses +3", -- Amalric Slops +1 are 185
+	feet="Almaric Nails +1", -- Psycloth Boots are 124
 	neck="Fotia Gorget",
-	waist="Fotia Belt",
-	left_ear="Ishvara Earring",
+	waist="Shinjutsu-no-Obi +1",
+	left_ear="Etiolation Earring",
 	right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
-	left_ring="Vertigo Ring",
-	right_ring="Rufescent Ring",
-	back=gear.jse_mab_back,
+	left_ring="Mephitas's Ring",
+	right_ring="Mephitas's Ring +1",
+	back="Bane Cape", --Ambu cap has 80
 }
 	
 sets.MaxTPMyrkr = {}
@@ -117,13 +119,13 @@ sets.MagicBurst = {
 	body="Wicce Coat +3",				-- 	 / 5 II
 	hands="Agwu's Gages",				-- 8 / 5 II
 	legs="Wicce Chausses +3",			-- 15
-	feet="Wicce Sabots +3",
+	feet="Indom. Sabots",
 	neck=gear.blm_jse_neck,				-- 10/8
     waist="Sacro Cord",
-	left_ear="Regal Earring",
+	left_ear="Hoxne Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Medada's Ring",
-	right_ring="Freke Ring",
+	left_ring="Metamorph Ring +1",
+	right_ring="Medada's Ring",
 	back=gear.jse_mab_back,				-- 5													
 }
 

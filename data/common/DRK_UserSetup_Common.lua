@@ -1,10 +1,10 @@
-state.OffenseMode:options('Normal')
-state.WeaponskillMode:options('Normal','Enmity','SubtleBlow')
-state.HybridMode:options('DT','Normal','SubtleBlow')
+state.OffenseMode:options('Normal','MaxHP')
+state.WeaponskillMode:options('Normal','Enmity','SubtleBlow','MaxHP')
+state.HybridMode:options('DT','Normal','SubtleBlow','MaxHP')
 state.PhysicalDefenseMode:options('PDT')
 state.MagicalDefenseMode:options('MDT')
 state.ResistDefenseMode:options('MEVA')
-state.IdleMode:options('Normal')
+state.IdleMode:options('Normal','MaxHP')
 state.Weapons:options('Caladbolg','Liberator','Apocalypse','Anguta','Foenaria','Helheim','Loxotic','Lycurgos','Naegling','None')
 state.ExtraMeleeMode = M{['description']='Extra Melee Mode','None'}
 state.Passive = M{['description'] = 'Passive Mode','None'}

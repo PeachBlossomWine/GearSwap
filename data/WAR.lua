@@ -232,6 +232,14 @@ function job_precast(spell, spellMap, eventArgs)
 			windower.send_command('gs c autows '..autowstwo)
 		end
 	end
+	
+	if spell.type == 'WeaponSkill' and spell.name == 'Shell Crusher' then
+		windower.chat.input('//timers c DefDown 540')
+		add_to_chat(123,'Adding Defense Down Timer')
+		windower.send_command('gs c set weapons Naegling')
+	end			
+		
+	
 end
 
 -- Modify the default melee set after it was constructed.

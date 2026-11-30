@@ -1,3 +1,13 @@
+if item_available("Andartia's Mantle") then
+    gear.jse_dex_back = {name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Weapon skill damage +10%','DEX+10','Phys. dmg. taken-10%',}}
+    gear.jse_da_back = {name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Accuracy+10','Phys. dmg. taken-10%',}}
+    gear.jse_str_back = {name="Andartia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%','STR+10','Phys. dmg. taken-10%',}}
+else
+    gear.jse_dex_back = "Alabaster Mantle"
+    gear.jse_da_back = "Null Shawl"
+    gear.jse_str_back = "Alabaster Mantle"
+end
+
 if item_available("Hattori Earring +2") then
 	gear.empy_earring = "Hattori Earring +2"
 elseif item_available("Hattori Earring +1") then

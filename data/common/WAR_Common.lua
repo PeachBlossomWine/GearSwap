@@ -22,6 +22,14 @@ else
 	gear.jse_empy_body = "Boii Lorica +1"
 end
 
+if item_available("Boii Mufflers +3") then
+	gear.jse_empy_hands = "Boii Mufflers +3"
+elseif item_available("Boii Mufflers +2") then
+	gear.jse_empy_hands = "Boii Mufflers +2"
+else
+	gear.jse_empy_hands = "Boii Mufflers +1"
+end
+
 if item_available("Boii Cuisses +3") then
 	gear.jse_empy_legs = "Boii Cuisses +3"
 elseif item_available("Boii Cuisses +2") then
@@ -30,7 +38,7 @@ else
 	gear.jse_empy_legs = "Boii Cuisses +1"
 end
 
-autows_list = {['Chango']='Upheaval',['Nandaka']='Resolution',['ShiningOne']='Impulse Drive',['Drepanum']='Spiral Hell',['Laphria']='Disaster',['Helheim']='Fimbulvetr',['Loxotic']='Judgment',['Dolichenus']='Decimation',['Naegling']='Savage Blade'}
+autows_list = {['Chango']='Upheaval',['Nandaka']='Resolution',['ShiningOne']='Impulse Drive',['Drepanum']='Spiral Hell',['Laphria']='Disaster',['Helheim']='Fimbulvetr',['Loxotic']='Judgment',['Dolichenus']='Decimation',['Naegling']='Savage Blade',['Ikenga']='Calamity',['Xoanon']='Shell Crusher'}
 
 -- Precast Sets
 sets.Enmity = {}
@@ -45,6 +53,8 @@ sets.weapons.Helheim = {main="Helheim",sub="Utu Grip"}
 sets.weapons.Dolichenus = {main="Dolichenus",sub="Blurred Shield +1"}
 sets.weapons.Naegling = {main="Naegling",sub="Blurred Shield +1"}
 sets.weapons.Loxotic = {main="Loxotic Mace +1",sub="Blurred Shield +1"}
+sets.weapons.Ikenga = {main="Ikenga's Axe",sub="Blurred Shield +1"}
+sets.weapons.Xoanon = {main="Xoanon",sub="Khonsu"}
 
 -- Proc sets
 sets.weapons.ProcKatana = {main="Trainee Burin",sub="Qutrub Knife"}
@@ -59,15 +69,15 @@ sets.weapons.ProcStaff = {main="Sophistry",sub="Utu Grip"}
 
 -- Precast sets to enhance JAs
 sets.precast.JA['Berserk'] = {back="Cichol's Mantle", body="Pummeler's Lorica +3", feet="Agoge Calligae +3"}
-sets.precast.JA['Aggressor'] = {head="Pumm. Mask +1", body="Agoge Lorica +3"}
-sets.precast.JA['Warcry'] = {head="Agoge Mask +3"}
-sets.precast.JA['Defender'] = {}
-sets.precast.JA['Mighty Strikes'] = {}
+sets.precast.JA['Aggressor'] = {head="Pummeler's Mask +3", body="Agoge Lorica +3"}
+sets.precast.JA['Warcry'] = {head="Agoge Mask +4"}
+sets.precast.JA['Defender'] = {hands="Agoge Mufflers +3"}
+sets.precast.JA['Mighty Strikes'] = {hands="Agoge Mufflers +3"}
 sets.precast.JA["Warrior's Charge"] = {}
 sets.precast.JA['Tomahawk'] = {ammo="Thr. Tomahawk", feet="Agoge Calligae +3"}
 sets.precast.JA['Retaliation'] = {}
-sets.precast.JA['Restraint'] = {}
-sets.precast.JA['Blood Rage'] = {}
+sets.precast.JA['Restraint'] = {hands=gear.jse_empy_hands}
+sets.precast.JA['Blood Rage'] = {body=gear.jse_empy_body}
 sets.precast.JA['Brazen Rush'] = {}
 sets.precast.JA['Provoke'] = set_combine(sets.Enmity,{})
 
@@ -112,7 +122,7 @@ sets.precast.WS.KI.SubtleBlow = set_combine(sets.precast.WS.SubtleBlow, {body="F
 
 sets.precast.WS.Proc = {
 	ammo="Staunch Tathlum +1",
-	head="Agoge Mask +3",
+	head="Agoge Mask +4",
 	body="Dagon Breast.",
 	hands="Leyline Gloves",
 	legs="Sakpata's Cuisses",
@@ -163,6 +173,22 @@ sets.precast.WS['Blade: Ei'] = set_combine(sets.precast.WS.Proc, {})
 sets.precast.WS['Seraph Strike'] = set_combine(sets.precast.WS.Proc, {})
 sets.precast.WS['Sunburst'] = set_combine(sets.precast.WS.Proc, {})
 sets.precast.WS['Earth Crusher'] = set_combine(sets.precast.WS.Proc, {})
+
+sets.precast.WS['Shell Crusher'] = {
+	ammo="Pemphredo Tathlum",
+	head="Boii Mask +3",
+	body="Boii Lorica +3",
+	hands="Boii Mufflers +3",
+	legs="Boii Cuisses +3",
+	feet="Boii Calligae +3",
+	neck="Null Loop",
+	waist="Eschan Stone", -- Skyrim Cord
+	left_ear="Digni. Earring",
+	right_ear=gear.empy_earring,
+	left_ring="Stikini Ring +1", -- Medadas
+	right_ring="Metamor. Ring +1",
+	back=gear.jse_macc_back,
+}
 
 sets.precast.RA = {
 	waist="Yemaya Belt",
@@ -260,7 +286,7 @@ sets.Reraise = {}
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
 sets.buff.Retaliation = {}
 sets.buff.Restraint = {}
-sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
+sets.TreasureHunter = set_combine(sets.TreasureHunter, {feet="Valorous Greaves"})
 
 --------------------------------------
 -- Engaged sets
@@ -292,6 +318,22 @@ sets.engaged.DT = {
 	neck=gear.war_jse_neck,
 	waist="Ioskeha Belt +1",
 	left_ear="Telos Earring",
+	right_ear=gear.empy_earring,
+	left_ring="Chirich Ring +1",
+	right_ring="Niqmaddu Ring",
+	back=gear.jse_da_back,
+}
+
+sets.engaged.MEVA = {
+	ammo="Hoxne Ampulla",
+	head="Sakpata's Helm",
+	body="Sakpata's Plate",
+	hands="Sakpata's Gauntlets",
+	legs="Sakpata's Cuisses",
+	feet="Sakpata's Leggings",
+	neck="Warder's Charm +1",
+	waist="Ioskeha Belt +1",
+	left_ear="Alabaster Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Chirich Ring +1",
 	right_ring="Niqmaddu Ring",

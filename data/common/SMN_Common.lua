@@ -34,8 +34,12 @@ end
 
 if item_available("Beck. Pigaches +3") then
 	gear.jse_empy_feet = "Beck. Pigaches +3"
-else
+elseif item_available("Beck. Pigaches +2") then
 	gear.jse_empy_feet = "Beck. Pigaches +2"
+elseif item_available("Apogee Pumps +1") then
+	gear.jse_empy_feet = "Apogee Pumps +1"
+else
+	gear.jse_empy_feet = "Convo. Pigaches +3"
 end
 
 
@@ -47,6 +51,12 @@ elseif item_available("Beck. Earring") then
 	gear.empy_earring = "Beck. Earring"
 else
 	gear.empy_earring = "Gelos Earring"
+end
+
+if item_available('Cath Palug Crown') then
+	gear.nuke_head = "Cath Palug Crown"
+else
+	gear.nuke_head = "Apogee Crown +1"
 end
 
 sets.weapons.Nirvana = {main="Nirvana", sub="Elan Strap +1"}
@@ -318,7 +328,7 @@ sets.midcast.Pet.MagicalBloodPactRage = {
 	main=gear.smn_magic_staff,
 	sub="Elan Strap +1",
 	ammo="Epitaph",
-	head="C. Palug Crown",
+	head=gear.nuke_head,
 	body="Con. Doublet +3",
 	hands=gear.merlinic_mabpact_hands,
 	legs="Enticer's Pants",

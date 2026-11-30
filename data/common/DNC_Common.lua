@@ -1,4 +1,4 @@
-autows_list = {['Aeneas']='Rudra\'s Storm',['Terpsichore']='Pyrrhic Kleos',['Mpu']='Ruthless Stroke',['MpuCento']='Ruthless Stroke',}--['Karambit']='Asuran Fists',}
+autows_list = {['Aeneas']='Rudra\'s Storm',['Terpsichore']='Pyrrhic Kleos',['Mpu']='Ruthless Stroke',['MpuCento']='Ruthless Stroke',['Twash']='Rudra\'s Storm',['TwashCento']='Rudra\'s Storm'} --['Karambit']='Asuran Fists'
 
 sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 
@@ -30,20 +30,22 @@ sets.weapons.Terpsichore = {main="Terpsichore",sub="Crepuscular Knife"}
 sets.weapons.Mpu = {main="Mpu Gandring",sub="Crepuscular Knife"}
 sets.weapons.MpuCento = {main="Mpu Gandring",sub="Centovente"}
 sets.weapons.Karambit = {main="Karambit",sub=empty}
+sets.weapons.Twash = {main="Twashtar",sub="Crepuscular Knife"}
+sets.weapons.TwashCento = {main="Twashtar",sub="Centovente"}
 
 -- Precast Sets
 
 -- Precast sets to enhance JAs
-sets.precast.JA['No Foot Rise'] = {body="Horos Casaque +3"}
-sets.precast.JA['Trance'] = {head="Horos Tiara +3"}
+sets.precast.JA['No Foot Rise'] = {body="Horos Casaque +4"}
+sets.precast.JA['Trance'] = {head="Horos Tiara +4"}
 
 
 -- Waltz set (chr and vit)
 sets.precast.Waltz = {
 	ammo="Yamarang",
-	head={ name="Horos Tiara +3", augments={'Enhances "Trance" effect',}},		-- 15
+	head={ name="Horos Tiara +4", augments={'Enhances "Trance" effect',}},		-- 15
 	body="Gleti's Cuirass",														-- 10
-	hands="Maxixi Bangles +3",
+	hands="Maxixi Bangles +4",
 	legs="Dashing Subligar",													-- 10
 	feet="Maxixi Toe Shoes +3",													-- 15
 	neck="Etoile Gorget +2",
@@ -59,16 +61,16 @@ sets.Self_Waltz = {} --body="Passion Jacket"
 	
 -- Don't need any special gear for Healing Waltz.
 sets.precast.Waltz['Healing Waltz'] = {}
-sets.precast.Samba = {head="Maxixi Tiara +3", back=gear.jse_stp_back}
-sets.precast.Jig = {legs="Horos Tights +3", feet="Maxixi Toe Shoes +3"}
+sets.precast.Samba = {head="Maxixi Tiara +4", back=gear.jse_stp_back}
+sets.precast.Jig = {legs="Horos Tights +4", feet="Maxixi Toe Shoes +3"}
 
 sets.precast.Step = {
 	ammo="Yamarang",
-	head="Maxixi Tiara +3",
+	head="Maxixi Tiara +4",
 	body="Malignance Tabard",
-	hands="Maxixi Bangles +3",
+	hands="Maxixi Bangles +4",
 	legs="Malignance Tights",
-	feet={ name="Horos T. Shoes +3", augments={'Enhances "Closed Position" effect',}},
+	feet={ name="Horos Toe Shoes +4", augments={'Enhances "Closed Position" effect',}},
 	neck="Etoile Gorget +2",
 	waist="Null Belt",
 	left_ear="Digni. Earring",
@@ -86,7 +88,7 @@ sets.precast.Flourish1 = {}
 sets.precast.Flourish1['Violent Flourish'] = {
 	ammo="Yamarang",
 	head="Malignance Chapeau",
-	body="Horos Casaque +3",
+	body="Horos Casaque +4",
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Malignance Boots",
@@ -313,10 +315,10 @@ sets.rollerRing = {left_ring="Roller's Ring"}
 sets.engaged = {
 	ammo="Coiste Bodhar",
 	head="Malignance Chapeau",
-	body="Horos Casaque +3",
+	body="Horos Casaque +4",
 	hands="Gleti's Gauntlets",
 	legs="Malignance Tights",
-	feet="Horos T. Shoes +3",
+	feet="Horos Toe Shoes +4",
 	neck="Etoile Gorget +2",
 	waist="Windbuffet Belt +1",
 	left_ear="Sherida Earring",
@@ -359,6 +361,6 @@ sets.engaged.Regain = {
 }
 
 -- Buff sets: Gear that needs to be worn to actively enhance a current player buff.
-sets.buff['Saber Dance'] = {legs="Horos Tights +3"}
+sets.buff['Saber Dance'] = {legs="Horos Tights +4"}
 sets.buff['Climactic Flourish'] = {head=gear.jse_empy_head} --ammo="Charis Feather", 
 sets.buff.Doom = set_combine(sets.buff.Doom, {})

@@ -1,5 +1,5 @@
 
-autows_list = {['DualSavage']='Savage Blade',['DualLeaden']='Leaden Salute',['DualLeadenRanged']='Leaden Salute',['DualWildfire']='Wildfire',['DualWildfireRanged']='Wildfire',['DualLastStand']='Last Stand',['DualLastStandRanged']='Last Stand',['DeathPenalty']='Leaden Salute',['Armageddon']='Wildfire',['Fomalhaut']='Last Stand',['Naegling']='Savage Blade',['Earp']="Terminus",['Aminon']='Savage Blade',}
+autows_list = {['DualSavage']='Savage Blade',['DualLeaden']='Leaden Salute',['DualLeadenRanged']='Leaden Salute',['DualWildfire']='Wildfire',['DualWildfireRanged']='Wildfire',['DualLastStand']='Last Stand',['DualLastStandRanged']='Last Stand',['DeathPenalty']='Leaden Salute',['Armageddon']='Wildfire',['Fomalhaut']='Last Stand',['Naegling']='Savage Blade',['Earp']="Terminus",['Aminon']='Savage Blade',['AeolianEdge']='Aeolian Edge',}
 
 if item_available("Chas. Earring +2") then
 	gear.empy_earring = "Chas. Earring +2"
@@ -27,8 +27,14 @@ elseif item_available("Chass. Bottes +2") then
 	gear.jse_empy_feet = "Chass. Bottes +2"
 end
 
-if item_available("Lanun Tricorne +3") then
+if item_available("Lanun Tricorne +4") then
+	gear.jse_relic_head = "Lanun Tricorne +4"
+elseif item_available("Lanun Tricorne +3") then
 	gear.jse_relic_head = "Lanun Tricorne +3"
+elseif item_available("Lanun Tricorne +2") then
+	gear.jse_relic_head = "Lanun Tricorne +2"
+elseif item_available("Lanun Tricorne +1") then
+	gear.jse_relic_head = "Lanun Tricorne +1"
 else
 	gear.jse_relic_head = "Lanun Tricorne"
 end
@@ -41,26 +47,25 @@ else
 	gear.town_body = "Ikenga's Vest"
 end
 
---Relic
-
-if item_available("Lanun Frac +4") then
-	gear.jse_relic_body = "Lanun Frac +4"
+if item_available("Armageddon") then
+	gear.arma_gun = "Armageddon"
 else
-	gear.jse_relic_body = "Lanun Frac +3"
+	gear.arma_gun = "Fomalhaut"
 end
 
-sets.weapons.DualSavage = 				{main="Naegling",sub="Gleti's Knife",range="Anarchy +2"}
-sets.weapons.DualLeaden = 				{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range="Death Penalty"}
-sets.weapons.DualLeadenRanged = 		{main=gear.cor_leaden_rostam,sub="Tauret",range="Death Penalty"}
-sets.weapons.DualWildfire = 			{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range="Armageddon"}
-sets.weapons.DualWildfireRanged = 		{main=gear.cor_leaden_rostam,sub="Tauret",range="Armageddon"}
+sets.weapons.DualSavage = 				{main="Naegling",sub="Gleti's Knife",range="Anarchy +2",ammo="Bayeux Bullet"}
+sets.weapons.DualLeaden = 				{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range="Fomalhaut"}
+sets.weapons.DualLeadenRanged = 		{main=gear.cor_leaden_rostam,sub="Tauret",range="Fomalhaut"}
+sets.weapons.DualWildfire = 			{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range=gear.arma_gun}
+sets.weapons.DualWildfireRanged = 		{main=gear.cor_leaden_rostam,sub="Tauret",range=gear.arma_gun}
 sets.weapons.DualLastStand = 			{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range="Fomalhaut"}
 sets.weapons.DualLastStandRanged = 		{main=gear.cor_leaden_rostam,sub="Kustawi +1",range="Fomalhaut"}
 sets.weapons.DualEarp = 				{main=gear.cor_leaden_rostam,sub="Kustawi +1",range="Earp"}
-sets.weapons.DeathPenalty = 			{main=gear.cor_leaden_rostam,sub="Nusku Shield",range="Death Penalty"}
-sets.weapons.Armageddon =				{main=gear.cor_leaden_rostam,sub="Nusku Shield",range="Armageddon"}
+sets.weapons.DeathPenalty = 			{main=gear.cor_leaden_rostam,sub="Nusku Shield",range="Fomalhaut"}
+sets.weapons.Armageddon =				{main=gear.cor_leaden_rostam,sub="Nusku Shield",range=gear.arma_gun}
 sets.weapons.Fomalhaut = 				{main=gear.cor_leaden_rostam,sub="Nusku Shield",range="Fomalhaut"}
 sets.weapons.Naegling = 				{main="Naegling",sub="Nusku Shield",range="Anarchy +2"}
+sets.weapons.AeolianEdge = 				{main="Tauret",sub="Naegling",range="Anarchy +2"}
 sets.weapons.Earp = 					{main=gear.cor_leaden_rostam,sub="Nusku Shield",range="Earp"}
 sets.weapons.Aminon = 					{main="Naegling",sub="Nusku Shield",range="Fomalhaut"}
 sets.weapons.RostamComp = 				{main=gear.cor_roll_rostam,sub="Nusku Shield",range="Compensator"}
@@ -68,10 +73,10 @@ sets.weapons.RostamComp = 				{main=gear.cor_roll_rostam,sub="Nusku Shield",rang
 -- Precast sets to enhance JAs
 
 sets.precast.JA['Triple Shot'] = {body=gear.jse_empy_body}
-sets.precast.JA['Snake Eye'] = {legs="Lanun Trews"}
-sets.precast.JA['Wild Card'] = {feet="Lanun Bottes +3"}
-sets.precast.JA['Random Deal'] = {body=gear.jse_relic_body}
-sets.precast.FoldDoubleBust = {hands="Lanun Gants +3"}
+sets.precast.JA['Snake Eye'] = {legs="Lanun Trews +1"}
+sets.precast.JA['Wild Card'] = {feet="Lanun Bottes +4"}
+sets.precast.JA['Random Deal'] = {body="Lanun Frac +4"}
+sets.precast.FoldDoubleBust = {hands="Lanun Gants +4"}
 
 sets.precast.CorsairRoll = {head=gear.jse_relic_head,back="Camulus's Mantle",neck="Regal Necklace",hands=gear.jse_empy_hands}
 
@@ -84,10 +89,13 @@ sets.precast.CorsairRoll["Allies' Roll"] = set_combine(sets.precast.CorsairRoll,
 
 sets.precast.LuzafRing = {ring2="Luzaf's Ring"}
  
+-- Mirke Wardecors with "Quick Draw" ability delay -5 and "Store TP" +4, "Subtle Blow" +4
+-- Blood Mask with QD recast down
+
 sets.precast.CorsairShot = {
 	ammo=gear.QDbullet,
 	head="Nyame Helm",
-	body=gear.jse_relic_body,
+	body={ name="Lanun Frac +4", augments={'Enhances "Loaded Deck" effect',}},
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet=gear.jse_empy_feet,
@@ -137,7 +145,7 @@ sets.precast.FC = {
 	hands="Leyline Gloves",									-- 7
 	legs="Rawhide Trousers",								-- 5
 	feet="Carmine Greaves +1",								-- 8
-	neck="Baetyl Pendant",									-- 4
+	neck="Voltsurge Torque",									-- 4
 	waist=gear.dt_waist,
 	left_ear="Loquac. Earring",								-- 2
 	right_ear="Etiolation Earring",							-- 1
@@ -155,9 +163,9 @@ sets.precast.FC.Cure = set_combine(sets.precast.FC, {right_ear="Mendi. Earring"}
 sets.precast.RA = {
 	ammo=gear.RAbullet,
 	head="Taeon Chapeau",					-- 10
-	body="Laksa. Frac +3",
+	body="Laksa. Frac +4",
 	hands="Carmine Finger Gauntlets +1",	-- 8
-	legs="Laksamana's Trews +3",			-- 15
+	legs="Laksamana's Trews +4",			-- 15
 	feet="Meghanada Jambeaux +2",			-- 10
 	neck=gear.cor_jse_neck,					-- 4
 	waist="Yemaya Belt",
@@ -275,10 +283,10 @@ sets.precast.WS['Last Stand'].SubtleBlow = set_combine(sets.precast.WS['Last Sta
 sets.precast.WS['Wildfire'] = {
 	ammo=gear.MAbullet,
 	head="Nyame Helm",
-	body=gear.jse_relic_body,
+	body={ name="Lanun Frac +4", augments={'Enhances "Loaded Deck" effect',}},
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet={ name="Lanun Bottes +3", augments={'Enhances "Wild Card" effect',}},
+	feet={ name="Lanun Bottes +4", augments={'Enhances "Wild Card" effect',}},
 	neck=gear.cor_jse_neck,
 	waist="Eschan Stone",
 	left_ear="Friomisi Earring",
@@ -295,10 +303,10 @@ sets.precast.WS['Wildfire'].STP = set_combine(sets.precast.WS.STP, {
 sets.precast.WS['Leaden Salute'] = {
 	ammo=gear.MAbullet,
 	head="Pixie Hairpin +1",
-	body=gear.jse_relic_body,
+	body={ name="Lanun Frac +4", augments={'Enhances "Loaded Deck" effect',}},
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet={ name="Lanun Bottes +3", augments={'Enhances "Wild Card" effect',}},
+	feet={ name="Lanun Bottes +4", augments={'Enhances "Wild Card" effect',}},
 	neck=gear.cor_jse_neck,
 	waist="Eschan Stone",
 	left_ear="Friomisi Earring",
@@ -394,7 +402,7 @@ sets.midcast.RA.AM = {
 	back=gear.jse_crit_back,
 }
 
-sets.buff['Triple Shot'] = {hands="Lanun Gants +3", body=gear.jse_empy_body, legs="Osh. Trousers +1", feet="Osh. Leggings +1", back=gear.jse_midshot_back}
+sets.buff['Triple Shot'] = {hands="Lanun Gants +4", body=gear.jse_empy_body, legs="Osh. Trousers +1", feet="Osh. Leggings +1", back=gear.jse_midshot_back}
 
 -- Sets to return to when not performing an action.
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
@@ -435,8 +443,10 @@ sets.idle.Town = {
 	
 sets.idle.Refresh = set_combine(sets.idle,{
 	ammo=gear.RAbullet,
+	body="Mekosu. Harness",
 	head="Rawhide Mask",
 	legs="Rawhide Trousers",
+	neck="Sanctity Necklace",
 })
 
 -- Defense sets

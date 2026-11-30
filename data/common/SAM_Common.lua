@@ -69,8 +69,8 @@ sets.weapons.Norifusa = {main="Norifusa +1",sub=="Utu Grip"}
 sets.weapons.Yoichinoyumi = {main="Kustawi +1",sub=empty, range="Yoichinoyumi", ammo="Yoichi's Arrow"}
 
 -- Precast Sets
-sets.precast.JA.Meditate = {head="Wakido Kabuto +3", hands="Sakonji Kote +3", back=gear.da_jse_back}
-sets.precast.JA['Warding Circle'] = {head="Wakido Kabuto +3"}
+sets.precast.JA.Meditate = {head="Wakido Kabuto +4", hands="Sakonji Kote +3", back=gear.da_jse_back}
+sets.precast.JA['Warding Circle'] = {head="Wakido Kabuto +4"}
 sets.precast.JA['Blade Bash'] = {hands="Sakonji Kote +3"}
 sets.precast.JA['Sekkanoki'] = {hands=gear.jse_empy_hands}
 sets.precast.JA['Sengikori'] = {feet=gear.jse_empy_feet}
@@ -287,7 +287,7 @@ sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 
 sets.idle = {
 	ammo=gear.dt_ammo,
-	head="Wakido Kabuto +3",
+	head="Wakido Kabuto +4",
 	body=gear.idle_body,
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
@@ -382,7 +382,7 @@ sets.engaged.SubtleBlow = {
     ammo="Staunch Tathlum +1",
     head="Nyame Helm",
     body="Dagon Breast.",                                           -- 10 II
-    hands="Wakido Kote +3",
+    hands="Wakido Kote +4",
     legs="Mpaca's Hose",								            -- 5 II
     feet="Nyame Sollerets",
     neck="Sam. Nodowa +2",
@@ -403,3 +403,5 @@ sets.buff['Third Eye'] = {}
 sets.buff.Sekkanoki = {hands=gear.jse_empy_hands}
 sets.buff.Sengikori = {feet=gear.jse_empy_feet}
 sets.buff['Meikyo Shisui'] = {}
+
+sets.buff.Sleep = set_combine(sets.buff.Sleep, {neck="Vim Torque +1"})

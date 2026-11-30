@@ -95,17 +95,19 @@ sets.precast.FC = {
 	hands="Leyline Gloves",																								-- 8
 	legs="Psycloth Lappas",																								-- 7
 	feet={ name="Carmine Greaves +1", augments={'HP+80','MP+80','Phys. dmg. taken -4',}},								-- 8
-	neck="Baetyl Pendant",																								-- 4
+	neck="Voltsurge Torque",																								-- 4
+	--neck="Baetyl Pendant",																								-- 4
 	waist="Witful Belt",																								-- 3
 	left_ear="Loquac. Earring",																							-- 2
-	right_ear="Etiolation Earring",																						-- 1
-	left_ring="Kishar Ring",																							-- 4
+	right_ear="Enchanter's Earring +1",																						-- 1
+	--right_ear="Etiolation Earring",																						-- 1
+	left_ring="Medada's Ring",																							-- 10
 	right_ring=gear.weather_ring,																						-- 5 + QC
 	back="Perimede Cape",
 }
 
 sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {})
-sets.precast.FC['Blue Magic'] = set_combine(sets.precast.FC, {}) -- body="Hashishin Mintan +1"
+sets.precast.FC['Blue Magic'] = set_combine(sets.precast.FC, {body=gear.jse_empy_body}) 	-- 15
 
 sets.precast.RA = {ranged="Aureole"}
 
@@ -259,20 +261,30 @@ sets.midcast['Blue Magic'].PhysicalHP.Resistant = set_combine(sets.midcast['Blue
 
 
 -- Magical Spells --
+
+-- Target: Lilith VD with max FC/Haste
+-- /RDM Sub is 20% FC
+-- TP Reset set is 25% FC
+-- Sakpata sword is 10% FC
+-- Right ear fallback is 2% FC
+-- Waist fallback is 3% Haste, 3% FC?
+-- Left Ear fallback is 1% FC
+
 sets.midcast['Blue Magic'].Magical = {
 	ammo="Pemphredo Tathlum",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head=gear.jse_empy_head,			-- 8% Haste
+	body=gear.jse_empy_body,			-- 4% Haste, 15% FC "Blue magic recast delay"
+	hands=gear.jse_empy_hands,			-- 3% Haste, 15% FC "Blue magic recast delay"
+	legs=gear.jse_empy_legs,			-- 5% Haste
+	feet=gear.jse_empy_feet,			-- 3% Haste
 	neck=gear.blu_jse_neck,
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_nuke_earring,
-	left_ring="Medada's Ring",
-	right_ring=gear.weather_ring,
-	back=gear.jse_mab_back,
+	left_ring="Medada's Ring",			-- 10% FC
+	right_ring=gear.weather_ring,		-- 05% FC
+	--back=gear.jse_mab_back,
+	back=gear.jse_macc_fc_back,				-- 10% FC
 }
 				 
 -- For MACC / Recast
@@ -491,7 +503,7 @@ sets.Learning = {}
 
 sets.idle = {
 	ammo="Staunch Tathlum +1",
-	head="Null Masque",
+	head="Nyame Helm",
 	body=gear.jse_empy_body,		
 	hands="Gleti's Gauntlets",
 	legs="Nyame Flanchard",
@@ -530,7 +542,7 @@ sets.resting = sets.idle
 sets.defense.PDT = {
 	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
-	body="Adamantite Armor",
+	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",

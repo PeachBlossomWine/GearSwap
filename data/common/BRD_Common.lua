@@ -5,7 +5,7 @@ if item_available("Carnwenhan") then
 	gear.song_dagger = "Carnwenhan"
 	gear.town_dagger = "Carnwenhan"
 else
-	gear.song_dagger = "Kali"
+	gear.song_dagger = "Kali" -- Kali
 	gear.town_dagger = "Aeneas"
 end
 
@@ -64,15 +64,6 @@ else
 	gear.jse_empy_feet = "Fili Cothurnes +1"
 end
 
---Relic
-
-if item_available("Bihu Just. +4") then
-	gear.jse_relic_body = "Bihu Just. +4"
-else
-	gear.jse_relic_body = "Bihu Justaucorps +3"
-end
-
-
 --JSE
 
 if item_available("Mousai Turban +1") then
@@ -111,14 +102,15 @@ end
 
 -- Weapons sets
 sets.weapons.Aeneas = {main="Aeneas",sub="Genmei Shield"}
-sets.weapons.Carnwenhan = {main=gear.song_dagger,sub="Genmei Shield"}
-sets.weapons.CarnAmmurapi = {main=gear.song_dagger,sub="Ammurapi Shield"}
+sets.weapons.Carnwenhan = {main="Crepuscular Knife",sub="Genmei Shield"}
+sets.weapons.CarnAmmurapi = {main="Crepuscular Knife",sub="Ammurapi Shield"}
 sets.weapons.Naegling = {main="Naegling",sub="Genmei Shield"}
 sets.weapons.MpuGandring = {main="Mpu Gandring",sub="Genmei Shield"}
 sets.weapons.DualAeneas = {main="Aeneas",sub="Crepuscular Knife"}
-sets.weapons.DualCarn = {main=gear.song_dagger,sub="Crepuscular Knife"}
+sets.weapons.DualCarn = {main="Aeneas",sub="Crepuscular Knife"}
 sets.weapons.DualSavage = {main="Naegling", sub="Crepuscular Knife"}
 sets.weapons.DualMpu = {main="Mpu Gandring", sub="Crepuscular Knife"}
+sets.weapons.Xoanon = {main="Xoanon", sub="Niobid Strap"}
 -- Precast Sets
 
 -- 78%
@@ -130,7 +122,7 @@ sets.precast.FC = {
 	hands="Gende. Gages +1",																-- 7
 	legs="Aya. Cosciales +2",																-- 6
 	feet=gear.jse_empy_feet,																-- 10
-	neck="Baetyl Pendant",																	-- 4
+	neck="Voltsurge Torque",																	-- 4
 	waist="Embla Sash",																		-- 5
 	left_ear="Loquacious Earring",															-- 2
 	right_ear="Etiolation Earring",															-- 1
@@ -146,7 +138,7 @@ sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {waist="Siegel
 -- 86% Song + FC combined
 sets.precast.FC.BardSong = set_combine(sets.precast.FC, {
 	head=gear.jse_empy_head,   												-- 14
-	body="Brioso Justau. +3",												-- 15
+	body="Brioso Just. +4",												-- 15
 })
 
 sets.precast.FC.BardSong.Tank = set_combine(sets.precast.FC, {
@@ -167,9 +159,9 @@ sets.precast.FC["Aria of Passion"].Melee = set_combine(sets.precast.FC.BardSong,
 
 -- Precast sets to enhance JAs
 
-sets.precast.JA['Nightingale'] = {feet="Bihu Slippers +3"}
-sets.precast.JA['Troubadour'] = {body=gear.jse_relic_body}
-sets.precast.JA['Soul Voice'] = {legs="Bihu Cannions +3"}
+sets.precast.JA['Nightingale'] = {feet="Bihu Slippers +4"}
+sets.precast.JA['Troubadour'] = {body="Bihu Justaucorps +4"}
+sets.precast.JA['Soul Voice'] = {legs="Bihu Cannions +4"}
 
 -- Waltz set (chr and vit)
 sets.precast.Waltz = {}
@@ -298,12 +290,12 @@ sets.midcast.SongEffect = {
 	main=gear.song_dagger,
 	--sub="Genmei Shield",					-- 10
 	sub="Ammurapi Shield",					-- 10
-	range="Gjallarhorn",
+	range="Loughnashade",
 	head=gear.jse_empy_head,
 	body=gear.jse_empy_body,
 	hands=gear.jse_empy_hands,
 	legs="Inyanga Shalwar +2",
-	feet="Brioso Slippers +3",
+	feet="Brioso Slippers +4",
 	neck=gear.brd_potency_neck,
 	waist=gear.dt_waist,					-- 4
 	left_ear="Odnowa Earring +1",			-- 3
@@ -315,12 +307,12 @@ sets.midcast.SongEffect = {
 
 sets.midcast.SongEffect.Melee = {
 	main=gear.song_dagger,
-	range="Gjallarhorn",
+	range="Loughnashade",
 	head=gear.jse_empy_head,
 	body=gear.jse_empy_body,
 	hands=gear.jse_empy_hands,
 	legs="Inyanga Shalwar +2",
-	feet="Brioso Slippers +3",
+	feet="Brioso Slippers +4",
 	neck=gear.brd_potency_neck,
 	waist=gear.dt_waist,					-- 4
 	left_ear="Odnowa Earring +1",			-- 3
@@ -332,12 +324,12 @@ sets.midcast.SongEffect.Melee = {
 
 sets.midcast.SongEffect.Pianissimo = {
 	main=gear.song_dagger,
-	range="Gjallarhorn",
+	range="Loughnashade",
 	head=gear.jse_empy_head,
 	body=gear.jse_empy_body,
 	hands=gear.jse_empy_hands,
 	legs="Inyanga Shalwar +2",
-	feet="Brioso Slippers +3",
+	feet="Brioso Slippers +4",
 	neck=gear.brd_potency_neck,
 	waist=gear.dt_waist,					-- 4
 	left_ear="Odnowa Earring +1",			-- 3
@@ -354,7 +346,7 @@ sets.midcast.March = set_combine(sets.midcast.SongEffect, {hands=gear.jse_empy_h
 sets.midcast.Minuet = set_combine(sets.midcast.SongEffect, {body=gear.jse_empy_body})
 sets.midcast.Minne = set_combine(sets.midcast.SongEffect, {legs=gear.jse_brd_legs})
 sets.midcast.Etude = set_combine(sets.midcast.SongEffect, {head=gear.jse_brd_head, feet=gear.jse_empy_feet})
-sets.midcast.Paeon = set_combine(sets.midcast.SongEffect, {head="Brioso Roundlet +3"})
+sets.midcast.Paeon = set_combine(sets.midcast.SongEffect, {head="Brioso Roundlet +4"})
 sets.midcast.Carol = set_combine(sets.midcast.SongEffect, {head=gear.jse_empy_head, hands=gear.jse_brd_hands})
 sets.midcast["Sentinel's Scherzo"] = set_combine(sets.midcast.SongEffect, {feet=gear.jse_empy_feet})
 sets.midcast.Mazurka = {range=info.ExtraSongInstrument}
@@ -367,7 +359,7 @@ sets.midcast.March.Melee = set_combine(sets.midcast.SongEffect.Melee, {hands=gea
 sets.midcast.Minuet.Melee = set_combine(sets.midcast.SongEffect.Melee, {body=gear.jse_empy_body})
 sets.midcast.Minne.Melee = set_combine(sets.midcast.SongEffect.Melee, {legs=gear.jse_brd_legs})
 sets.midcast.Etude.Melee = set_combine(sets.midcast.SongEffect.Melee, {head=gear.jse_brd_head, feet=gear.jse_empy_feet})
-sets.midcast.Paeon.Melee = set_combine(sets.midcast.SongEffect.Melee, {head="Brioso Roundlet +3"})
+sets.midcast.Paeon.Melee = set_combine(sets.midcast.SongEffect.Melee, {head="Brioso Roundlet +4"})
 sets.midcast.Carol.Melee = set_combine(sets.midcast.SongEffect.Melee, {head=gear.jse_empy_head, hands=gear.jse_brd_hands})
 sets.midcast["Sentinel's Scherzo"].Melee = set_combine(sets.midcast.SongEffect.Melee, {feet=gear.jse_empy_feet})
 sets.midcast.Mazurka.Melee = {range=info.ExtraSongInstrument}
@@ -380,7 +372,7 @@ sets.midcast.March.Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, 
 sets.midcast.Minuet.Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, {body=gear.jse_empy_body})
 sets.midcast.Minne.Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, {legs=gear.jse_brd_legs})
 sets.midcast.Etude.Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, {head=gear.jse_brd_head, feet=gear.jse_empy_feet})
-sets.midcast.Paeon.Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, {head="Brioso Roundlet +3"})
+sets.midcast.Paeon.Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, {head="Brioso Roundlet +4"})
 sets.midcast.Carol.Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, {head=gear.jse_empy_head, hands=gear.jse_brd_hands})
 sets.midcast["Sentinel's Scherzo"].Pianissimo = set_combine(sets.midcast.SongEffect.Pianissimo, {feet=gear.jse_empy_feet})
 sets.midcast.Mazurka.Pianissimo = {range=info.ExtraSongInstrument}
@@ -392,11 +384,11 @@ sets.midcast.SongDebuff = {
 	main=gear.song_dagger,
 	sub="Ammurapi Shield",
 	range="Gjallarhorn",
-	head="Brioso Roundlet +3",
+	head="Brioso Roundlet +4",
 	body=gear.jse_empy_body,
 	hands=gear.jse_empy_hands,
 	legs=gear.jse_empy_legs,
-	feet="Brioso Slippers +3",
+	feet="Brioso Slippers +4",
 	neck=gear.brd_potency_neck,
 	waist="Null Belt",
 	left_ear="Regal Earring",
@@ -408,7 +400,7 @@ sets.midcast.SongDebuff = {
 
 sets.midcast.Lullaby = set_combine(sets.midcast.SongDebuff, {
 	range=info.ExtraSongInstrument, 
-	hands="Brioso Cuffs +3",
+	hands="Brioso Cuffs +4",
 })
 
 sets.midcast.Threnody = set_combine(sets.midcast.SongDebuff, {
@@ -418,11 +410,11 @@ sets.midcast.Threnody = set_combine(sets.midcast.SongDebuff, {
 sets.midcast.SongDebuff.Melee = {
 	main=gear.song_dagger,
 	range="Gjallarhorn",
-	head="Brioso Roundlet +3",
+	head="Brioso Roundlet +4",
 	body=gear.jse_empy_body,
 	hands=gear.jse_empy_hands,
 	legs=gear.jse_empy_legs,
-	feet="Brioso Slippers +3",
+	feet="Brioso Slippers +4",
 	neck=gear.brd_potency_neck,
 	waist="Obstin. Sash",
 	left_ear="Regal Earring",
@@ -452,7 +444,7 @@ sets.midcast.SongDebuff.Tank = {
 
 sets.midcast.Lullaby.Melee = set_combine(sets.midcast.SongDebuff.Melee, {
 	range=info.ExtraSongInstrument, 
-	hands="Brioso Cuffs +3",
+	hands="Brioso Cuffs +4",
 })
 
 sets.midcast.Lullaby.Tank = {
@@ -520,10 +512,10 @@ sets.midcast['Enhancing Magic'].Melee = {
 }
 
 sets.midcast['Enfeebling Magic'] = {
-	main=gear.song_dagger,
+	main="Crepuscular Knife",
 	sub="Ammurapi Shield",
-	range="Nibiru Harp",
-	head="Brioso Roundlet +3",
+	range={ name="Nibiru Harp", augments={'MP+50','Mag. Acc.+10','All songs +2',}},
+	head="Brioso Roundlet +4",
 	body=gear.jse_empy_body,
 	hands=gear.jse_empy_hands,
 	legs=gear.jse_empy_legs,
@@ -540,8 +532,8 @@ sets.midcast['Enfeebling Magic'] = {
 sets.midcast['Dark Magic'] = set_combine(sets.midcast['Enfeebling Magic'])
 
 sets.midcast['Enfeebling Magic'].Melee = {
-	range="Nibiru Harp",
-	head="Brioso Roundlet +3",
+	range="Gjallarhorn",
+	head="Brioso Roundlet +4",
 	body=gear.jse_empy_body,
 	hands=gear.jse_empy_hands,
 	legs=gear.jse_empy_legs,
@@ -612,7 +604,7 @@ sets.midcast.Cursna.Melee = set_combine(sets.midcast.Cure.Melee, {
 sets.idle = {
 	main="Daybreak",						-- 1
 	sub="Genmei Shield",
-	range="Nibiru Harp",
+	range={ name="Nibiru Harp", augments={'Mag. Evasion+20','Phys. dmg. taken -3','Magic dmg. taken -3',}},
 	head="Null Masque",
 	body="Annoint. Kalasiris",				-- 2
 	hands=gear.chironic_refresh_hands,		-- 2
@@ -651,7 +643,7 @@ sets.idle.Town = {
 sets.idle.DT = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	range="Nibiru Harp",
+	range={ name="Nibiru Harp", augments={'Mag. Evasion+20','Phys. dmg. taken -3','Magic dmg. taken -3',}},
 	head="Null Masque",
 	body="Annoint. Kalasiris",
 	hands="Nyame Gauntlets",

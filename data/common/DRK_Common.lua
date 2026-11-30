@@ -39,7 +39,7 @@ else
 	gear.jse_empy_legs = "Heath. Flanchard +2"
 end
 
-autows_list = {['Caladbolg']='Torcleaver',['Liberator']='Insurgency',['Apocalypse']='Cross Reaper',['Anguta']='Shadow of Death',['Foenaria']='Origin',['Helheim']='Fimbulvetr',['Loxotic']='Judgment',['Lycurgos']='Armor Break',['Naegling']='Savage Blade'}
+autows_list = {['Caladbolg']='Torcleaver',['Liberator']='Insurgency',['Apocalypse']='Cross Reaper',['Anguta']='Shadow of Death',['Foenaria']='Origin',['Helheim']='Torcleaver',['Loxotic']='Judgment',['Lycurgos']='Armor Break',['Naegling']='Savage Blade'}
 
 -- Weapons sets
 sets.weapons.Caladbolg = {main="Caladbolg",sub="Utu Grip"}
@@ -122,6 +122,22 @@ sets.precast.WS.SubtleBlow = set_combine(sets.precast.WS, {
 sets.precast.WS.Enmity = set_combine(sets.precast.WS, {left_ear="Schere Earring"})
 sets.precast.WS.KI = set_combine(sets.precast.WS, {body="Found. Breastplate"})
 sets.precast.WS.KI.SubtleBlow = set_combine(sets.precast.WS.SubtleBlow, {body="Found. Breastplate"})
+
+sets.precast.WS.MaxHP = {
+	ammo="Knobkierrie",																	-- 6
+	head="Ratri Sallet +1",
+	body="Ratri Plate +1",      															-- 10
+	hands="Raetic Bangles +1",															-- 5
+	legs="Ratri Cuisses",																-- 9
+	feet=gear.drk_darkmagic_feet,																-- 7
+	neck=gear.drk_jse_neck,
+	waist="Sailfi Belt +1",
+	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+	right_ear=gear.empy_earring,														-- 3 to 4
+	left_ring="Regal Ring",
+	right_ring="Beithir Ring",															-- 3
+	back=gear.jse_STR_Back,																-- 10
+}
 
 -- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.	
 sets.precast.WS['Torcleaver'] = set_combine(sets.precast.WS, {
@@ -261,6 +277,22 @@ sets.midcast['Enfeebling Magic'] = {
 	right_ring="Medada's Ring",
 	back=gear.jse_FC_Back,
 }
+
+sets.midcast['Elemental Magic'] = {
+	ammo="Pemphredo Tathlum",
+	head="Nyame Helm",
+	body="Fall. Cuirass +3",
+	hands="Fall. Fin. Gaunt. +3",
+	legs="Nyame Flanchard",
+	feet="Bale Sollerets +1", --Heath. +3
+	neck="Sibyl Scarf",
+	waist="Eschan Stone",
+	left_ear="Friomisi Earring",
+	right_ear="Malignance Earring",
+	left_ring="Metamor. Ring +1",
+	right_ring="Medada's Ring",
+	back=gear.jse_FC_Back,
+}
 	   
 sets.midcast['Dread Spikes'] = set_combine(sets.midcast['Dark Magic'], {body=gear.jse_empy_body})
 sets.midcast.Absorb = set_combine(sets.midcast['Dark Magic'], {hands=gear.jse_empy_hands, feet=gear.drk_darkmagic_feet, back="Ankou's Mantle"})
@@ -301,6 +333,22 @@ sets.idle = {
 	left_ring="Chirich Ring +1",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_TP_Back,
+}
+
+sets.idle.MaxHP = {
+	ammo="Coiste Bodhar",				-- 3
+	head="Ratri Sallet +1",
+	body="Ratri Plate +1",
+	hands="Raetic Bangles +1",	 -- Ratri	
+	legs="Ratri Cuisses",
+	feet=gear.drk_darkmagic_feet,
+	neck=gear.drk_jse_neck,
+	waist="Windbuffet Belt +1",
+	left_ear="Alabaster Earring",
+	right_ear="Schere Earring",
+	left_ring="Chirich Ring +1",		-- 10
+	right_ring="Niqmaddu Ring",
+	back=gear.jse_TP_Back;				-- 10
 }
 
 sets.AutoReraise = {head="Crepuscular Helm", body="Crepuscular Mail",}
@@ -426,4 +474,7 @@ sets.engaged.SubtleBlow.Auspice = set_combine(sets.engaged.SubtleBlow, {
 	right_ear="Telos Earring",
 })
 
+sets.engaged.MaxHP = sets.idle.MaxHP
+
 sets.idle.Town = sets.engaged.DT
+sets.idle.Town.MaxHP = sets.engaged.MaxHP

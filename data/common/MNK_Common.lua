@@ -31,7 +31,7 @@ sets.weapons.Malignance = {main="Malignance Pole"}
 sets.precast.JA['Hundred Fists'] = {legs="Hesychast's Hose +3"}
 sets.precast.JA['Boost'] = {}
 sets.precast.JA['Dodge'] = {feet="Anchorite's Gaiters +3"}
-sets.precast.JA['Focus'] = {head="Anchorite's Crown +2"}
+sets.precast.JA['Focus'] = {head="Anchorite's Crown +3"}
 sets.precast.JA['Counterstance'] = {feet="Hes. Gaiters +3"}
 sets.precast.JA['Footwork'] = {feet="Shukuyu Sune-Ate"}
 sets.precast.JA['Formless Strikes'] = {}
@@ -60,7 +60,7 @@ sets.precast.FC = {
 	legs="Rawhide Trousers",
 	left_ear="Loquacious Earring",
 	left_ring=gear.weather_ring,
-	right_ring="Medada's Ring",
+	right_ring="Lebeche Ring",
 }
 
 sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {neck="Magoraga Beads",body="Passion Jacket"})
@@ -76,7 +76,7 @@ sets.precast.WS = {
 	feet="Nyame Sollerets",
 	neck="Mnk. Nodowa +2",
 	waist=gear.mnk_tp_waist,
-	left_ear="Sherida Earring",
+	left_ear="Schere Earring",
 	right_ear="Moonshade Earring",
 	left_ring="Gere Ring",
 	right_ring="Niqmaddu Ring",
@@ -92,7 +92,7 @@ sets.precast.WS.Multi = {
 	feet="Mpaca's Boots",
 	neck="Mnk. Nodowa +2",
 	waist=gear.mnk_tp_waist,
-	left_ear="Sherida Earring",
+	left_ear="Schere Earring",
 	right_ear="Moonshade Earring",
 	left_ring="Gere Ring",
 	right_ring="Niqmaddu Ring",
@@ -112,8 +112,8 @@ sets.precast.WS['Shijin Spiral']   = set_combine(sets.precast.WS.Multi,	{back=ge
 sets.precast.WS['Asuran Fists']    = set_combine(sets.precast.WS.Multi, {back=gear.jse_da_back,})
 sets.precast.WS["Ascetic's Fury"]  = set_combine(sets.precast.WS.Multi, {})
 
-sets.precast.WS['Dragon Kick']     = set_combine(sets.precast.WS.Multi, {legs="Mpaca's Hose", feet="Anch. Gaiters +3"})
-sets.precast.WS['Tornado Kick']    = set_combine(sets.precast.WS.Multi, {legs="Mpaca's Hose", feet="Anch. Gaiters +3"})
+sets.precast.WS['Dragon Kick']     = set_combine(sets.precast.WS, {feet="Anch. Gaiters +3"})
+sets.precast.WS['Tornado Kick']    = set_combine(sets.precast.WS, {feet="Anch. Gaiters +3"})
 sets.precast.WS['Spinning Attack'] = set_combine(sets.precast.WS.Multi, {back=gear.jse_da_back,})
 sets.precast.WS['Shell Crusher']   = set_combine(sets.precast.WS.Multi, {
 	ammo="Pemphredo Tathlum",
@@ -121,7 +121,7 @@ sets.precast.WS['Shell Crusher']   = set_combine(sets.precast.WS.Multi, {
 	waist="Luminary Sash",
 	left_ear="Digni. Earring",
 	right_ear="Crep. Earring",
-	left_ring="Medada's Ring",
+	left_ring=gear.weather_ring,
 	right_ring="Metamor. Ring +1",
 	back=gear.jse_da_back,
 })
@@ -296,5 +296,5 @@ sets.FootworkWS = {legs=gear.jse_empy_legs, feet="Anch. Gaiters +3"}
 sets.DayIdle = {}
 sets.NightIdle = {}
 sets.Knockback = {}
-sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
+sets.TreasureHunter = set_combine(sets.TreasureHunter, {hands=gear.herculean_th_hands})
 sets.Skillchain = {}

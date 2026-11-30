@@ -43,7 +43,7 @@ end
 -- Weapons sets
 sets.weapons.Epeolatry = {main="Epeolatry", sub="Utu Grip"}
 sets.weapons.Lionheart = {main="Lionheart", sub="Utu Grip"}
-sets.weapons.Lycurgos = {main="Lycurgos", sub="Khonsu"}
+sets.weapons.Lycurgos = {main="Lycurgos", sub="Khonsu", ammo="Hoxne Ampulla"} -- Loss of 3% DT and 11 SIRD
 sets.weapons.Helheim = {main="Helheim", sub="Utu Grip"}
 
 -- 50 DT/PDT
@@ -98,20 +98,20 @@ sets.Enmity.SIRD = {															--SIRD	/	DT-PDT	/	Enmity
 -- Item sets.
 
 -- Precast sets to enhance JAs
-sets.precast.JA['Vallation'] = set_combine(sets.Enmity,{body={name="Runeist Coat +3",priority=218}, legs={name="Futhark Trousers +3",priority=107},})
-sets.precast.JA['Valiance'] = set_combine(sets.Enmity,{body={name="Runeist Coat +3",priority=218}, legs={name="Futhark Trousers +3",priority=107},})
-sets.precast.JA['Pflug'] = set_combine(sets.Enmity,{feet={name="Runeist Bottes +3",priority=74},})
+sets.precast.JA['Vallation'] = set_combine(sets.Enmity,{body={name="Runeist Coat +4",priority=218}, legs={name="Futhark Trousers +4",priority=107},})
+sets.precast.JA['Valiance'] = set_combine(sets.Enmity,{body={name="Runeist Coat +4",priority=218}, legs={name="Futhark Trousers +4",priority=107},})
+sets.precast.JA['Pflug'] = set_combine(sets.Enmity,{feet={name="Runeist Boots +4",priority=74},})
 sets.precast.JA['Battuta'] = set_combine(sets.Enmity,{
-	head={name="Futhark Bandeau +3",priority=56}, 
+	head={name="Futhark Bandeau +4",priority=56}, 
 	legs=gear.jse_empy_legs,
 	feet={name=gear.run_tank_feet,priority=76}, 
 	back=gear.tank_back
 })
-sets.precast.JA['Liement'] = set_combine(sets.Enmity,{body="Futhark Coat +3",back={name=gear.dt_moon_back,priority=500},})
-sets.precast.JA['Gambit'] = set_combine(sets.Enmity,{hands={name="Runeist Mitons +3",priority=85},})
+sets.precast.JA['Liement'] = set_combine(sets.Enmity,{body="Futhark Coat +4",back={name=gear.dt_moon_back,priority=500},})
+sets.precast.JA['Gambit'] = set_combine(sets.Enmity,{hands={name="Runeist Mitons +4",priority=85},})
 sets.precast.JA['Rayke'] = set_combine(sets.Enmity,{feet="Futhark Boots +1"})
-sets.precast.JA['Elemental Sforzo'] = set_combine(sets.Enmity,{body={name="Futhark Coat +3",priority=119},})
-sets.precast.JA['Swordplay'] = set_combine(sets.Enmity,{hands={name="Futhark Mitons +3",priority=45},})
+sets.precast.JA['Elemental Sforzo'] = set_combine(sets.Enmity,{body={name="Futhark Coat +4",priority=119},})
+sets.precast.JA['Swordplay'] = set_combine(sets.Enmity,{hands={name="Futhark Mitons +4",priority=45},})
 sets.precast.JA['Embolden'] = set_combine(sets.Enmity,{})
 sets.precast.JA['One For All'] = set_combine(sets.Enmity,{})
 sets.precast.JA['Last Resort'] = set_combine(sets.Enmity,{})
@@ -134,7 +134,7 @@ sets.precast.JA['Lunge'] = {
 sets.precast.JA['Swipe'] = sets.precast.JA['Lunge']
 
 -- Pulse sets, different stats for different rune modes, stat aligned.
-sets.precast.JA['Vivacious Pulse'] = {head={name=gear.jse_empy_head,priority=91}, neck="Incanter's Torque", legs={name="Rune. Trousers +3",priority=80},}
+sets.precast.JA['Vivacious Pulse'] = {head={name=gear.jse_empy_head,priority=91}, neck="Incanter's Torque", legs={name="Rune. Trousers +4",priority=80},}
 sets.precast.JA['Vivacious Pulse']['Ignis'] = set_combine(sets.precast.JA['Vivacious Pulse'], {})
 sets.precast.JA['Vivacious Pulse']['Gelus'] = set_combine(sets.precast.JA['Vivacious Pulse'], {})
 sets.precast.JA['Vivacious Pulse']['Flabra'] = set_combine(sets.precast.JA['Vivacious Pulse'], {})
@@ -158,14 +158,17 @@ sets.precast.JA['Tenebrae'] = set_combine(sets.Enmity, {})
 -- Fast cast sets for spells
 -- Insipiration: 26% [2/5]
 -- FC: 80%
+-- 79% without ammo (need Weatherspoon ring +1)?
+-- Could use Sworn Legs or an earring
 sets.precast.FC = {
 	ammo="Sapience Orb",																							-- 2
-	head={name="Runeist Bandeau +3",priority=109},																	-- 14
+	head={name="Runeist Bandeau +4",priority=109},																	-- 14
 	body=gear.jse_empy_body,																						-- 13
 	hands={name="Leyline Gloves",priority=25},																		-- 6-8
 	legs={name="Agwu's Slops",priority=45},																			-- 7
+	--legs="Sworn Brais"																								-- 8
 	feet={name="Carmine Greaves +1",priority=95},																	-- 8
-	neck="Baetyl Pendant",																							-- 4
+	neck="Orunmila's Torque",																						-- 4
 	waist={name="Plat. Mog. Belt",priority=500},
 	left_ear={name="Odnowa Earring +1",priority=500},																
 	right_ear={name="Tuisto Earring",priority=500},
@@ -174,12 +177,12 @@ sets.precast.FC = {
 	back=gear.fc_back,																								-- 10
 }
 		
-sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {legs="Futhark Trousers +3"})
+sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {legs="Futhark Trousers +4"})
 sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {})
 sets.precast.FC.Cure = set_combine(sets.precast.FC, {})
 
 sets.precast.FC.ValianceVallation = set_combine(sets.precast.FC, {neck={name="Unmoving Collar +1",priority=500}})
-sets.precast.FC.ValianceVallationEnhancing = set_combine(sets.precast.FC, {legs="Futhark Trousers +3", neck={name="Unmoving Collar +1",priority=500}})
+sets.precast.FC.ValianceVallationEnhancing = set_combine(sets.precast.FC, {legs="Futhark Trousers +4", neck={name="Unmoving Collar +1",priority=500}})
 
 -- Weaponskill sets
 sets.precast.WS = {
@@ -269,9 +272,9 @@ sets.midcast.FastRecast.DT = sets.precast.FC
 sets.midcast['Enhancing Magic'] = {
 	ammo=gear.dt_ammo,
 	head=gear.jse_empy_head,														-- 20%
-	body={name="Runeist Coat +3",priority=218},
+	body={name="Runeist Coat +4",priority=218},
 	hands={name="Regal Gauntlets",priority=205},									-- 20%
-	legs={ name="Futhark Trousers +3",priority=107},								-- 30%
+	legs={ name="Futhark Trousers +4",priority=107},								-- 30%
 	feet={name="Nyame Sollerets",priority=500},
 	neck="Incanter's Torque",
 	waist=gear.dt_waist,
@@ -288,7 +291,7 @@ sets.midcast['Enhancing Magic'].DT = set_combine(sets.midcast['Enhancing Magic']
 -- 39% PDT/DT
 sets.midcast['Phalanx'] = {
 	ammo=gear.dt_ammo,
-	head="Futhark Bandeau +3",														-- Phalanx +7
+	head="Futhark Bandeau +4",														-- Phalanx +7
 	body=gear.taeon_phalanx_body,													-- Phalanx +3
 	hands={name="Regal Gauntlets",priority=205},									-- 20%
 	legs=gear.taeon_phalanx_legs,													-- Phalanx +3
@@ -309,7 +312,7 @@ sets.midcast['Temper'] = {
 	ammo=gear.dt_ammo,
 	head="Carmine Mask +1",																			-- 11
 	body={name="Nyame Mail",priority=136},
-	hands="Runeist Mitons +3",																		-- 19
+	hands="Runeist Mitons +4",																		-- 19
 	legs={name="Carmine Cuisses +1",priority=50},													-- 18
 	feet={name="Nyame Sollerets",priority=68},
 	neck="Incanter's Torque",																		-- 10
@@ -328,9 +331,9 @@ sets.midcast.BarElement = sets.midcast['Temper']
 sets.midcast.BarElement.SIRD = sets.midcast['Temper']
 sets.midcast.BarElement.DT = sets.midcast['Temper']
 
-sets.midcast['Regen'] = set_combine(sets.midcast['Enhancing Magic'],{head="Runeist Bandeau +3", neck="Sacro Gorget", waist="Sroda Belt", right_ear=gear.empy_earring}) 
-sets.midcast['Regen'].SIRD = set_combine(sets.midcast['Enhancing Magic'],{head="Runeist Bandeau +3", neck="Sacro Gorget", waist="Sroda Belt", right_ear=gear.empy_earring}) 
-sets.midcast['Regen'].DT = set_combine(sets.midcast['Enhancing Magic'],{head="Runeist Bandeau +3", neck="Sacro Gorget", waist="Sroda Belt", right_ear=gear.empy_earring}) 
+sets.midcast['Regen'] = set_combine(sets.midcast['Enhancing Magic'],{head="Runeist Bandeau +4", neck="Sacro Gorget", waist="Sroda Belt", right_ear=gear.empy_earring}) 
+sets.midcast['Regen'].SIRD = set_combine(sets.midcast['Enhancing Magic'],{head="Runeist Bandeau +4", neck="Sacro Gorget", waist="Sroda Belt", right_ear=gear.empy_earring}) 
+sets.midcast['Regen'].DT = set_combine(sets.midcast['Enhancing Magic'],{head="Runeist Bandeau +4", neck="Sacro Gorget", waist="Sroda Belt", right_ear=gear.empy_earring}) 
 
 sets.midcast['Refresh'] = set_combine(sets.midcast['Enhancing Magic'],{}) 
 sets.midcast['Refresh'].SIRD = set_combine(sets.midcast['Enhancing Magic'],{})
@@ -418,7 +421,7 @@ sets.resting = {}
 sets.idle = {
 	ammo="Homiliary",																		-- 			/ 3 DT	/
 	head={name="Null Masque",priority=100},													-- 			/		/
-	body={name="Runeist Coat +3",priority=218},																
+	body={name="Runeist Coat +4",priority=218},																
 	hands={name="Regal Gauntlets",priority=205},																
 	legs={name="Nyame Flanchard",priority=114},												-- 		 	/ 9 DT	/
 	feet={name=gear.jse_empy_feet,priority=500},										--			/ 10 DT /													
@@ -529,7 +532,7 @@ sets.engaged.Ongo = set_combine(sets.engaged.DTLite ,{
 sets.engaged.Tank = {
 	ammo=gear.dt_ammo,																		-- 			/ 3 DT	/			
 	head={name="Nyame Helm",priority=91},													-- 			/ 7 DT	/
-	body={name="Runeist Coat +3",priority=218},												--					
+	body={name="Runeist Coat +4",priority=218},												--					
 	hands={name="Turms Mittens +1",priority=74},											--					
 	legs=gear.jse_empy_legs,																--   		/ 13 DT	/
 	feet={name=gear.jse_empy_feet,priority=76},												--			/ 11 DT /	

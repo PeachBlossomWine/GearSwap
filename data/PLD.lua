@@ -208,11 +208,25 @@ function job_post_midcast(spell, spellMap, eventArgs)
 
 end
 
-function job_aftercast(spell, spellMap, eventArgs)
+-- function job_aftercast(spell, spellMap, eventArgs)
     -- Lock feet after using Mana Wall.
-    if not spell.interrupted then
-		if spell.english:lower():contains('step') then
-			state.CurrentStep:cycle()
+    -- if not spell.interrupted then
+		-- if spell.english:lower():contains('step') then
+			-- state.CurrentStep:cycle()
+		-- end
+	-- end
+-- end
+
+function job_aftercast(spell)
+	local abil_recasts = windower.ffxi.get_ability_recasts()
+	if spell.english == 'Flash Nova' and not spell.interrupted then
+		windower.send_command:schedule(1.2, 'mc autosc FlashNova')
+	end
+	if spell.type == 'WeaponSkill' and not spell.interrupted then
+		if spell.english == 'Armor Break' then
+			windower.chat.input('/p '..str_using..' '..auto_translate('Armor Break').. ' -<t>-')
+			windower.send_command('gs c set weapons '..original_weapon..'; gs c autows tp 1000;')	
+			update_melee_groups()
 		end
 	end
 end

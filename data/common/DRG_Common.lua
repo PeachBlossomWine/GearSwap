@@ -286,6 +286,22 @@ sets.engaged = {
 	back=gear.jse_da_back,
 }
 
+sets.engaged.DW = {
+	ammo="Aurgelmir Orb +1",
+    head="Flam. Zucchetto +2",
+    neck="Vim Torque +1",
+    ear1="Crep. Earring",
+    ear2="Telos Earring",
+    body="Pelt. Plackart +3",
+    hands="Gleti's Gauntlets",
+    ring1="Moonlight Ring",
+    ring2="Chirich Ring +1",
+    back=gear.jse_stp_back,
+    waist="Kentarch Belt +1",
+    legs=gear.jse_empy_legs,
+    feet=gear.jse_empy_feet	
+}
+
 -- Pet LV 1+ / -33 DT
 -- 49 DT/PDT
 -- 1264 ACC
@@ -306,8 +322,21 @@ sets.engaged.DT = {
 	back=gear.jse_da_back,		
 }
 
+sets.engaged.DT.DW = {
+	ammo="Aurgelmir Orb +1",
+    head="Flam. Zucchetto +2",
+    neck="Vim Torque +1",
+    ear1="Crep. Earring",
+    ear2="Telos Earring",
+    body="Pelt. Plackart +3",
+    hands="Gleti's Gauntlets",
+    ring1="Moonlight Ring",
+    ring2="Chirich Ring +1",
+    back=gear.jse_stp_back,
+    waist="Kentarch Belt +1",
+    legs=gear.jse_empy_legs,
+    feet=gear.jse_empy_feet	
+}
+
 sets.engaged.AM = sets.engaged
 sets.engaged.AM.DT = sets.engaged.DT
-
-sets.engaged.DW = set_combine(sets.engaged, {waist="Reiki Yotai", left_ear="Suppanomimi"})
-sets.engaged.DW.DT = set_combine(sets.engaged.DT, {waist="Reiki Yotai", left_ear="Suppanomimi"})

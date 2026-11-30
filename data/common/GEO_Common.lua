@@ -60,15 +60,9 @@ else
 	gear.empy_earring = "Azimuth Earring +1"
 end
 
-
---Relic
-if item_available("Bagua Galero +4") then
-	gear.jse_relic_head = "Bagua Galero +4"
-else
-	gear.jse_relic_head = "Bagua Galero +3"
-end
-
-if item_available("Bagua Tunic +3") then
+if item_available("Bagua Tunic +4") then
+	gear.jse_relic_body = "Bagua Tunic +4"
+elseif item_available("Bagua Tunic +3") then
 	gear.jse_relic_body = "Bagua Tunic +3"
 elseif item_available("Bagua Tunic +2") then
 	gear.jse_relic_body = "Bagua Tunic +2"
@@ -78,60 +72,16 @@ else
 	gear.jse_relic_body = "Bagua Tunic"
 end
 
-if item_available("Bagua Mitaines +4") then
-	gear.jse_relic_hands = "Bagua Mitaines +4"
-else
-	gear.jse_relic_hands = "Bagua Mitaines +3"
-end
-
-if item_available("Bagua Pants +4") then
-	gear.jse_relic_legs = "Bagua Pants +4"
-else
-	gear.jse_relic_legs = "Bagua Pants +3"
-end
-
-if item_available("Bagua Sandals +4") then
-	gear.jse_relic_feet = "Bagua Sandals +4"
-else
-	gear.jse_relic_feet = "Bagua Sandals +3"
-end
-
---AF
-
-if item_available("Geomancy Tunic +4") then
-	gear.jse_af_body = "Geomancy Tunic +4"
-else
-	gear.jse_af_body = "Geomancy Tunic +3"
-end
-
-if item_available("Geomancy Pants +4") then
-	gear.jse_af_legs = "Geomancy Pants +4"
-else
-	gear.jse_af_legs = "Geomancy Pants +3"
-end
-
-if item_available("Geomancy Mitaines +4") then
-	gear.jse_af_hands = "Geomancy Mitaines +4"
-else
-	gear.jse_af_hands = "Geomancy Mitaines +3"
-end
-
-if item_available("Geomancy Sandals +4") then
-	gear.jse_af_feet = "Geomancy Sandals +4"
-else
-	gear.jse_af_feet = "Geomancy Sandals +3"
-end
-
 --------------------------------------
 -- Precast sets
 --------------------------------------
 
 -- Precast sets to enhance JAs
 sets.precast.JA.Bolster = {body=gear.jse_relic_body}
-sets.precast.JA['Life Cycle'] = {body=gear.jse_af_body, back=gear.jse_pet_back}
-sets.precast.JA['Radial Arcana'] = {feet=gear.jse_relic_feet}
-sets.precast.JA['Mending Halation'] = {legs=gear.jse_relic_legs}
-sets.precast.JA['Full Circle'] = {head=gear.jse_empy_head,hands=gear.jse_relic_hands}
+sets.precast.JA['Life Cycle'] = {body="Geomancy Tunic +4", back=gear.jse_pet_back}
+sets.precast.JA['Radial Arcana'] = {feet="Bagua Sandals +4"}
+sets.precast.JA['Mending Halation'] = {legs="Bagua Pants +4"}
+sets.precast.JA['Full Circle'] = {head=gear.jse_empy_head,hands="Bagua Mitaines +4"}
 
 sets.weapons.Idris = {main="Idris",sub="Genmei Shield"}
 sets.weapons.LorgMor = {main="Lorg Mor",sub="Genmei Shield"}
@@ -141,7 +91,7 @@ sets.weapons.DualClub = {main="Idris",sub="Bunzi's Rod"}
 -- Indi Duration in slots that would normally have skill here to make entrust more efficient.
 
 -- Relic hat for Blaze of Glory HP increase.
-sets.buff['Blaze of Glory'] = {}
+sets.buff['Blaze of Glory'] = {head="Bagua Galero +4"}
 
 -- Fast cast sets for spells
 -- RDM sub = %15
@@ -155,7 +105,7 @@ sets.precast.FC = {
 	head=gear.merlinic_fc_head,																						-- 15
 	body="Shango Robe",																								-- 8
 	hands=gear.merlinic_fc_hands,																					-- 6
-	legs=gear.jse_af_legs,																						-- 15
+	legs="Geomancy Pants +4",																						-- 15
 	feet=gear.merlinic_fc_feet,																						-- 11
 	neck="Baetyl Pendant",	    																					-- 4
 	waist="Embla Sash",																								-- 5
@@ -186,7 +136,7 @@ sets.precast.FC.Impact = set_combine(sets.precast.FC, {head=empty,body=gear.impa
 sets.precast.FC['Elemental Magic'].DT = set_combine(sets.precast.FC.DT, {left_ring="Kishar Ring",})
 sets.precast.FC['Enhancing Magic'].DT = set_combine(sets.precast.FC.DT, {})
 sets.precast.FC.Stoneskin.DT = set_combine(sets.precast.FC['Enhancing Magic'].DT, {})
-sets.precast.FC.Impact.DT = set_combine(sets.precast.FC, {head=empty,body=gear.impact_body, left_ring="Kishar Ring", right_ring="Medada's Ring", back=gear.jse_fc_back})
+sets.precast.FC.Impact.DT = set_combine(sets.precast.FC, {head=empty,body=gear.impact_body})
 
 sets.precast.FC['Dispelga'] = set_combine(sets.precast.FC, {main="Daybreak",sub="Genmei Shield"})
 
@@ -203,12 +153,12 @@ sets.precast.WS = {
     hands="Nyame Gauntlets",
     legs="Nyame Flanchard",
     feet="Nyame Sollerets",
-    neck="Null Loop",
+    neck="Fotia Gorget",
     waist="Fotia Belt",
-    left_ear="Regal Earring",
+    left_ear="Ishvara Earring",
     right_ear="Moonshade Earring",
-    left_ring="Rufescent Ring",
-	right_ring="Metamor. Ring +1",
+    left_ring="Vertigo Ring",
+    right_ring="Rufescent Ring",
 	back=gear.jse_ws_back,
 }
 
@@ -276,7 +226,7 @@ sets.midcast.Geomancy.Indi = {
 	head=gear.jse_empy_head,
 	body="Vedic Coat",
 	hands="Nyame Gauntlets",													
-	legs=gear.jse_relic_legs,															-- 15s
+	legs="Bagua Pants +4", 																-- 15s
 	feet=gear.jse_empy_feet,															-- 30s
 	neck="Incanter's Torque",
 	waist="Shinjutsu-no-Obi +1",														
@@ -354,7 +304,7 @@ sets.MagicBurst = {
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Medada's Ring",																		
+	left_ring="Metamor. Ring +1",																		
 	right_ring="Freke Ring",
 	back=gear.jse_mab_back,
 }
@@ -364,16 +314,17 @@ sets.RecoverBurst = set_combine(sets.MagicBurst, {body="Seidr Cotehardie"})
 sets.midcast['Elemental Magic'] = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
-	head=gear.BurstHead,
+	ammo="Ghastly Tathlum +1",
+	head="Agwu's Cap",
 	body=gear.jse_empy_body,
 	hands="Agwu's Gages",
 	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
-	neck="Sanctity Necklace",
-	waist="Sacro Cord",
+	feet="Agwu's Pigaches",
+	neck="Sibyl Scarf",
+	waist="Acuity Belt +1",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Medada's Ring",
+	left_ring="Metamor. Ring +1",
 	right_ring="Freke Ring",
 	back=gear.jse_mab_back,
 }
@@ -391,8 +342,8 @@ sets.midcast['Elemental Magic'].Proc = {
 	waist="Luminary Sash",
 	left_ear="Regal Earring",
 	right_ear="Malignance Earring",
-	left_ring="Evanescence Ring",
-	right_ring="Metamor. Ring +1",
+	left_ring="Metamor. Ring +1",
+	right_ring=gear.stikini_ring,
 	back=gear.jse_mab_back,
 }
 
@@ -406,8 +357,8 @@ sets.midcast['Dark Magic'] = {
 	sub="Ammurapi Shield",
 	range="Dunna",
 	head="Pixie Hairpin +1",
-	body=gear.jse_af_body,
-	hands=gear.jse_af_hands,
+	body="Geomancy Tunic +4",
+	hands="Geomancy Mitaines +4",
 	legs=gear.jse_empy_legs,
 	feet=gear.jse_empy_feet,
 	neck="Erra Pendant",
@@ -425,8 +376,8 @@ sets.midcast.Drain = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
 	range="Dunna",
-	head=gear.jse_relic_head,		-- 35
-	body=gear.jse_af_body,		-- Dark
+	head="Bagua Galero +4",			-- 35
+	body="Geomancy Tunic +4",		-- Dark
 	hands="Agwu's Gages",
 	legs=gear.jse_empy_legs,		-- Dark
 	feet="Agwu's Pigaches",			-- 15 R30
@@ -465,7 +416,7 @@ sets.midcast['Enfeebling Magic'] = {
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 	head=gear.jse_empy_head,
 	body=gear.jse_empy_body,
-	hands=gear.jse_af_hands,
+	hands="Geomancy Mitaines +4",
 	legs=gear.jse_empy_legs,
 	feet=gear.jse_empy_feet,
 	neck=gear.geo_jse_neck,
@@ -494,7 +445,27 @@ sets.midcast['Bio II'] = set_combine(sets.midcast['Enfeebling Magic'], sets.Trea
 sets.midcast['Divine Magic'] = set_combine(sets.midcast['Enfeebling Magic'], {})
 
 sets.midcast['Dispelga'] = set_combine(sets.midcast['Enfeebling Magic'].Resistant, {main="Daybreak"})
-sets.midcast['Dispelga'].DT = set_combine(sets.midcast['Enfeebling Magic'].DT, {main="Daybreak"})
+
+-- MACC gear + Conserve MP
+-- 101% Conserve MP goal, GEO has 43%, need 57% to cap
+-- CMP: 58%
+sets.midcast['Dispelga'].DT = {
+	main="Daybreak",			
+	sub="Ammurapi Shield",
+	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+	head=gear.jse_empy_head,
+	body="Vedic Coat",																-- CMP 10
+	hands="Shrieker's Cuffs",														-- CMP 7
+	legs="Vanya Slops",																-- CMP 12
+	feet=gear.jse_empy_feet,
+	neck=gear.geo_jse_neck,
+	waist="Shinjutsu-no-Obi +1",													-- CMP 15
+	left_ear="Magnetic Earring",													-- CMP 5
+	right_ear="Calamitous Earring",													-- CMP 4
+	left_ring="Kishar Ring",
+	right_ring="Metamorph Ring +1",
+	back="Solemnity Cape",															-- CMP 5
+}
 
 -- Store TP + Occult Acumen
 sets.midcast.Impact = {
@@ -595,9 +566,9 @@ sets.idle = {
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 	head="Null Masque",
 	body=gear.jse_empy_body,
-	hands=gear.jse_relic_hands,
+	hands="Bagua Mitaines +4",
 	legs="Assid. Pants +1",
-	feet=gear.jse_af_feet,
+	feet="Geomancy Sandals +4",
 	neck="Sanctity Necklace",
 	waist="Null Belt",
 	left_ear="Infused Earring",
@@ -613,9 +584,9 @@ sets.idle.DT = {
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},	
 	head="Null Masque",
 	body=gear.jse_empy_body,
-	hands=gear.jse_relic_hands,															
+	hands="Bagua Mitaines +4",															
 	legs="Agwu's Slops",																-- 9
-	feet=gear.jse_af_feet,
+	feet="Geomancy Sandals +4",
 	neck="Loricate Torque +1",															-- 6
 	waist="Null Belt",
 	left_ear={name="Odnowa Earring +1",priority=500},									-- 3
@@ -642,9 +613,9 @@ sets.idle.Pet = {																										--Regen / Pet DT
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},											-- 0 / 5
 	head=gear.jse_empy_head,																							-- 5
 	body=gear.jse_empy_body,
-	hands=gear.jse_af_hands,																						-- 0 / 13
+	hands="Geomancy Mitaines +4",																						-- 0 / 13
 	legs="Agwu's Slops",																								-- 3
-	feet=gear.jse_relic_feet,																							-- 5
+	feet="Bagua Sandals +4",																							-- 5
 	neck=gear.geo_jse_neck,
 	waist="Isa Belt",																									-- 1 / 3
 	left_ear="Odnowa Earring +1",																						
@@ -661,9 +632,9 @@ sets.idle.DT.Pet = {
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},	
 	head=gear.jse_empy_head,															-- 12							-- 5
 	body=gear.jse_empy_body,
-	hands=gear.jse_af_hands,														-- 3							-- 0 / 13
+	hands="Geomancy Mitaines +4",														-- 3							-- 0 / 13
 	legs="Agwu's Slops",																-- 9/7		
-	feet=gear.jse_relic_feet,																							-- 5
+	feet="Bagua Sandals +4",																							-- 5
 	neck=gear.geo_jse_neck,
 	waist="Isa Belt",																									-- 1 / 0
 	left_ear={name="Odnowa Earring +1",priority=500},									-- 3
@@ -717,7 +688,7 @@ sets.defense.PetPDT = sets.idle.DT.Pet
 sets.defense.NukeLock = sets.midcast['Elemental Magic']
 sets.defense.GeoLock = sets.midcast.Geomancy.Indi
 
-sets.Kiting = {feet=gear.jse_af_feet}
+sets.Kiting = {feet="Geomancy Sandals +4"}
 sets.latent_refresh = {waist="Fucho-no-obi"}
 sets.DayIdle = {}
 sets.NightIdle = {}

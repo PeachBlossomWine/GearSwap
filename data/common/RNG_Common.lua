@@ -38,7 +38,7 @@ sets.weapons.FailNot = {main="Perun +1",sub="Nusku Shield",range="Fail-Not",ammo
 sets.weapons.Naegling = {main="Naegling",sub="Nusku Shield",range="Sparrowhawk +2"}
 sets.weapons.Tauret = {main="Tauret",sub="Nusku Shield",range="Sparrowhawk +2"}
 -- K club
-sets.weapons.DualKCSavage = {main="Naegling",sub="Kraken Club",range="Sparrowhawk +2"}
+sets.weapons.DualKCSavage = {main="Naegling",sub="Kraken Club",range="Sparrowhawk +2",ammo="Hauksbok Arrow"}
 sets.weapons.DualKCTrueFlight = {main="Tauret",sub="Kraken Club",range="Gastraphetes",ammo="Quelling Bolt"}
 -- DW
 sets.weapons.DualGastra = {main="Tauret",sub="Gleti's Knife",range="Gastraphetes",ammo="Quelling Bolt"}
@@ -76,7 +76,7 @@ sets.precast.FC = {
 	left_ear="Loquac. Earring",
 	right_ear="Etiolation Earring",
 	left_ring=gear.weather_ring,
-	right_ring="Medada's Ring",
+	right_ring="Lebeche Ring",
 }
 
 sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {body="Passion Jacket"})
@@ -108,10 +108,20 @@ sets.precast.RA = {
 	right_ring="Crepuscular Ring",																		-- 3
 	back=gear.jse_snapshot_back,																		-- 10
 }
-	
-sets.precast.RA.Flurry = set_combine(sets.precast.RA, {})
-sets.precast.RA.Flurry2 = set_combine(sets.precast.RA, {})
+		
+-- Flurry = 15%
+-- 45 Snapshot + 15 -> 60
+sets.precast.RA.Flurry = set_combine(sets.precast.RA, {
+	head="Orion Beret +3",					-- "Rapid Shot"+18
+	legs="Adhemar Kecks +1",				-- "Snapshot"+10, "Rapid Shot"+13
+})
 
+-- Flurry II = 30%
+sets.precast.RA.Flurry2 = set_combine(sets.precast.RA, {
+	head="Orion Beret +3",				-- "Rapid Shot"+18
+	legs="Adhemar Kecks +1",			-- "Snapshot"+10, "Rapid Shot"+13
+	feet="Arcadian Socks +3"  			-- "Rapid Shot"+10
+})
 
 -- Weaponskill sets
 -- Default set for any weaponskill that isn't any more specifically defined
@@ -173,7 +183,7 @@ sets.precast.WS['Wildfire'] = {
 	waist="Eschan Stone",
 	left_ear="Moonshade Earring",
 	right_ear="Friomisi Earring",
-	left_ring="Medada's Ring",
+	left_ring="Regal Ring",
 	right_ring="Dingir Ring",
 	back=gear.jse_mab_back,
 }
@@ -209,7 +219,7 @@ sets.precast.WS['Flaming Arrow'] = {
 	waist="Eschan Stone",
 	left_ear="Moonshade Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Medada's Ring",
+	left_ring="Regal Ring",
 	right_ring="Beithir Ring",
 	back=gear.jse_mab_back,
 }
@@ -242,7 +252,7 @@ sets.precast.WS['Aeolian Edge'] = {
 	left_ear="Moonshade Earring",
 	right_ear="Friomisi Earring",
 	left_ring="Dingir Ring",
-	right_ring="Medada's Ring",
+	right_ring="Beithir Ring",
 	back=gear.jse_mab_back,
 }
 

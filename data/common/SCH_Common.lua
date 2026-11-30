@@ -61,7 +61,7 @@ end
 
 sets.weapons.Musa = {main="Musa",sub="Khonsu"}
 sets.weapons.Khatvanga = {main="Khatvanga",sub="Khonsu"}
-sets.weapons.Opashoro = {main="Opashoro",sub="Khonsu"}
+sets.weapons.Opashoro = {main="Opashoro",sub="Enki Strap"}
 
 -- Precast sets to enhance JAs
 
@@ -72,21 +72,29 @@ sets.precast.JA['Enlightenment'] = {body="Peda. Gown +3"}
 -- RDM Sub: 15%
 -- 82% + 11% QC
 
+-- In Myrkr situations, you lose the Main slot.
+-- In Odyssey, you lost the RDM sub.
+-- Correct Art: 10% FC, Wrong Art: -20% FC
+
+-- This below set is 81F without the weapon
+
 sets.precast.FC = {
 	main=gear.sch_fc_weapon,																	-- 10
 	sub="Khonsu",
 	ammo="Sapience Orb",																		-- 2
 	head=gear.merlinic_fc_head,																	-- 15
-	body="Agwu's Robe",																			-- 12
+	body="Agwu's Robe",																			-- 8
+	-- Better options do exist for this slot
 	hands={name="Gende. Gages +1",priority=350},												-- 7
 	legs={name="Psycloth Lappas",priority=350},													-- 7
-	feet=gear.merlinic_fc_feet,																	-- 11
-	neck="Baetyl Pendant",																		-- 4
+	feet=gear.merlinic_fc_feet,																	-- 12
+	neck="Voltsurge Torque",																		-- 4
 	waist="Embla Sash",																			-- 5
 	left_ear="Loquac. Earring",																	-- 2
 	right_ear="Malignance Earring",																-- 4
-	left_ring=gear.weather_ring,																-- 5 QC
-	right_ring={name="Gelatinous Ring +1",priority=500},
+	left_ring=gear.weather_ring,																-- 5 & QC
+	--right_ring={name="Gelatinous Ring +1",priority=500},
+	right_ring="Medada's Ring",																	-- 10
 	back="Perimede Cape",																		-- QC
 }
 
@@ -118,20 +126,22 @@ sets.precast.FC.Impact = set_combine(sets.precast.FC['Elemental Magic'], {head=e
 sets.precast.FC.Dispelga = set_combine(sets.precast.FC, {main="Daybreak",sub="Genmei Shield"})
 
 -- Weaponskill sets
+-- 1985MP for 397MP at 1k TP?
+-- WAS 1356MP for 271MP at 1k
 sets.precast.WS['Myrkr'] = {
-	ammo=gear.dt_ammo,
-	head="Nyame Helm",
-	body="Nyame Mail",
-	hands="Nyame Gauntlets",
-	legs="Nyame Flanchard",
-	feet="Nyame Sollerets",
+	ammo="Ghastly Tathlum +1",			-- Strobilus 45MP
+	head="Pixie Hairpin +1",
+	body="Adamantite Armor",
+	hands="Kaykaus Cuffs +1",
+	legs="Kaykaus Tights +1",
+	feet="Psycloth Boots",
 	neck="Fotia Gorget",
-	waist="Fotia Belt",
-	left_ear="Ishvara Earring",
+	waist="Shinjutsu-no-Obi +1",
+	left_ear="Etiolation Earring",
 	right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
-	left_ring="Vertigo Ring",
-	right_ring="Rufescent Ring",
-	back=gear.jse_mab_back,
+	left_ring="Mephitas's Ring",
+	right_ring="Mephitas's Ring +1",
+	back="Fi Follet Cape +1", --Ambu cap has 80
 }
 
 -- Midcast Sets
