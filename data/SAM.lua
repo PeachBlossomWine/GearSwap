@@ -45,8 +45,8 @@
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-    include('Sel-Include.lua')
+	-- Load and initialize the include file.
+	include('Sel-Include.lua')
 end
 
 
@@ -78,15 +78,6 @@ end
 -------------------------------------------------------------------------------------------------------------------
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 -- Set eventArgs.useMidcastGear to true if we want midcast gear equipped on precast.
-
-function select_default_macro_book()
-    -- Default macro set/book
-    if player.sub_job == 'WAR' then
-        set_macro_page(1, 12)
-    else
-        set_macro_page(1, 12)
-    end
-end
 
 function job_precast(spell, spellMap, eventArgs)
 
@@ -259,18 +250,30 @@ function job_customize_melee_set(meleeSet)
     return meleeSet
 end
 
+function job_customize_defense_set(defenseSet)
+	if state.DefenseMode.value:contains('Seigan') or state.DefenseMode.value:contains('Counter') then
+		if state.Buff.Seigan then
+			if state.Buff['Third Eye'] then
+				defenseSet = set_combine(defenseSet, sets.buff['Third Eye'])
+			else
+				defenseSet = set_combine(defenseSet, sets.buff.Seigan)
+			end
+		end
+	end
+	
+	return defenseSet
+end
+
 -- Run after the default midcast() is done.
 -- eventArgs is the same one used in job_midcast, in case information needs to be persisted.
 function job_post_midcast(spell, spellMap, eventArgs)
-    -- Effectively lock these items in place.
-    if state.HybridMode.value == 'Reraise'  or
+	-- Effectively lock these items in place.
+	if state.HybridMode.value == 'Reraise'  or
 	(state.DefenseMode.value == 'Physical' and state.PhysicalDefenseMode.value == 'PDTReraise') or
-    (state.DefenseMode.value == 'Magical' and state.MagicalDefenseMode.value == 'MDTReraise') then
-        equip(sets.Reraise)
-    end
+	(state.DefenseMode.value == 'Magical' and state.MagicalDefenseMode.value == 'MDTReraise') then
+		equip(sets.Reraise)
+	end
 end
-
-str_using = string.char(130,240,142,103,151,112,130,181,130,196)
 
 function job_aftercast(spell, spellMap, eventArgs)
 	if spell.type == 'WeaponSkill' then
@@ -300,68 +303,23 @@ function job_tick()
 end
 
 function job_buff_change(buff, gain)
-    if buff == 'Meikyo Shisui' and not gain then
-		enable('feet')
-    end
-
-	update_melee_groups()
+	if buff == 'Meikyo Shisui' and not gain then
+		internal_enable_set("OneHour")
+	end
 end
 
 -------------------------------------------------------------------------------------------------------------------
 -- User code that supplements standard library decisions.
 -------------------------------------------------------------------------------------------------------------------
 
--- Called by the 'update' self-command, for common needs.
--- Set eventArgs.handled to true if we don't want automatic equipping of gear.
-function job_update(cmdParams, eventArgs)
-	update_melee_groups()
-end
-
 -- Set eventArgs.handled to true if we don't want the automatic display to be run.
 function display_current_job_state(eventArgs)
 
 end
 
--------------------------------------------------------------------------------------------------------------------                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
-
+-------------------------------------------------------------------------------------------------------------------                                                                                                                                             
 -- Utility functions specific to this job.
 -------------------------------------------------------------------------------------------------------------------
-
-function update_melee_groups()
-	classes.CustomMeleeGroups:clear()
-	
-    if data.areas.adoulin:contains(world.area) and buffactive.Ionis then
-		classes.CustomMeleeGroups:append('Adoulin')
-    end
-
-	if player.equipment.main then
-		if player.equipment.main == "Kogarasumaru" and state.Buff['Aftermath: Lv.3'] then
-				classes.CustomMeleeGroups:append('AM')
-		end
-	end	
-end
-
-function check_jump()
-    if state.AutoJumpMode.value and player.status == 'Engaged' and player.sub_job == 'DRG' and not buffactive['SJ Restriction'] and not silent_check_amnesia() then
-        local abil_recasts = windower.ffxi.get_ability_recasts()
-
-		if player.hpp < 65 and abil_recasts[160] < latency then
-			windower.chat.input('/ja "Super Jump" <t>')
-            tickdelay = os.clock() + 1.1
-            return true
-		elseif player.tp < 901 and abil_recasts[158] < latency then
-            windower.chat.input('/ja "Jump" <t>')
-            tickdelay = os.clock() + 1.1
-            return true
-        elseif player.tp < 901 and abil_recasts[159] < latency then
-            windower.chat.input('/ja "High Jump" <t>')
-            tickdelay = os.clock() + 1.1
-            return true
-        else
-            return false
-        end
-    end
-end
 
 function check_hasso()
 	if player.status == 'Engaged' and not (state.Stance.value == 'None' or state.Buff.Hasso or state.Buff.Seigan or main_weapon_is_one_handed() or silent_check_amnesia()) then
@@ -385,6 +343,35 @@ function check_hasso()
 	return false
 end
 
+function select_default_macro_book()
+    -- Default macro set/book
+    if player.sub_job == 'WAR' then
+        set_macro_page(1, 12)
+    else
+        set_macro_page(1, 12)
+    end
+end
+function check_jump()
+    if state.AutoJumpMode.value and player.status == 'Engaged' and player.sub_job == 'DRG' and not buffactive['SJ Restriction'] and not silent_check_amnesia() then
+        local abil_recasts = windower.ffxi.get_ability_recasts()
+
+		if player.hpp < 65 and abil_recasts[160] < latency then
+			windower.chat.input('/ja "Super Jump" <t>')
+            tickdelay = os.clock() + 1.1
+            return true
+		elseif player.tp < 901 and abil_recasts[158] < latency then
+            windower.chat.input('/ja "Jump" <t>')
+            tickdelay = os.clock() + 1.1
+            return true
+        elseif player.tp < 901 and abil_recasts[159] < latency then
+            windower.chat.input('/ja "High Jump" <t>')
+            tickdelay = os.clock() + 1.1
+            return true
+        else
+            return false
+        end
+    end
+end
 function check_buff()
 	if state.AutoBuffMode.value ~= 'Off' and player.in_combat and not silent_check_amnesia() then
 		
@@ -409,3 +396,5 @@ function check_buff()
 		
 	return false
 end
+-- PBW top-level settings
+str_using = string.char(130,240,142,103,151,112,130,181,130,196)

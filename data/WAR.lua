@@ -45,11 +45,11 @@
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-    include('Sel-Include.lua')
+	-- Load and initialize the include file.
+	include('Sel-Include.lua')
 end
 
-    -- Setup vars that are user-independent.
+	-- Setup vars that are user-independent.
 function job_setup()
 
 	state.Buff['Brazen Rush'] = buffactive['Brazen Rush'] or false
@@ -78,16 +78,6 @@ end
 -------------------------------------------------------------------------------------------------------------------
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 -- Set eventArgs.useMidcastGear to true if we want midcast gear equipped on precast.
-function select_default_macro_book()
-    -- Default macro set/book
-    if player.sub_job == 'SAM' then
-        set_macro_page(1, 1)
-    elseif player.sub_job == 'NIN' then
-        set_macro_page(1, 1)
-    else
-        set_macro_page(1, 1)
-    end
-end
 
 function job_filtered_action(spell, eventArgs)
 	if spell.type == 'WeaponSkill' then
@@ -356,14 +346,10 @@ end
 
 -- Called by the 'update' self-command.
 function job_update(cmdParams, eventArgs)
-    update_melee_groups()
-	
 	if player.sub_job ~= 'SAM' and state.Stance.value ~= "None" then
 		state.Stance:set("None")
 	end
 end
-
-str_using = string.char(130,240,142,103,151,112,130,181,130,196)
 
 function job_aftercast(spell, spellMap, eventArgs)
 	if not spell.interrupted then
@@ -395,9 +381,49 @@ function job_buff_change(buff, gain)
 			lastwarcry = ''
 		end
 	end
-	update_melee_groups()
 end
 
+function job_update_melee_groups()
+	if state.Buff['Brazen Rush'] or state.Buff["Warrior's Charge"] then
+		classes.CustomMeleeGroups:append('Charge')
+	end
+	
+	if state.Buff['Mighty Strikes'] then
+		classes.CustomMeleeGroups:append('Mighty')
+	end
+end
+
+function check_hasso()
+	if player.sub_job == 'SAM' and player.status == 'Engaged' and not (state.Stance.value == 'None' or state.Buff.Hasso or state.Buff.Seigan or state.Buff['SJ Restriction'] or main_weapon_is_one_handed() or silent_check_amnesia()) then
+		
+		local abil_recasts = windower.ffxi.get_ability_recasts()
+		
+		if state.Stance.value == 'Hasso' and abil_recasts[138] < latency then
+			windower.chat.input('/ja "Hasso" <me>')
+			tickdelay = os.clock() + 1.1
+			return true
+		elseif state.Stance.value == 'Seigan' and abil_recasts[139] < latency then
+			windower.chat.input('/ja "Seigan" <me>')
+			tickdelay = os.clock() + 1.1
+			return true
+		else
+			return false
+		end
+	end
+
+	return false
+end
+
+function select_default_macro_book()
+    -- Default macro set/book
+    if player.sub_job == 'SAM' then
+        set_macro_page(1, 1)
+    elseif player.sub_job == 'NIN' then
+        set_macro_page(1, 1)
+    else
+        set_macro_page(1, 1)
+    end
+end
 function update_melee_groups()
     if player then
 		classes.CustomMeleeGroups:clear()
@@ -423,7 +449,6 @@ function update_melee_groups()
 		end
 	end
 end
-
 function check_jump()
     if state.AutoJumpMode.value and player.status == 'Engaged' and player.sub_job == 'DRG' and not buffactive['SJ Restriction'] then
         local abil_recasts = windower.ffxi.get_ability_recasts()
@@ -445,28 +470,6 @@ function check_jump()
         end
     end
 end
-
-function check_hasso()
-	if player.sub_job == 'SAM' and player.status == 'Engaged' and not (state.Stance.value == 'None' or state.Buff.Hasso or state.Buff.Seigan or state.Buff['SJ Restriction'] or main_weapon_is_one_handed() or silent_check_amnesia()) then
-		
-		local abil_recasts = windower.ffxi.get_ability_recasts()
-		
-		if state.Stance.value == 'Hasso' and abil_recasts[138] < latency then
-			windower.chat.input('/ja "Hasso" <me>')
-			tickdelay = os.clock() + 1.1
-			return true
-		elseif state.Stance.value == 'Seigan' and abil_recasts[139] < latency then
-			windower.chat.input('/ja "Seigan" <me>')
-			tickdelay = os.clock() + 1.1
-			return true
-		else
-			return false
-		end
-	end
-
-	return false
-end
-
 function check_buff()
 	if state.AutoBuffMode.value ~= 'Off' and player.in_combat and player.status == 'Engaged' then
 		
@@ -495,7 +498,6 @@ function check_buff()
 		
 	return false
 end
-
 function check_zerg_sp()
 	if state.AutoZergMode.value == 'On' and player.status == 'Engaged' and player.in_combat and not data.areas.cities:contains(world.area) then
 		
@@ -518,3 +520,5 @@ function check_zerg_sp()
 		
 	return false
 end
+-- PBW top-level settings
+str_using = string.char(130,240,142,103,151,112,130,181,130,196)

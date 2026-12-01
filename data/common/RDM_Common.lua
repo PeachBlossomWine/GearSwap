@@ -139,6 +139,7 @@ sets.weapons.Crocea = {main="Crocea Mors",sub="Ammurapi Shield"}
 sets.weapons.Sequence = {main="Sequence",sub="Ammurapi Shield"}
 sets.weapons.Naegling = {main="Naegling",sub="Ammurapi Shield"}
 sets.weapons.Maxentius = {main="Maxentius",sub="Ammurapi Shield"}
+sets.weapons.Gleti = {main="Gleti's Knife",sub="Ammurapi Shield"}
 -- DW
 sets.weapons.DualMurCea = {main="Murgleis",sub="Crocea Mors"}
 sets.weapons.DualMurgleis = {main="Murgleis",sub="Gleti's Knife"}
@@ -326,7 +327,7 @@ sets.midcast.Cure = {
     waist="Luminary Sash",
     left_ear="Regal Earring",
     right_ear="Mendi. Earring",
-    left_ring="Defending Ring",
+    left_ring="Murky Ring",
     right_ring=gear.stikini_ring,
     back="Solemnity Cape",
 }
@@ -344,7 +345,7 @@ sets.midcast.LightWeatherCure = {
     waist="Korin Obi",
     left_ear="Regal Earring",
     right_ear="Mendi. Earring",
-    left_ring="Defending Ring",
+    left_ring="Murky Ring",
     right_ring="Lebeche Ring",
     back="Solemnity Cape",
 }
@@ -374,7 +375,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Embla Sash",																-- 10%
 	left_ear="Etiolation Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_macc_back,														-- 20%
 }
@@ -405,7 +406,7 @@ sets.EnhancingSkill = {
 	waist=gear.dt_waist,
 	left_ear="Andoaa Earring",			-- 5
 	right_ear="Mimir Earring",			-- 10
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring=gear.stikini_ring,
 	back=gear.jse_skill_back,
 }
@@ -435,7 +436,7 @@ sets.midcast['Phalanx'] = {
 	waist=gear.dt_waist,
 	left_ear="Andoaa Earring",			-- 5
 	right_ear="Mimir Earring",			-- 10
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring=gear.stikini_ring,		-- 8
 	back=gear.jse_macc_back,
 }
@@ -706,7 +707,7 @@ sets.idle = {
 	waist="Null Belt",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring={name="Defending Ring",priority=50},
+	left_ring={name="Murky Ring",priority=50},
 	right_ring=gear.stikini_ring,
 	back=gear.jse_macc_back,
 }
@@ -724,7 +725,7 @@ sets.idle.DT = {
 	waist="Null Belt",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring={name="Defending Ring",priority=50},												-- 10
+	left_ring={name="Murky Ring",priority=50},												-- 10
 	right_ring=gear.stikini_ring,
 	back=gear.jse_macc_back,																	-- 10
 }
@@ -759,7 +760,7 @@ sets.defense.PDT = {
 	waist=gear.dt_waist,
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -796,3 +797,22 @@ sets.engaged = {
 }
 	
 sets.engaged.DW = set_combine(sets.engaged, {waist="Reiki Yotai", right_ear="Suppanomimi"})		
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.AccMaxTP = {ear2="Telos Earring"}
+sets.HPCure = set_combine(sets.midcast.Cure, {main="Daybreak",sub="Ammurapi Shield",ammo="Regal Gem",head="Nyame Helm",neck="Sanctity Necklace",ear1="Etiolation Earring",ear2="Odnowa Earring +1",ring2="Kunaji Ring",waist="Gishdubar Sash",legs="Nyame Flanchard"})  -- Sel uses: body="Bunzi's Robe", hands="Bokwus Gloves", ring1="Sirona's Ring", back="Engulfer Cape +1", feet="Medium's Sabots"
+sets.HPDown = {sub="Oneiros Grip",ammo="Homiliary",head="Pixie Hairpin +1",neck="Loricate Torque +1",ear2="Ethereal Earring",ring1="Mephitas's Ring +1",ring2="Metamor. Ring +1",back="Null Shawl",waist="Luminary Sash"}  -- Sel uses: main="Mpaca's Staff", ear1="Hirudinea Earring", body="Jhakri Robe +2", hands="Jhakri Cuffs +2", legs="Jhakri Slops +2", feet="Jhakri Pigaches +2"
+sets.MagicalMaxTP = {ear2="Friomisi Earring"}
+sets.MaxTP = {}  -- Sel uses: ear2="Brutal Earring"
+sets.Self_Phalanx = {main="Sakpata's Sword",head="Taeon Chapeau",ammo="Staunch Tathlum +1"}  -- Sel uses: body="Taeon Tabard", hands="Taeon Gloves", back=gear.mnd_enfeebling_jse_back, legs="Taeon Tights", feet="Taeon Boots"
+sets.resting = set_combine(sets.idle, {main="Chatoyant Staff",sub="Oneiros Grip",range=empty,ammo="Impatiens",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Ethereal Earring",ring1="Murky Ring",back="Null Shawl",waist="Null Belt"})  -- Sel uses: head="Viti. Chapeau +3", body="Lethargy Sayon +3", hands=gear.merlinic_refresh_hands, ring2="Sheltered Ring", legs=gear.merlinic_refresh_legs, feet=gear.merlinic_refresh_feet
+sets.Self_Phalanx.DW = {main="Sakpata's Sword"}  -- Sel uses: sub="Egeking"
+sets.midcast.Regen = set_combine(sets.midcast['Enhancing Magic'], {main="Bolelabunga",sub="Ammurapi Shield"})
+sets.precast.FC.DT = set_combine(sets.precast.FC, {main="Sakpata's Sword",sub="Sacro Bulwark",ammo="Impatiens",neck="Loricate Torque +1",ear1="Malignance Earring",hands="Nyame Gauntlets",ring1="Murky Ring",ring2="Lebeche Ring",back="Perimede Cape",waist="Witful Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"})  -- Sel uses: head="Atrophy Chapeau +3", ear2="Leth. Earring +1", body="Viti. Tabard +3"
+sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Hasty Pinion +1",head="Malignance Chapeau",neck="Null Loop",ear2="Crepuscular Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear1="Zennaroi Earring", ring1="Cacoethic Ring +1"

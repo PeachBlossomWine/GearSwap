@@ -169,7 +169,7 @@ sets.idle = {
 	waist=gear.mnk_tp_waist,
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_da_back,
 }
@@ -205,7 +205,7 @@ sets.defense.PDT = {
 	waist=gear.mnk_tp_waist,															-- 6
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
-	left_ring="Defending Ring",															-- 10
+	left_ring="Murky Ring",															-- 10
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_da_back,																-- 10
 }
@@ -293,8 +293,18 @@ sets.buff.Footwork = {legs=gear.jse_empy_legs, feet="Anch. Gaiters +3"}
 sets.buff.Boost = {}
 
 sets.FootworkWS = {legs=gear.jse_empy_legs, feet="Anch. Gaiters +3"}
+sets.buff.FootworkWS = sets.FootworkWS -- Sel reads sets.buff.FootworkWS
 sets.DayIdle = {}
 sets.NightIdle = {}
 sets.Knockback = {}
 sets.TreasureHunter = set_combine(sets.TreasureHunter, {hands=gear.herculean_th_hands})
 sets.Skillchain = {}
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.precast.JA.Boost.OutOfCombat = {}

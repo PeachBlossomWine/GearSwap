@@ -255,7 +255,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Embla Sash",								-- 10%
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.phys_jse_back,
 }
@@ -392,7 +392,7 @@ sets.idle = {
 	waist="Regal Belt",
 	left_ear="C. Palug Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Inyanga Ring",
 	back=gear.phys_jse_back,
 }
@@ -410,7 +410,7 @@ sets.idle.DT = {
 	waist="Regal Belt",					
 	left_ear="C. Palug Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",			-- 10
+	left_ring="Murky Ring",			-- 10
 	right_ring="Inyanga Ring",
 	back=gear.phys_jse_back,			-- 10
 }
@@ -428,7 +428,7 @@ sets.idle.Town = {
 	waist="Regal Belt",
 	left_ear="C. Palug Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Inyanga Ring",
 	back=gear.phys_jse_back,
 }
@@ -464,7 +464,7 @@ sets.idle.Avatar = {
 	waist="Regal Belt",
 	left_ear="C. Palug Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="C. Palug Ring",
 	back=gear.phys_jse_back,
 }
@@ -482,7 +482,7 @@ sets.idle.DT.Avatar = {
 	waist="Regal Belt",					-- 3
 	left_ear="C. Palug Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",			-- 10
+	left_ring="Murky Ring",			-- 10
 	right_ring="C. Palug Ring",			-- 5
 	back=gear.phys_jse_back,			-- 10
 }
@@ -524,7 +524,7 @@ sets.defense.PDT = {
 	waist="Regal Belt",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -562,3 +562,14 @@ sets.engaged = {
 sets.engaged.Avatar = sets.idle.DT.Avatar
 sets.engaged.AvatarFavor = sets.idle.DT.Avatar
 sets.engaged.Spirit = sets.idle.DT.Avatar
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.resting = set_combine(sets.idle, {ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="C. Palug Earring",ear2="Ethereal Earring",body="Shomonjijoe +1",ring1="Murky Ring",waist="Fucho-no-obi",legs="Assid. Pants +1"})  -- Sel uses: main="Mpaca's Staff", sub="Umbra Strap", head="Beckoner's Horn +1", hands=gear.merlinic_refresh_hands, ring2="Sheltered Ring", back="Umbra Cape", feet="Baayami Sabots"
+sets.buff.DTSublimation = {waist="Embla Sash"}
+sets.buff.Sublimation = {waist="Embla Sash"}

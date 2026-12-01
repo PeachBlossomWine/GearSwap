@@ -78,7 +78,7 @@ sets.precast.FC = {
 	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",			-- 2
 	right_ear="Etiolation Earring",		-- 1
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Lebeche Ring",			-- QC
 	back=gear.jse_tp_back,
 }
@@ -209,7 +209,7 @@ sets.idle = {
 	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_tp_back,
 }
@@ -225,7 +225,7 @@ sets.idle.DT = {
 	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_tp_back,
 }
@@ -246,7 +246,7 @@ sets.idle.Pet = {                       -- Master   -- Pet
 	waist="Isa Belt",                   --          3
 	left_ear="Handler's Earring +1",    --          4 
 	right_ear=gear.empy_earring,							-- Switch over for Enmerkar for 3 more DT, better than level+
-	left_ring="Defending Ring",         -- 10
+	left_ring="Murky Ring",         -- 10
 	right_ring="C. Palug Ring",         -- 5
 	back=gear.jse_petmacc_back,         --          10		-- Could switch to DT-5% if we hit 87.5% PDT without this at 10
 }
@@ -266,7 +266,7 @@ sets.defense.PDT = {
 	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back="Moonbeam Cape",
 }
@@ -418,3 +418,14 @@ sets.precast.JA['Bestial Loyalty']['Hip.Familiar'] = set_combine(sets.precast.JA
 sets.precast.JA['Bestial Loyalty'].DaringRoland = set_combine(sets.precast.JA['Bestial Loyalty'], {ammo="Feculent Broth"})
 sets.precast.JA['Bestial Loyalty'].SlimeFamiliar = set_combine(sets.precast.JA['Bestial Loyalty'], {ammo="Decaying Broth"})
 sets.precast.JA['Bestial Loyalty'].SultryPatrice = set_combine(sets.precast.JA['Bestial Loyalty'], {ammo="Putrescent Broth"})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.SpurAxe = {}  -- Sel uses: main="Skullrender"
+sets.SpurAxesDW = {}  -- Sel uses: main="Skullrender", sub="Skullrender"
+sets.idle.Pet.DW = {main="Agwu's Axe"}  -- Sel uses: sub="Astolfo"

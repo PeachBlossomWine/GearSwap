@@ -243,7 +243,7 @@ sets.ConserveMP = {						-- CMP     /    PDT/DT    /    SIRD
 	left_ear="Nourish. Earring +1",		--                         5
 	--right_ear="Magnetic Earring",		--                             8
 	right_ear="Halasz Earring",			--                             5
-	left_ring="Defending Ring",			--                10
+	left_ring="Murky Ring",			--                10
 	right_ring="Freke Ring",			--                            10
 	back=gear.jse_cure_back,			--             10
 }
@@ -314,7 +314,7 @@ sets.midcast['Sacrifice'] = sets.midcast.FastRecast
 	left_ear="Nourish. Earring +1",                                    -- 6%                        5
 	--right_ear="Magnetic Earring",                                    --                             8
 	right_ear="Halasz Earring",                                    --                             5
-	left_ring="Defending Ring",                                        --                10
+	left_ring="Murky Ring",                                        --                10
 	right_ring="Gelatinous Ring +1",			-- 07 PDT +1MDT
 	--right_ring="Freke Ring",                                        --                            10
 	back=gear.jse_cure_back,                                        -- 10%            10
@@ -361,7 +361,7 @@ sets.midcast.Cure.DT = {
 	ear2="Glorious Earring",			-- Enmity -5 2% CP II
 	body="Theo. Bliaut +4",				-- 06% CP II, Enmity -6, 3% Haste (But using +18 Solace Body except for Curagas. Same Haste on Ebers)
 	hands="Theophany Mitts +4",			-- 04% CP II, Enmity -7, 3% Haste
-	ring1="Defending Ring",				-- 10 DT
+	ring1="Murky Ring",				-- 10 DT
 	ring2="Gelatinous Ring +1",			-- 07 PDT +1MDT
 	back=gear.cure_jse_back,			-- 10 DT 10% Haste
 	waist="Luminary Sash",				-- Replaced with Korin Obi automatically if appropriate
@@ -386,7 +386,7 @@ sets.midcast.Cure.SIRD = {                                            -- Cure   
 	left_ear="Nourish. Earring +1",                                    -- 6%                        5
 	--right_ear="Magnetic Earring",                                    --                             8
 	right_ear="Halasz Earring",                                    --                             5
-	left_ring="Defending Ring",                                        --                10
+	left_ring="Murky Ring",                                        --                10
 	right_ring="Freke Ring",                                        --                            10
 	back=gear.jse_cure_back,                                        -- 10%            10
 }
@@ -732,7 +732,7 @@ sets.midcast.Stun.DT = sets.midcast['Enfeebling Magic'].DT
 	-- ear2="Eabani Earring",		
 	-- body="Theo. Bliaut +4",
 	-- hands="Inyan. Dastanas +2",	-- 04 MDT
-	-- ring1="Defending Ring",		-- 10 DT
+	-- ring1="Murky Ring",		-- 10 DT
 	-- ring2="Inyanga Ring",
 	-- back=gear.idle_jse_back,	-- 10 PDT
 	-- waist="Carrier's Sash",
@@ -758,7 +758,7 @@ sets.idle  = {
 	waist="Carrier's Sash",							-- 15 MEva
 	left_ear="Odnowa Earring +1",					-- 	(2 MDT)		/ 3 DT	/
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",						-- 			/ 10 DT	/
+	left_ring="Murky Ring",						-- 			/ 10 DT	/
 	right_ring="Gelatinous Ring +1",				-- 7 PDT (+1 MDT)	/		/
 	back=gear.idle_jse_back,						-- 10 PDT			/ 	/
 }	
@@ -784,7 +784,7 @@ sets.idle.DT = {
 	waist="Carrier's Sash",
 	left_ear="Odnowa Earring +1",					-- 			/ 3 DT	/
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",						-- 			/ 10 DT	/
+	left_ring="Murky Ring",						-- 			/ 10 DT	/
 	right_ring="Gelatinous Ring +1",				-- 7 PDT	/		/
 	back=gear.idle_jse_back,						-- 10 PDT		/  	/
 }	
@@ -813,7 +813,7 @@ sets.defense.PDT = {
 	waist="Porous Rope",
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.idle_jse_back,	-- 10 PDT
 }
@@ -856,3 +856,13 @@ sets.HPDown = {}
 sets.HPCure = {}
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
 sets.buff.Sleep = set_combine(sets.buff.Sleep, {main="Lorg Mor"})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.Refresh_Received = {back="Grapevine Cape",waist="Gishdubar Sash",feet="Inspirited Boots"}
+sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",head="Bunzi's Hat",ear1="Loquac. Earring",ear2="Malignance Earring",body="Inyanga Jubbah +2",hands="Fanatic Gloves",ring1="Kishar Ring",ring2="Lebeche Ring",back="Perimede Cape",waist="Witful Belt",legs="Aya. Cosciales +2",feet="Regal Pumps +1"})  -- Sel uses: main=gear.grioavolr_fc_staff, neck="Clr. Torque +1"

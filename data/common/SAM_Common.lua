@@ -87,7 +87,7 @@ sets.precast.FC = {
 	waist=gear.dt_waist,
 	left_ear="Loquac. Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Medada's Ring",
 	back=gear.da_jse_back,
 }
@@ -296,7 +296,7 @@ sets.idle = {
 	waist=gear.dt_waist,
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring=gear.tp_ring,
 	back=gear.da_jse_back,
 }
@@ -334,7 +334,7 @@ sets.defense.PDT = {
 	waist=gear.dt_waist,
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -405,3 +405,16 @@ sets.buff.Sengikori = {feet=gear.jse_empy_feet}
 sets.buff['Meikyo Shisui'] = {}
 
 sets.buff.Sleep = {neck="Vim Torque +1"}
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.Reraise = {}  -- Sel uses: head="Twilight Helm", body="Twilight Mail"
+sets.Skillchain = {}
+sets.buff.Seigan = {}
+sets.precast.Waltz = {head="Flam. Zucchetto +2",neck="Unmoving Collar +1",ear1="Handler's Earring +1",ring1="Asklepian Ring",back="Moonlight Cape",waist="Chaac Belt"}  -- Sel uses: ear2="Handler's Earring", body="Tartarus Platemail", hands="Flam. Manopolas +2", ring2="Valseur's Ring", legs="Wakido Haidate +3", feet="Sak. Sune-Ate +1"
+sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Hasty Pinion +1",head="Flam. Zucchetto +2",ear2="Telos Earring"})  -- Sel uses: neck="Moonbeam Nodowa", ear1="Mache Earring +1", body="Tartarus Platemail", hands="Flam. Manopolas +2", ring1="Ramuh Ring +1", ring2="Ramuh Ring +1", back=gear.stp_jse_back, waist="Olseni Belt", legs="Wakido Haidate +3", feet="Flam. Gambieras +2"

@@ -49,7 +49,7 @@ sets.Enmity = {
 	waist="Flume Belt +1",
 	left_ear={name="Cryptic Earring",priority=40},															-- 4
 	right_ear={name="Odnowa Earring +1",priority=110},
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring={name="Eihwaz Ring",priority=70},															-- 5
 	back=gear.tank_jse_back,																				-- 10
 }
@@ -200,7 +200,7 @@ sets.precast.WS['Atonement'] = {
 	waist="Fotia Belt",
 	left_ear="Moonshade Earring",
 	right_ear={name="Odnowa Earring +1", priority=110},
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring={name="Eihwaz Ring",priority=70},
 	back=gear.tank_jse_back,
 }
@@ -329,7 +329,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist={name="Audumbla Sash",priority=5},																-- 10	/	4
 	left_ear={name="Andoaa Earring",priority=5},
 	right_ear={name="Odnowa Earring +1",priority=500},														--		/	3
-	left_ring={name="Defending Ring",priority=5},															--		/	5
+	left_ring={name="Murky Ring",priority=5},															--		/	5
 	right_ring={name="Gelatinous Ring +1",priority=500},													-- 		/	7	/	
 	back=gear.dt_moon_back,	
 }
@@ -545,3 +545,17 @@ sets.engaged.Acc.Reraise = set_combine(sets.engaged.Tank, sets.Reraise)
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
 sets.buff.Sleep = set_combine(sets.buff.Sleep, {main="Caliburnus"})
 sets.buff.Cover = {body="Cab. Surcoat +4"}
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.Enhancing_Received = {}
+sets.Phalanx_Received = set_combine(sets.midcast.Phalanx, {main="Sakpata's Sword",hands="Souv. Handsch. +1",legs="Sakpata's Cuisses",feet="Souveran Schuhs +1"})  -- Sel uses: back="Weard Mantle"
+sets.Self_Healing.DT = set_combine(sets.midcast.Cure, {sub="Sacro Bulwark",ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: main="Deacon Sword", head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
+sets.midcast.FastRecast.DT = set_combine(sets.midcast.FastRecast, {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
+sets.precast.FC.DT = set_combine(sets.precast.FC, {main="Sakpata's Sword",ammo="Impatiens",neck="Voltsurge Torque",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
+sets.precast.WS.DT = set_combine(sets.precast.WS, {ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"

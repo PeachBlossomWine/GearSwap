@@ -61,6 +61,18 @@ state.AutoJumpMode = M(false, 'Auto Jump Mode')
 state.AutoCallPet = M(false, 'Auto Call Pet')
 state.AutoEmergencyShadowMode = M(false, 'Auto Emergency Shadow Mode')
 
+-- MAA / MaaLite / QAA send 'gs c MAABurst <elements>' right before casting into a skillchain.
+-- Turn on Magic Burst gear for that one nuke (Sel's 'Single' mode resets itself after the nuke).
+function handle_maaburst(cmdParams)
+	if state.MagicBurstMode and state.MagicBurstMode.value == 'Off' then
+		state.MagicBurstMode:set('Single')
+		if state.DisplayMode.value then update_job_states() end
+	end
+end
+
+-- Bag used items are put back into after use. Lookups check satchel, sack and case (find_consumable_bag in Sel-Utility).
+consumable_bag = 'sack'
+
 data.weaponskills.mythic = {
     ["Conqueror"] = "King's Justice",
     ["Glanzfaust"] = "Ascetic's Fury",
@@ -409,6 +421,16 @@ function default_zone_change(new_id,old_id)
 	else
 		state.SkipProcWeapons:reset()
 	end
+	
+	-- PBW: Sel's default_zone_change (which this one replaces) also does these. in_town gates auto food,
+	-- shadows, BST/PUP/SMN pet calls and Capacity; without this it stays true after a reload in town.
+	if data.areas.cities:contains(world.area) then
+		in_town = true
+	else
+		in_town = false
+	end
+	rolled_eleven = T{}
+	silent_can_use_cache = {['/ma']={},['/ja']={},['/ws']={}}
 	
 	if state.DisplayMode.value then update_job_states()	end
 end

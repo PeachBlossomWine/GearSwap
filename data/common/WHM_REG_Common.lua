@@ -232,7 +232,7 @@ sets.ConserveMP = {
 	waist="Luminary Sash",															-- CMP 4
 	left_ear="Magnetic Earring",													-- CMP 5
 	right_ear="Calamitous Earring",													-- CMP 4
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back="Solemnity Cape",															-- CMP 5
 }
@@ -299,7 +299,7 @@ sets.midcast.Cure.MEVA = {																							-- Cure 	/	PDT/DT
 	waist="Porous Rope",
 	left_ear={name="Odnowa Earring +1",priority=1},																		--   			3
 	right_ear="Glorious Earring",																						-- 5% II
-	left_ring="Defending Ring",																							--				10
+	left_ring="Murky Ring",																							--				10
 	right_ring={name="Gelatinous Ring +1",priority=1},																	--				7
 	back=gear.jse_cure_back,																							--				10
 }
@@ -360,7 +360,7 @@ sets.midcast.StatusRemoval = {
 	waist="Porous Rope",
 	left_ear="Odnowa Earring +1",
 	right_ear="Genmei Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",	
 	back=gear.jse_cure_back,
 }
@@ -382,7 +382,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Embla Sash",																-- 10%
 	left_ear="Andoaa Earring",														-- 5 Skill
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 }
 
@@ -569,7 +569,7 @@ sets.idle = {
 	waist="Porous Rope",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",						--			/ 10 DT	/
+	left_ring="Murky Ring",						--			/ 10 DT	/
 	right_ring="Inyanga Ring",						--			/		/	1 MP
 	back=gear.jse_cure_back,								--			/ 5 DT	/
 }
@@ -598,7 +598,7 @@ sets.idle.DT = {
 	waist="Porous Rope",
 	left_ear="Odnowa Earring +1",					
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",						-- 			/ 10 DT	/
+	left_ring="Murky Ring",						-- 			/ 10 DT	/
 	right_ring=gear.whm_dt_ring,					-- 			/		/
 	back=gear.jse_cure_back,						-- 			/ 5 DT	/
 }
@@ -619,7 +619,7 @@ sets.defense.PDT = {
 	waist="Porous Rope",
 	left_ear="Odnowa Earring +1",					
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",						-- 			/ 10 DT	/
+	left_ring="Murky Ring",						-- 			/ 10 DT	/
 	right_ring=gear.whm_dt_ring,					-- 			/		/
 	back=gear.jse_cure_back,						-- 			/ 5 DT	/
 }
@@ -659,3 +659,13 @@ sets.buff['Divine Caress'] = {main=gear.whm_aoe_weapon, hands="Ebers Mitts +1"}
 sets.HPDown = {}
 sets.HPCure = {}
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.Refresh_Received = {back="Grapevine Cape",waist="Gishdubar Sash",feet="Inspirited Boots"}
+sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",head="Bunzi's Hat",ear1="Loquac. Earring",ear2="Malignance Earring",body="Inyanga Jubbah +2",hands="Fanatic Gloves",ring1="Kishar Ring",ring2="Lebeche Ring",back="Perimede Cape",waist="Witful Belt",legs="Aya. Cosciales +2",feet="Regal Pumps +1"})  -- Sel uses: main=gear.grioavolr_fc_staff, neck="Clr. Torque +1"

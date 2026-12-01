@@ -174,7 +174,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Embla Sash",								-- 10%
 	left_ear="Andoaa Earring",						--		-5 Skill
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back="Solemnity Cape",
 }
@@ -323,7 +323,7 @@ sets.idle = {
 	waist="Porous Rope",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring=gear.stikini_ring,
 	back=gear.jse_mab_back,
 }
@@ -341,7 +341,7 @@ sets.idle.DT = {
 	waist="Porous Rope",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring=gear.stikini_ring,
 	back=gear.jse_mab_back,
 }
@@ -366,7 +366,7 @@ sets.defense.PDT = {
 	waist="Porous Rope",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -414,3 +414,12 @@ sets.engaged = {
 sets.Self_Healing = {waist="Gishdubar Sash"}
 sets.Cure_Received = {waist="Gishdubar Sash"}
 sets.Self_Refresh = {waist="Gishdubar Sash",feet="Inspirited Boots"}
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",neck="Orunmila's Torque",ear1="Malignance Earring",ear2="Loquac. Earring",ring1="Kishar Ring",ring2="Lebeche Ring",back="Perimede Cape",waist="Witful Belt"})  -- Sel uses: main=gear.grioavolr_fc_staff, head=gear.merlinic_fc_head, body="Volte Doublet", hands="Telchine Gloves", legs="Artsieq Hose", feet=gear.merlinic_fc_feet

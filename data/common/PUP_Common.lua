@@ -141,7 +141,7 @@ sets.idle = {
 	waist="Moonbow Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_pet_tank_back,
 }
@@ -237,7 +237,7 @@ sets.defense.PDT = {
 	waist="Moonbow Belt +1",
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -274,7 +274,7 @@ sets.engaged.DT = {
 	waist="Moonbow Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Niqmaddu Ring",
 	back=gear.jse_da_back,
 }

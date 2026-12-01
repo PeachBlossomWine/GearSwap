@@ -44,32 +44,32 @@
 -------------------------------------------------------------------------------------------------------------------
 
 --[[
-        Custom commands:
+		Custom commands:
 
-        Shorthand versions for each stratagem type that uses the version appropriate for
-        the current Arts.
+		Shorthand versions for each stratagem type that uses the version appropriate for
+		the current Arts.
 
-                                        Light Arts              Dark Arts
+										Light Arts              Dark Arts
 
-        gs c scholar light              Light Arts/Addendum
-        gs c scholar dark                                       Dark Arts/Addendum
-        gs c scholar cost               Penury                  Parsimony
-        gs c scholar speed              Celerity                Alacrity
-        gs c scholar aoe                Accession               Manifestation
-        gs c scholar power              Rapture                 Ebullience
-        gs c scholar duration           Perpetuance
-        gs c scholar accuracy           Altruism                Focalization
-        gs c scholar enmity             Tranquility             Equanimity
-        gs c scholar skillchain                                 Immanence
-        gs c scholar addendum           Addendum: White         Addendum: Black
+		gs c scholar light              Light Arts/Addendum
+		gs c scholar dark                                       Dark Arts/Addendum
+		gs c scholar cost               Penury                  Parsimony
+		gs c scholar speed              Celerity                Alacrity
+		gs c scholar aoe                Accession               Manifestation
+		gs c scholar power              Rapture                 Ebullience
+		gs c scholar duration           Perpetuance
+		gs c scholar accuracy           Altruism                Focalization
+		gs c scholar enmity             Tranquility             Equanimity
+		gs c scholar skillchain                                 Immanence
+		gs c scholar addendum           Addendum: White         Addendum: Black
 --]]
 
 
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-    include('Sel-Include.lua')
+	-- Load and initialize the include file.
+	include('Sel-Include.lua')
 end
 
 -- Setup vars that are user-independent.  state.Buff vars initialized here will automatically be tracked.
@@ -101,10 +101,6 @@ end
 -------------------------------------------------------------------------------------------------------------------
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 -- Set eventArgs.useMidcastGear to true if we want midcast gear equipped on precast.
-function select_default_macro_book()
-    set_macro_page(1, 18)
-end
-
 
 function job_filtered_action(spell, eventArgs)
 
@@ -230,8 +226,17 @@ end
 
 function job_post_precast(spell, spellMap, eventArgs)
 	if spell.action_type == 'Magic' then
-		if arts_active() and sets.precast.FC.Arts then
-			equip(sets.precast.FC.Arts)
+		local arts_active = arts_active()
+		if arts_active and spell.type:startswith(arts_active) and sets.precast.FC.Arts then
+			if sets.precast.FC.Arts[spell.english] then
+				equip(sets.precast.FC.Arts[spell.english])
+			elseif sets.precast.FC.Arts[spellMap] then
+				equip(sets.precast.FC.Arts[spellMap])
+			elseif sets.precast.FC.Arts[spell.skill] then
+				equip(sets.precast.FC.Arts[spell.skill])
+			else
+				equip(sets.precast.FC.Arts)
+			end
 		end
 	elseif spell.type == 'WeaponSkill' then
 		local WSset = standardize_set(get_precast_set(spell, spellMap))
@@ -316,7 +321,7 @@ function job_post_midcast(spell, spellMap, eventArgs)
 end
 
 function job_aftercast(spell, spellMap, eventArgs)
-    if not spell.interrupted then
+	if not spell.interrupted then
 		if spell.type == 'Scholar' then
 			windower.send_command:schedule(1,'gs c showcharge')
 		elseif spell.action_type == 'Magic' then
@@ -324,12 +329,9 @@ function job_aftercast(spell, spellMap, eventArgs)
 				windower.send_command('@timers c "'..spell.english..' ['..spell.target.name..']" 60 down spells/00220.png')
 			elseif state.UseCustomTimers.value and spell.english == 'Sleep II' then
 				windower.send_command('@timers c "'..spell.english..' ['..spell.target.name..']" 90 down spells/00220.png')
-			elseif spell.skill == 'Elemental Magic' and state.MagicBurstMode.value == 'Single' then
-				state.MagicBurstMode:reset()
-				if state.DisplayMode.value then update_job_states()	end
 			end
 		end
-    end
+	end
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -346,41 +348,39 @@ end
 
 -- Custom spell mapping.
 function job_get_spell_map(spell, default_spell_map)
-    if spell.action_type == 'Magic' then
-		if  default_spell_map == 'Cure' or default_spell_map == 'Curaga'  then
+	if default_spell_map == 'Cure' or default_spell_map == 'Curaga'  then
+		if state.Weapons.value ~= 'None' and not state.UnlockWeapons.value then
 			if world.weather_element == 'Light' then
-					return 'LightWeatherCure'
+				return 'MeleeLightWeatherCure'
 			elseif world.day_element == 'Light' then
-					return 'LightDayCure'
+				return 'MeleeLightDayCure'
+			else
+				return 'MeleeCure'
 			end
-		elseif spell.skill == "Enfeebling Magic" then
-			if spell.english:startswith('Dia') then
-				return "Dia"
-            elseif spell.type == "WhiteMagic" or spell.english:startswith('Frazzle') or spell.english:startswith('Distract') then
-                return 'MndEnfeebles'
-            else
-                return 'IntEnfeebles'
-            end
-        elseif spell.skill == 'Elemental Magic' and default_spell_map ~= 'ElementalEnfeeble' and not spell.english:contains('helix') then
-            if LowTierNukes:contains(spell.english) then
-                return 'LowTierNuke'
-            else
-                return 'HighTierNuke'
-            end
-        end
-    end
+		elseif world.weather_element == 'Light' then
+			return 'LightWeatherCure'
+		elseif world.day_element == 'Light' then
+			return 'LightDayCure'
+		end
+	elseif spell.skill == 'Elemental Magic' and default_spell_map ~= 'ElementalEnfeeble' and not spell.english:contains('helix') then
+		if LowTierNukes:contains(spell.english) then
+			return 'LowTierNuke'
+		else
+			return 'HighTierNuke'
+		end
+	end
 end
 
 function job_customize_idle_set(idleSet)
-    if state.Buff['Sublimation: Activated'] then
-        if (state.IdleMode.value == 'Normal' or state.IdleMode.value:contains('Sphere')) and sets.buff.Sublimation then
-            idleSet = set_combine(idleSet, sets.buff.Sublimation)
-        elseif state.IdleMode.value:contains('DT') and sets.buff.DTSublimation then
-            idleSet = set_combine(idleSet, sets.buff.DTSublimation)
-        end
-    end
+	if state.Buff['Sublimation: Activated'] then
+		if (state.IdleMode.value == 'Normal' or state.IdleMode.value:contains('Sphere')) and sets.buff.Sublimation then
+			idleSet = set_combine(idleSet, sets.buff.Sublimation)
+		elseif state.IdleMode.value:contains('DT') and sets.buff.DTSublimation then
+			idleSet = set_combine(idleSet, sets.buff.DTSublimation)
+		end
+	end
 
-    if state.IdleMode.value == 'Normal' or state.IdleMode.value:contains('Sphere') then
+	if state.IdleMode.value == 'Normal' or state.IdleMode.value:contains('Sphere') then
 		if player.mpp < 51 then
 			if sets.latent_refresh then
 				idleSet = set_combine(idleSet, sets.latent_refresh)
@@ -400,20 +400,20 @@ function job_customize_idle_set(idleSet)
 		end
    end
 
-    return idleSet
+	return idleSet
 end
 
 -- Called by the 'update' self-command.
 function job_update(cmdParams, eventArgs)
-    update_active_stratagems()
-    update_sublimation()
+	update_active_stratagems()
+	update_sublimation()
 end
 
 -- Function to display the current relevant user state when doing an update.
 -- Return true if display was handled, and you don't want the default info shown.
 function display_current_job_state(eventArgs)
-    display_current_caster_state()
-    eventArgs.handled = true
+	display_current_caster_state()
+	eventArgs.handled = true
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -422,13 +422,7 @@ end
 
 -- Called for direct player commands.
 function job_self_command(commandArgs, eventArgs)
-    if commandArgs[1]:lower() == 'scholar' then
-        handle_stratagems(commandArgs)
-        eventArgs.handled = true
-    elseif commandArgs[1]:lower() == 'elemental' then
-        handle_elemental(commandArgs)
-        eventArgs.handled = true
-	elseif commandArgs[1]:lower() == 'showcharge' then
+	if commandArgs[1]:lower() == 'showcharge' then
 		add_to_chat(204, '~~~Current Stratagem Charges Available: ['..get_current_stratagem_count()..']~~~')
 	end
 end
@@ -440,36 +434,49 @@ end
 -- Reset the state vars tracking stratagems.
 function update_active_stratagems()
 	state.Buff['Accession'] = buffactive['Accession'] or false
-    state.Buff['Ebullience'] = buffactive['Ebullience'] or false
-    state.Buff['Rapture'] = buffactive['Rapture'] or false
-    state.Buff['Perpetuance'] = buffactive['Perpetuance'] or false
-    state.Buff['Immanence'] = buffactive['Immanence'] or false
-    state.Buff['Penury'] = buffactive['Penury'] or false
-    state.Buff['Parsimony'] = buffactive['Parsimony'] or false
-    state.Buff['Celerity'] = buffactive['Celerity'] or false
-    state.Buff['Alacrity'] = buffactive['Alacrity'] or false
+	state.Buff['Ebullience'] = buffactive['Ebullience'] or false
+	state.Buff['Rapture'] = buffactive['Rapture'] or false
+	state.Buff['Perpetuance'] = buffactive['Perpetuance'] or false
+	state.Buff['Immanence'] = buffactive['Immanence'] or false
+	state.Buff['Penury'] = buffactive['Penury'] or false
+	state.Buff['Parsimony'] = buffactive['Parsimony'] or false
+	state.Buff['Celerity'] = buffactive['Celerity'] or false
+	state.Buff['Alacrity'] = buffactive['Alacrity'] or false
 	state.Buff['Manifestation'] = buffactive['Manifestation'] or false
-
-    state.Buff['Klimaform'] = buffactive['Klimaform'] or false
+	state.Buff['Tabula Rasa'] = buffactive['Tabula Rasa'] or false
+	state.Buff['Klimaform'] = buffactive['Klimaform'] or false
 end
 
 function update_sublimation()
-    state.Buff['Sublimation: Activated'] = buffactive['Sublimation: Activated'] or false
+	state.Buff['Sublimation: Activated'] = buffactive['Sublimation: Activated'] or false
 end
 
 -- Equip sets appropriate to the active buffs, relative to the spell being cast.
 function apply_grimoire_bonuses(spell, action, spellMap)
-    if state.Buff.Perpetuance and spell.type =='WhiteMagic' and spell.skill == 'Enhancing Magic' then
-        equip(sets.buff['Perpetuance'])
-    end
-    if state.Buff.Rapture and (spellMap == 'Cure' or spellMap == 'Curaga') then
-        equip(sets.buff['Rapture'])
-    end
+	if state.Buff.Perpetuance and spell.type =='WhiteMagic' and spell.skill == 'Enhancing Magic' then
+		equip(sets.buff['Perpetuance'])
+	end
+	
+	if state.Buff.Rapture and (spellMap == 'Cure' or spellMap == 'Curaga') then
+		equip(sets.buff['Rapture'])
+	end
+	
+	if state.Buff.Focalization and spell.type == 'BlackMagic' then
+		equip(sets.buff['Focalization'])
+	end
 
-    if state.Buff.Penury then
-		equip(sets.buff['Penury'])
-    elseif state.Buff.Parsimony then
-		equip(sets.buff['Parsimony'])
+    if state.Buff.Penury and (spellMap == 'Cure' or spellMap == 'Curaga' or spellMap == 'Raise') then
+        equip(sets.buff['Penury'])
+    elseif state.Buff.Parsimony and is_nuke(spell, spellMap) then
+        equip(sets.buff['Parsimony'])
+    end
+	
+	if state.Buff['Accession'] then
+		if sets.midcast[spell.name] and sets.midcast[spell.name].Accession then
+			equip(sets.midcast[spell.name].Accession)
+		elseif sets.midcast[spellMap] and sets.midcast[spellMap].Accession then
+			equip(sets.midcast[spellMap].Accession)
+		end
 	end
 	
 	if spell.element == world.weather_element then
@@ -481,9 +488,290 @@ function apply_grimoire_bonuses(spell, action, spellMap)
 	end
 end
 
--- Handling Elemental spells within Gearswap.
--- Format: gs c elemental <nuke, helix, skillchain1, skillchain2, weather>
+function handle_job_elemental(command, target)
+	if command == 'weather' then
+		local spell_recasts = windower.ffxi.get_spell_recasts()
+		
+		if target == player.id and buffactive[data.elements.storm_of[state.ElementalMode.value]] and not state.Buff.Klimaform and spell_recasts[287] < spell_latency then
+			windower.chat.input('/ma "Klimaform" <me>')
+		elseif player.job_points[(res.jobs[player.main_job_id].ens):lower()].jp_spent > 99 then
+			windower.chat.input('/ma "'..data.elements.storm_of[state.ElementalMode.value]..' II" '..target)
+		else
+			windower.chat.input('/ma "'..data.elements.storm_of[state.ElementalMode.value]..'" '.. target)
+		end
+		return true
+	elseif command:endswith('nuke') then
+		local spell_recasts = windower.ffxi.get_spell_recasts()
+		
+		if state.ElementalMode.value == 'Light' then
+			if spell_recasts[29] < spell_latency and actual_cost('Banish II') < player.mp then
+				windower.chat.input('/ma "Banish II" '..target)
+			elseif spell_recasts[28] < spell_latency and actual_cost('Banish') < player.mp then
+				windower.chat.input('/ma "Banish" '..target)
+			else
+				add_to_chat(123,'Abort: Banishes on cooldown or not enough MP.')
+			end
+		else
+			local spell_recasts = windower.ffxi.get_spell_recasts()
+			local tiers = {' V',' IV',' III',' II',''}
+			if command == 'smallnuke' then
+				tiers = {' II',''}
+			end
+
+			for k in ipairs(tiers) do
+				local spell_name = data.elements.nuke_of[state.ElementalMode.value]..tiers[k]
+				local spell_id = get_spell_id_by_name(spell_name)
+				if silent_can_cast(spell_name) and spell_recasts[spell_id] < spell_latency and actual_cost(spell_id) < player.mp then
+					windower.chat.input('/ma "'..spell_name..'" '..target)
+					return true
+				end
+			end
+			add_to_chat(123,'Abort: All '..state.ElementalMode.value..' nukes on cooldown or or not enough MP.')
+		end
+		return true
+	elseif command == 'helix' then
+		if player.job_points[(res.jobs[player.main_job_id].ens):lower()].jp_spent > 1199 then
+			windower.chat.input('/ma "'..data.elements.helix_of[state.ElementalMode.value]..'helix II" '..target)
+		else
+			windower.chat.input('/ma "'..data.elements.helix_of[state.ElementalMode.value]..'helix" '..target)
+		end
+		return true
+	elseif command:contains('skillchain') then
+		local immactive = 0
+		if state.Buff['Immanence'] then
+			immactive = 1
+		end
+
+		if player.target.type ~= "MONSTER" then
+			add_to_chat(123,'Abort: You are not targeting a monster.')
+			return true
+		elseif silent_check_silence() or buffactive.paralysis or silent_check_amnesia() then
+			add_to_chat(123,'You are disabled, cancelling skillchain.')
+			return true
+		elseif (get_current_stratagem_count() + immactive) < 2 then
+			add_to_chat(123,'Abort: You have less than two stratagems available.')
+			return true
+		elseif not (state.Buff['Dark Arts']  or state.Buff['Addendum: Black']) then
+			add_to_chat(123,"Can't use elemental skillchain commands without Dark Arts - Activating.")
+			windower.chat.input('/ja "Dark Arts" <me>')
+			return true
+		end
+		local last_character = string.sub(command, -1)
+		
+		if last_character == '1' or last_character == '2' then
+			local skillchain = data.skillchains.scholar[last_character][state.ElementalMode.value]
+			local spell_recasts = windower.ffxi.get_spell_recasts()
+			local first_spell_id = get_spell_id_by_name(skillchain.first_spell)
+			local second_spell_id = get_spell_id_by_name(skillchain.second_spell)
+			if spell_recasts[first_spell_id] > (spell_latency + 1.3*60) then
+				add_to_chat(123,'Abort: ['..skillchain.first_spell..'] waiting on recast. ('..seconds_to_clock(spell_recasts[first_spell_id]/60)..')')
+			elseif spell_recasts[second_spell_id] > (spell_latency + 6.9*60) then
+				add_to_chat(123,'Abort: ['..skillchain.second_spell..'] waiting on recast. ('..seconds_to_clock(spell_recasts[second_spell_id]/60)..')')
+			else
+				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
+				windower.chat.input('/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
+				windower.chat.input:schedule(1.3,'/ma "'..skillchain.first_spell..'" '..player.target.id)
+				windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(6.9,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
+				windower.chat.input:schedule(6.9,'/ma "'..skillchain.second_spell..'" '..player.target.id)
+			end
+		elseif last_character == '3' then
+			if state.ElementalMode.value ~= 'Fire' then
+				add_to_chat(123,'Abort: Fire is the only element with a consecutive 3-step skillchain.')
+			elseif (get_current_stratagem_count() + immactive) < 3 then
+				add_to_chat(123,'Abort: You have less than three stratagems available.')
+			else
+				local spell_recasts = windower.ffxi.get_spell_recasts()
+				local stone_id = get_spell_id_by_name('Stone')
+
+				if spell_recasts[159] > (spell_latency + 1.3*60) then
+					add_to_chat(123,'Abort: [Stone] waiting on recast. ('..seconds_to_clock(spell_recasts[159]/60)..')')
+				elseif spell_recasts[281] > (spell_latency + 6.9*60) then
+					add_to_chat(123,'Abort: [Pyrohelix] waiting on recast. ('..seconds_to_clock(spell_recasts[281]/60)..')')
+				elseif spell_recasts[283] > (spell_latency + 16.3*60) then
+					add_to_chat(123,'Abort: [Pyrohelix] waiting on recast. ('..seconds_to_clock(spell_recasts[283]/60)..')')
+				else
+					if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
+					
+					windower.chat.input('/p {Liquefaction} -'..player.target.name..'- MB: {Fire} OPEN!')
+					windower.chat.input:schedule(1.3,'/ma "Stone" '..player.target.id)
+					windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
+					windower.chat.input:schedule(6.9,'/p {Liquefaction} -'..player.target.name..'- MB: {Fire} CLOSE!')
+					windower.chat.input:schedule(6.9,'/ma "Pyrohelix" '..player.target.id)
+					windower.chat.input:schedule(13,'/ja "Immanence" <me>')
+					windower.chat.input:schedule(16.3,'/p {Fusion} -'..player.target.name..'- MB: {Fire}, {Light} CLOSE!')
+					windower.chat.input:schedule(16.3,'/ma "Ionohelix" '..player.target.id)
+				end
+			end
+		elseif last_character == '4' then
+			if (get_current_stratagem_count() + immactive) < 4 then
+				add_to_chat(123,'Abort: You have less than four stratagems available.')
+			else
+				state.CastingMode:set('Proc')
+				if state.DisplayMode.value then update_job_states()	end
+				
+				windower.chat.input('/p Starting 4-Step {Skillchain} -'..player.target.name..'-')
+				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
+				windower.chat.input:schedule(1.3,'/ma "Aero" '..player.target.id)
+				windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(6.9,'/ma "Stone" '..player.target.id)
+				windower.chat.input:schedule(11.2,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(12.5,'/ma "Water" '..player.target.id)
+				windower.chat.input:schedule(17.8,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(19.1,'/ma "Thunder" '..player.target.id)
+			end
+		elseif last_character == '5' then
+			if get_current_stratagem_count() < 5 then
+				add_to_chat(123,'Abort: You have less than five stratagems available.')
+			else
+				state.CastingMode:set('Proc')
+				if state.DisplayMode.value then update_job_states()	end
+				
+				windower.chat.input('/p Starting 5-Step {Skillchain} -'..player.target.name..'-')
+				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
+				windower.chat.input:schedule(1.3,'/ma "Stone" '..player.target.id)
+				windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(6.9,'/ma "Aero" '..player.target.id)
+				windower.chat.input:schedule(11.2,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(12.5,'/ma "Geohelix" '..player.target.id)
+				windower.chat.input:schedule(17.8,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(19.1,'/ma "Anemohelix" '..player.target.id)
+				windower.chat.input:schedule(23.4,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(24.7,'/ma "Noctohelix" '..player.target.id)
+			end
+		elseif last_character == '6' then
+			if get_current_stratagem_count() < 5 then
+				add_to_chat(123,'Abort: You have less than five stratagems available.')
+			elseif not state.Buff['Immanence'] then
+				add_to_chat(123,'Immanence not active, wait for stratagem cooldown. - Activating Immanence.')
+				windower.chat.input('/ja "Immanence" <me>')
+			else
+				state.CastingMode:set('Proc')
+				if state.DisplayMode.value then update_job_states()	end
+				windower.chat.input('/p Starting 6-Step {Skillchain} -'..player.target.name..'-')
+				windower.chat.input('/ma "Aero" <t>')
+				windower.chat.input:schedule(4.3,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(5.6,'/ma "Stone" '..player.target.id)
+				windower.chat.input:schedule(9.9,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(11.2,'/ma "Water" '..player.target.id)
+				windower.chat.input:schedule(15.5,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(16.8,'/ma "Thunder" '..player.target.id)
+				windower.chat.input:schedule(21.1,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(22.4,'/ma "Fire" '..player.target.id)
+				windower.chat.input:schedule(26.7,'/ja "Immanence" <me>')
+				windower.chat.input:schedule(28,'/ma "Thunder" '..player.target.id)
+			end
+		elseif command == 'wsskillchain' then
+			if player.tp < 1000 then
+				add_to_chat(123,"Abort: You don't have enough TP for this skillchain.")
+			else
+				local skillchain = data.skillchains.scholar['ws'][state.ElementalMode.value]
+				local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
+				local weaponskill_id = get_weaponskill_id_by_name(skillchain.weaponskill)
+
+				if not available_ws:contains(weaponskill_id) then
+					add_to_chat(123,"Abort: You don't have access to ["..skillchain.weaponskill.."].")
+					return
+				end
+				
+				local spell_recasts = windower.ffxi.get_spell_recasts()
+				local second_spell_id = get_spell_id_by_name(skillchain.second_spell)
+				
+				if spell_recasts[second_spell_id] > (spell_latency + 6.3*60) then
+					add_to_chat(123,'Abort: ['..skillchain.second_spell..'] waiting on recast. ('..seconds_to_clock(spell_recasts[second_spell_id]/60)..')')
+					return
+				end
+
+				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
+				windower.chat.input('/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
+				windower.chat.input:schedule(1.3,'/ws "'..skillchain.weaponskill..'" '..player.target.id)
+				windower.chat.input:schedule(6.3,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
+				windower.chat.input:schedule(6.3,'/ma "'..skillchain.second_spell..'" '..player.target.id)
+			end
+		elseif command == 'endskillchain' then
+			local spell_recasts = windower.ffxi.get_spell_recasts()
+			local helix_id = get_spell_id_by_name(data.elements.helix_of[state.ElementalMode.value]..'helix')
+
+			if spell_recasts[second_spell_id] > (spell_latency + 6.3*60) then
+				add_to_chat(123,'Abort: ['..skillchain.second_spell..'] waiting on recast. ('..seconds_to_clock(spell_recasts[second_spell_id]/60)..')')
+			else
+				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
+				windower.chat.input:schedule(1.3,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..state.ElementalMode.value..' CLOSE!')
+				windower.chat.input:schedule(1.3,'/ma "'..data.elements.helix_of[state.ElementalMode.value]..'helix" '..target)
+			end
+		end
+		return true
+	end
+	return false
+end
+
+-- Gets the current number of available stratagems based on the recast remaining
+-- and the level of the sch.
+function job_tick()
+	if check_arts() then return true end
+	if check_buff() then return true end
+	if check_buffup() then return true end
+    if check_zerg_sp() then return true end
+	return false
+end
+
+function check_arts()
+	--not arts_active() and 
+	if (buffup ~= '' or (not data.areas.cities:contains(world.area) and state.AutoBuffMode.value ~= 'Off')) then
+	
+		local abil_recasts = windower.ffxi.get_ability_recasts()
+
+		if state.AutoArts.value == 'Light' then
+			if not state.Buff['Addendum: White'] then
+				if not state.Buff['Light Arts'] and abil_recasts[228] < latency and not state.Buff['Addendum: White'] then
+					windower.chat.input('/ja "Light Arts" <me>')
+				elseif state.Buff['Light Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: White'] and get_current_stratagem_count() > 0 then
+					windower.chat.input('/ja "Addendum: White" <me>')
+				end
+				tickdelay = os.clock() + 2.1
+				return true
+			end		
+		elseif state.AutoArts.value == 'Dark' then
+			if not state.Buff['Addendum: Black'] then
+				if not state.Buff['Dark Arts'] and abil_recasts[232] < latency and not state.Buff['Addendum: Black'] then
+					windower.chat.input('/ja "Dark Arts" <me>')
+				elseif state.Buff['Dark Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: Black'] and get_current_stratagem_count() > 0 then
+					windower.chat.input('/ja "Addendum: Black" <me>')
+				end
+				tickdelay = os.clock() + 2.1
+				return true
+			end
+		end
+	end
+	
+	return false
+end
+
+buff_spell_lists = {
+	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
+		{Name='Haste',		Buff='Haste',		SpellID=57,		When='Always'},
+		{Name='Stoneskin',	Buff='Stoneskin',	SpellID=54,		When='Always'},
+		{Name='Klimaform',	Buff='Klimaform',	SpellID=287,	When='Combat'},
+	},
+
+	Default = {
+		{Name='Reraise',	Buff='Reraise',		SpellID=113,	Reapply=false},
+		{Name='Haste',		Buff='Haste',		SpellID=57,		Reapply=false},
+		{Name='Refresh',	Buff='Refresh',		SpellID=109,	Reapply=false},
+		{Name='Aquaveil',	Buff='Aquaveil',	SpellID=55,		Reapply=false},
+		{Name='Stoneskin',	Buff='Stoneskin',	SpellID=54,		Reapply=false},
+		{Name='Klimaform',	Buff='Klimaform',	SpellID=287,	Reapply=false},
+		{Name='Blink',		Buff='Blink',		SpellID=53,		Reapply=false},
+		{Name='Regen',		Buff='Regen',		SpellID=108,	Reapply=false},
+		{Name='Phalanx',	Buff='Phalanx',		SpellID=106,	Reapply=false},
+	},
+}
+function select_default_macro_book()
+    set_macro_page(1, 18)
+end
 function handle_elemental(cmdParams)
+	-- PBW: accept both the job_self_command form ('elemental', cmd, ...) and Sel's lib dispatcher form (cmd, ...)
+	if not cmdParams[1] or cmdParams[1]:lower() ~= 'elemental' then table.insert(cmdParams, 1, 'elemental') end
     -- cmdParams[1] == 'elemental'
     -- cmdParams[2] == ability to use
 
@@ -972,127 +1260,6 @@ function handle_elemental(cmdParams)
         add_to_chat(123,'Unrecognized elemental command.')
     end
 end
-
--- General handling of stratagems in an Arts-agnostic way.
--- Format: gs c scholar <stratagem>
-function handle_stratagems(cmdParams)
-    -- cmdParams[1] == 'scholar'
-    -- cmdParams[2] == stratagem to use
-
-    if not cmdParams[2] then
-        add_to_chat(123,'Error: No stratagem command given.')
-        return
-    end
-    local stratagem = cmdParams[2]:lower()
-
-    if stratagem == 'light' then
-        if state.Buff['Light Arts'] then
-            windower.chat.input('/ja "Addendum: White" <me>')
-        elseif state.Buff['Addendum: White'] then
-            add_to_chat(122,'Error: Addendum: White is already active.')
-        else
-            windower.chat.input('/ja "Light Arts" <me>')
-        end
-    elseif stratagem == 'dark' then
-        if state.Buff['Dark Arts'] then
-            windower.chat.input('/ja "Addendum: Black" <me>')
-        elseif state.Buff['Addendum: Black'] then
-            add_to_chat(122,'Error: Addendum: Black is already active.')
-        else
-            windower.chat.input('/ja "Dark Arts" <me>')
-        end
-    elseif state.Buff['Light Arts'] or state.Buff['Addendum: White'] then
-        if stratagem == 'cost' then
-            windower.chat.input('/ja "Penury" <me>')
-        elseif stratagem == 'speed' then
-            windower.chat.input('/ja "Celerity" <me>')
-        elseif stratagem == 'aoe' then
-            windower.chat.input('/ja "Accession" <me>')
-        elseif stratagem == 'power' then
-            windower.chat.input('/ja "Rapture" <me>')
-        elseif stratagem == 'duration' then
-            windower.chat.input('/ja "Perpetuance" <me>')
-        elseif stratagem == 'accuracy' then
-            windower.chat.input('/ja "Altruism" <me>')
-        elseif stratagem == 'enmity' then
-            windower.chat.input('/ja "Tranquility" <me>')
-        elseif stratagem == 'skillchain' then
-            add_to_chat(122,'Error: Light Arts does not have a skillchain stratagem.')
-        elseif stratagem == 'addendum' then
-            windower.chat.input('/ja "Addendum: White" <me>')
-        else
-            add_to_chat(123,'Error: Unknown stratagem ['..stratagem..']')
-        end
-    elseif state.Buff['Dark Arts']  or state.Buff['Addendum: Black'] then
-        if stratagem == 'cost' then
-            windower.chat.input('/ja "Parsimony" <me>')
-        elseif stratagem == 'speed' then
-            windower.chat.input('/ja "Alacrity" <me>')
-        elseif stratagem == 'aoe' then
-            windower.chat.input('/ja "Manifestation" <me>')
-        elseif stratagem == 'power' then
-            windower.chat.input('/ja "Ebullience" <me>')
-        elseif stratagem == 'duration' then
-            add_to_chat(122,'Error: Dark Arts does not have a duration stratagem.')
-        elseif stratagem == 'accuracy' then
-            windower.chat.input('/ja "Focalization" <me>')
-        elseif stratagem == 'enmity' then
-            windower.chat.input('/ja "Equanimity" <me>')
-        elseif stratagem == 'skillchain' then
-            windower.chat.input('/ja "Immanence" <me>')
-        elseif stratagem == 'addendum' then
-            windower.chat.input('/ja "Addendum: Black" <me>')
-        else
-            add_to_chat(123,'Error: Unknown stratagem ['..stratagem..']')
-        end
-    else
-        add_to_chat(123,'No arts has been activated yet.')
-    end
-end
-
--- Gets the current number of available stratagems based on the recast remaining
--- and the level of the sch.
-function job_tick()
-	if check_arts() then return true end
-	if check_buff() then return true end
-	if check_buffup() then return true end
-    if check_zerg_sp() then return true end
-	return false
-end
-
-function check_arts()
-	--not arts_active() and 
-	if (buffup ~= '' or (not data.areas.cities:contains(world.area) and state.AutoBuffMode.value ~= 'Off')) then
-	
-		local abil_recasts = windower.ffxi.get_ability_recasts()
-
-		if state.AutoArts.value == 'Light' then
-			if not state.Buff['Addendum: White'] then
-				if not state.Buff['Light Arts'] and abil_recasts[228] < latency and not state.Buff['Addendum: White'] then
-					windower.chat.input('/ja "Light Arts" <me>')
-				elseif state.Buff['Light Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: White'] and get_current_stratagem_count() > 0 then
-					windower.chat.input('/ja "Addendum: White" <me>')
-				end
-				tickdelay = os.clock() + 2.1
-				return true
-			end		
-		elseif state.AutoArts.value == 'Dark' then
-			if not state.Buff['Addendum: Black'] then
-				if not state.Buff['Dark Arts'] and abil_recasts[232] < latency and not state.Buff['Addendum: Black'] then
-					windower.chat.input('/ja "Dark Arts" <me>')
-				elseif state.Buff['Dark Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: Black'] and get_current_stratagem_count() > 0 then
-					windower.chat.input('/ja "Addendum: Black" <me>')
-				end
-				tickdelay = os.clock() + 2.1
-				return true
-			end
-		end
-	end
-	
-	return false
-end
-
-
 function check_buff()
 	if state.AutoBuffMode.value ~= 'Off' and not data.areas.cities:contains(world.area) then
 		local spell_recasts = windower.ffxi.get_spell_recasts()
@@ -1120,39 +1287,6 @@ function check_buff()
 		return false
 	end
 end
-
-function check_buffup()
-	if buffup ~= '' then
-		local needsbuff = false
-		for i in pairs(buff_spell_lists[buffup]) do
-			if not buffactive[buff_spell_lists[buffup][i].Buff] and silent_can_use(buff_spell_lists[buffup][i].SpellID) then
-				needsbuff = true
-				break
-			end
-		end
-	
-		if not needsbuff then
-			add_to_chat(217, 'All '..buffup..' buffs are up!')
-			buffup = ''
-			return false
-		end
-		
-		local spell_recasts = windower.ffxi.get_spell_recasts()
-		
-		for i in pairs(buff_spell_lists[buffup]) do
-			if not buffactive[buff_spell_lists[buffup][i].Buff] and silent_can_use(buff_spell_lists[buffup][i].SpellID) and spell_recasts[buff_spell_lists[buffup][i].SpellID] < spell_latency then
-				windower.chat.input('/ma "'..buff_spell_lists[buffup][i].Name..'" <me>')
-				tickdelay = os.clock() + 2
-				return true
-			end
-		end
-		
-		return false
-	else
-		return false
-	end
-end
-
 function check_zerg_sp()
 	if state.AutoZergMode.value == 'On' and player.in_combat and not data.areas.cities:contains(world.area) then
 		add_to_chat(123, 'Zerg Mode ACTIVATION')
@@ -1173,7 +1307,7 @@ function check_zerg_sp()
 		
 	return false
 end
-
+-- PBW top-level settings
 buff_spell_lists = {
 	Auto = {	
 		--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat

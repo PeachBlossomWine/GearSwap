@@ -133,7 +133,7 @@ sets.precast.WS.Proc = {
 	waist="Gishdubar Sash",
 	left_ear="Infused Earring",
 	right_ear="Telos Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -255,7 +255,7 @@ sets.idle = {
 	waist=gear.dt_waist,
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_da_back,
 }
@@ -287,7 +287,7 @@ sets.defense.PDT = {
 	waist=gear.dt_waist,
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -337,7 +337,7 @@ sets.engaged.DT = {
 	waist="Windbuffet Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
-	left_ring={name="Defending Ring",priority=500},
+	left_ring={name="Murky Ring",priority=500},
 	right_ring={name="Gere Ring",priority=250},
 	back=gear.jse_da_back,
 }
@@ -356,3 +356,14 @@ sets.buff.Innin = {} --head="Hattori Zukin +1"
 -- Extra Melee sets.  Apply these on top of melee sets.
 sets.Knockback = {}
 sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.MagicBurst = {ring1="Mujin Band"}  -- Sel uses: ring2="Locus Ring"
+sets.Skillchain = {}  -- Sel uses: legs="Ryuo Hakama"
+sets.buff.Futae = {}

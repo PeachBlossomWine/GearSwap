@@ -161,7 +161,7 @@ sets.idle = {
 	waist=gear.dt_waist,
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_tp_back,
 }
@@ -196,7 +196,7 @@ sets.defense.PDT = {
 	waist=gear.dt_waist,
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -242,3 +242,13 @@ sets.engaged.DT ={
 	right_ring="Gere Ring",
 	back=gear.jse_tp_back,
 }
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.HPDown = {ammo="Staunch Tathlum +1",head="Pixie Hairpin +1",neck="Loricate Torque +1",ear1="Ethereal Earring",ear2="Genmei Earring",body=empty,hands=empty,ring1="Metamorph Ring +1",ring2="Mephitas's Ring +1",back="Null Shawl",legs=empty,feet=empty}  -- Sel uses: waist="Cornelia's Belt"
+sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Yamarang",head="Malignance Chapeau",neck="Null Loop",ear2="Sherida Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear1="Zennaroi Earring", ring1="Cacoethic Ring +1"

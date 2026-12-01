@@ -280,7 +280,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist=gear.dt_waist,
 	left_ear={name="Odnowa Earring +1",priority=500},
 	right_ear="Andoaa Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring={name="Gelatinous Ring +1",priority=500},
 	back=gear.tank_back,
 }
@@ -319,7 +319,7 @@ sets.midcast['Temper'] = {
 	waist={name="Plat. Mog. Belt",priority=500},
 	left_ear={name="Mimir Earring",priority=10},
 	right_ear="Andoaa Earring",																		-- 5
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring={name="Stikini Ring +1",priority=10},
 	back={name=gear.dt_moon_back,priority=500},
 }
@@ -429,7 +429,7 @@ sets.idle = {
 	waist=gear.dt_waist,																	-- 4 PDT 	/		/
 	left_ear={name="Odnowa Earring +1",priority=500},										--			/		/	2 MDT
 	right_ear={name="Etiolation Earring",priority=50},
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring={name="Gelatinous Ring +1",priority=500},									-- 7  PDT	/		/	-1 MDT
 	back=gear.tank_back,																	-- 10 PDT	/		/
 }
@@ -583,3 +583,16 @@ sets.engaged.Parry = {
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
 sets.buff.Battuta = {}
 sets.buff.Embolden = {back=gear.embolden_back}
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.Phalanx_Received = {}  -- Sel uses: main="Deacon Sword", hands=gear.herculean_phalanx_hands, feet=gear.herculean_nuke_feet
+sets.latent_refresh_grip = {sub="Oneiros Grip"}
+sets.precast.Waltz = {ammo="Yamarang",head="Carmine Mask +1",neck="Unmoving Collar +1",ear2="Handler's Earring +1",ring1="Murky Ring",back="Moonlight Cape",waist="Chaac Belt",legs="Dashing Subligar"}  -- Sel uses: ear1="Enchntr. Earring +1", body=gear.herculean_waltz_body, hands=gear.herculean_waltz_hands, ring2="Valseur's Ring", feet=gear.herculean_waltz_feet
+sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Chanter's Shield",ammo="Impatiens",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Leyline Gloves",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Carmine Greaves +1"})  -- Sel uses: main="Malignance Sword", head="Rune. Bandeau +3", body="Runeist's Coat +3"
+sets.precast.JA.Warcry = set_combine(sets.Enmity, {})

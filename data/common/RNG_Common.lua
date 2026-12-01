@@ -104,7 +104,7 @@ sets.precast.RA = {
 	waist="Yemaya Belt",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Crepuscular Ring",																		-- 3
 	back=gear.jse_snapshot_back,																		-- 10
 }
@@ -324,7 +324,7 @@ sets.idle = {
 	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",					
+	left_ring="Murky Ring",					
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_midshot_back,				
 }
@@ -356,7 +356,7 @@ sets.defense.PDT = {
 	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -394,7 +394,7 @@ sets.engaged.DT = {
 	waist="Windbuffet Belt +1",
 	left_ear="Sherida Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Chirich Ring +1",
 	back=gear.jse_tp_back,
 }
@@ -406,3 +406,14 @@ sets.engaged.DW.DT = set_combine(sets.engaged.DT, {left_ear="Suppanomimi"})
 -- Custom buff sets
 --------------------------------------
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.DayIdle = {}
+sets.NightIdle = {}
+sets.buff['Velocity Shot'] = {}

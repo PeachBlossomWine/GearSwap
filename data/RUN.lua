@@ -43,24 +43,7 @@
 -------------------------------------------------------------------------------------------------------------------
 -- Setup functions for this job.  Generally should not be modified.
 -------------------------------------------------------------------------------------------------------------------
-enmitydelay = os.clock()
-flashflag = true
-foilflag = true
-blueflag = true
 
--- Select default macro book on initial load or subjob change.
-function select_default_macro_book()
-	-- Default macro set/book
-	if player.sub_job == 'BLU' then
-		set_macro_page(3, 20)
-	elseif player.sub_job == 'DRK' then
-		set_macro_page(3, 20)
-	elseif player.sub_job == 'PLD' then
-		set_macro_page(3, 20)
-	else
-		set_macro_page(1, 20)
-	end
-end
 -- Initialization function for this job file.
 function get_sets()
 
@@ -165,39 +148,12 @@ function job_post_precast(spell, spellMap, eventArgs)
 	
 end
 
-function job_filtered_action(spell, eventArgs)
-	if spell.type == 'WeaponSkill' then
-		local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
-		if available_ws:contains(80) then
-			local other_ws = S{'dimidiation','ground strike'}
-			if other_ws:contains(spell.english:lower()) then
-				windower.chat.input('/ws "Armor Break" '..spell.target.raw)
-                cancel_spell()
-				eventArgs.cancel = true
-			 elseif spell.english == "Resolution" then
-			 	windower.chat.input('/ws "Upheaval" '..spell.target.raw)
-                cancel_spell()
-				eventArgs.cancel = true
-			end
-		end
-	end
-end
-
 -- Run after the default midcast() is done.
 -- eventArgs is the same one used in job_midcast, in case information needs to be persisted.
 function job_post_midcast(spell, spellMap, eventArgs)
-    if spell.skill == 'Enhancing Magic' and state.Buff.Embolden and sets.buff.Embolden then
-        equip(sets.buff.Embolden)
-    end
+
 end
 
-str_rayke = string.char(131,140,131,67,131,78)
-str_gambit = string.char(131,75,131,147,131,114,131,98,131,103)
-str_seconds = string.char(149,98)
-str_remaining = string.char(144,99,130,232)
-str_end = string.char(143,73,130,237,130,232)
-str_duration = string.char(142,157,145,177,142,158,138,212)
-str_using = string.char(130,240,142,103,151,112,130,181,130,196)
 
 function job_aftercast(spell)
 	local abil_recasts = windower.ffxi.get_ability_recasts()
@@ -226,8 +182,14 @@ function job_aftercast(spell)
 	end
 end
 
-function job_buff_change(buff, gain)
-	update_melee_groups()
+function job_buff_change(buff, gain, eventArgs)
+	if buff == 'Embolden' then
+		if gain then
+			internal_disable_set(sets.buff.Embolden, "Ability")
+		else
+			internal_enable_set("Ability")
+		end
+	end
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -241,25 +203,25 @@ function job_customize_melee_set(meleeSet)
 		meleeSet = set_combine(meleeSet, sets.buff.Battuta)
 	end
 
-    return meleeSet
+	return meleeSet
 
 end
 
 function job_customize_defense_set(defenseSet)
-    if state.ExtraDefenseMode.value ~= 'None' and state.DefenseMode.value ~= 'None' then
-        defenseSet = set_combine(defenseSet, sets[state.ExtraDefenseMode.value])
-    end
+	if state.ExtraDefenseMode.value ~= 'None' and state.DefenseMode.value ~= 'None' then
+		defenseSet = set_combine(defenseSet, sets[state.ExtraDefenseMode.value])
+	end
 
 	if buffactive['Battuta'] and sets.buff.Battuta and player.status == 'Engaged' and state.DefenseMode.value == 'Physical' then 
 		defenseSet = set_combine(defenseSet, sets.buff.Battuta)
 	end
 	
-    return defenseSet
+	return defenseSet
 end
 
 -- Modify the default idle set after it was constructed.
 function job_customize_idle_set(idleSet)
-    if player.mpp < 51 and (state.IdleMode.value == 'Normal' or state.IdleMode.value:contains('Sphere')) then
+	if player.mpp < 51 and (state.IdleMode.value == 'Normal' or state.IdleMode.value:contains('Sphere')) then
 		if sets.latent_refresh then
 			idleSet = set_combine(idleSet, sets.latent_refresh)
 		end
@@ -271,14 +233,12 @@ function job_customize_idle_set(idleSet)
 				idleSet = set_combine(idleSet, sets.latent_refresh_grip)
 			end
 		end
-    end
+	end
 
-    return idleSet
+	return idleSet
 end
 
 function job_update(cmdParams, eventArgs)
-	update_melee_groups()
-	
 	if player.sub_job ~= 'SAM' and state.Stance.value ~= "None" then
 		state.Stance:set("None")
 	end
@@ -290,10 +250,8 @@ end
 
 -- Handle notifications of general user state change.
 function job_state_change(stateField, newValue, oldValue)
-    classes.CustomDefenseGroups:clear()
-    classes.CustomDefenseGroups:append(state.ExtraDefenseMode.current)
-    classes.CustomMeleeGroups:clear()
-    classes.CustomMeleeGroups:append(state.ExtraDefenseMode.current)
+	classes.CustomMeleeGroups:clear()
+	classes.CustomMeleeGroups:append(state.ExtraDefenseMode.current)
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -302,6 +260,7 @@ end
 
 function job_self_command(commandArgs, eventArgs)
 	if commandArgs[1]:lower() == 'subjobenmity' then
+		eventArgs.handled = true -- PBW: Sel's dispatcher would otherwise also run handle_subjobenmity
 
 		if player.target.type ~= "MONSTER" then
 			add_to_chat(123,'Abort: You are not targeting a monster.')
@@ -441,10 +400,10 @@ end
 -------------------------------------------------------------------------------------------------------------------
 
 function weather_rune_match()
-    weather_rune = buffactive[data.elements.rune_of[world.weather_element] or '']
-    day_rune = buffactive[data.elements.rune_of[world.day_element] or '']
-    
-    if weather_rune or day_rune then
+	weather_rune = buffactive[data.elements.rune_of[world.weather_element] or '']
+	day_rune = buffactive[data.elements.rune_of[world.day_element] or '']
+	
+	if weather_rune or day_rune then
 		return true
 	else
 		return false
@@ -453,14 +412,14 @@ end
 
 -- Get a count of the number of runes of a given type
 function rune_count(rune)
-    local count = 0
-    local current_time = os.time()
-    for _,entry in pairs(rune_timers) do
-        if entry.rune == rune and entry.expires > current_time then
-            count = count + 1
-        end
-    end
-    return count
+	local count = 0
+	local current_time = os.time()
+	for _,entry in pairs(rune_timers) do
+		if entry.rune == rune and entry.expires > current_time then
+			count = count + 1
+		end
+	end
+	return count
 end
 
 function job_tick()
@@ -479,6 +438,102 @@ function job_tick()
 	return false
 end
 
+
+function check_hasso()
+	if player.sub_job == 'SAM' and player.status == 'Engaged' and wielding() == 'Two-Handed' and state.Stance.value ~= 'None' and not (state.Buff.Hasso or state.Buff.Seigan or buffactive['SJ Restriction'] or silent_check_amnesia()) then
+		
+		local abil_recasts = windower.ffxi.get_ability_recasts()
+		
+		if state.Stance.value == 'Hasso' and abil_recasts[138] < latency then
+			windower.chat.input('/ja "Hasso" <me>')
+			add_tick_delay()
+			return true
+		elseif state.Stance.value == 'Seigan' and abil_recasts[139] < latency then
+			windower.chat.input('/ja "Seigan" <me>')
+			add_tick_delay()
+			return true
+		end
+	
+	end
+		
+	return false
+end
+
+buff_spell_lists = {
+	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
+		{Name='Crusade',	Buff='Enmity Boost',	SpellID=476,	When='Combat'},
+		{Name='Temper',		Buff='Multi Strikes',	SpellID=493,	When='Engaged'},
+		{Name='Phalanx',	Buff='Phalanx',			SpellID=106,	When='Always'},
+		{Name='Refresh',	Buff='Refresh',			SpellID=109,	When='Idle'},
+	},
+
+	Default = {
+		{Name='Crusade',	Buff='Enmity Boost',	SpellID=476,	Reapply=false},
+		{Name='Temper',		Buff='Multi Strikes',	SpellID=493,	Reapply=false},
+		{Name='Haste',		Buff='Haste',			SpellID=57,		Reapply=false},
+		{Name='Refresh',	Buff='Refresh',			SpellID=109,	Reapply=false},
+		{Name='Phalanx',	Buff='Phalanx',			SpellID=106,	Reapply=false},
+	},
+	
+	Tank = {
+		{Name='Crusade',	Buff='Enmity Boost',	SpellID=476,	Reapply=false},
+		{Name='Cocoon',		Buff='Defense Boost',	SpellID=547,	Reapply=false},
+		{Name='Haste',		Buff='Haste',			SpellID=57,		Reapply=false},
+		{Name='Refresh',	Buff='Refresh',			SpellID=109,	Reapply=false},
+		{Name='Phalanx',	Buff='Phalanx',			SpellID=106,	Reapply=false},
+	},
+	
+	Full = {
+		{Name='Crusade',	Buff='Enmity Boost',	SpellID=476,	Reapply=false},
+		{Name='Temper',		Buff='Multi Strikes',	SpellID=493,	Reapply=false},
+		{Name='Haste',		Buff='Haste',			SpellID=57,		Reapply=false},
+		{Name='Refresh',	Buff='Refresh',			SpellID=109,	Reapply=false},
+		{Name='Aquaveil',	Buff='Aquaveil',		SpellID=55,		Reapply=false},
+		{Name='Stoneskin',	Buff='Stoneskin',		SpellID=54,		Reapply=false},
+		{Name='Blink',		Buff='Blink',			SpellID=53,		Reapply=false},
+		{Name='Phalanx',	Buff='Phalanx',			SpellID=106,	Reapply=false},
+		{Name='Regen IV',	Buff='Regen',			SpellID=477,	Reapply=false},
+	},
+	Melee = {
+		{Name='Temper',		Buff='Multi Strikes',	SpellID=493,	Reapply=false},
+		{Name='Haste',		Buff='Haste',			SpellID=57,		Reapply=false},
+		{Name='Refresh',	Buff='Refresh',			SpellID=109,	Reapply=false},
+		{Name='Aquaveil',	Buff='Aquaveil',		SpellID=55,		Reapply=false},
+		{Name='Stoneskin',	Buff='Stoneskin',		SpellID=54,		Reapply=false},
+		{Name='Blink',		Buff='Blink',			SpellID=53,		Reapply=false},
+		{Name='Phalanx',	Buff='Phalanx',			SpellID=106,	Reapply=false},
+		{Name='Regen IV',	Buff='Regen',			SpellID=477,	Reapply=false},
+	},
+}
+function select_default_macro_book()
+	-- Default macro set/book
+	if player.sub_job == 'BLU' then
+		set_macro_page(3, 20)
+	elseif player.sub_job == 'DRK' then
+		set_macro_page(3, 20)
+	elseif player.sub_job == 'PLD' then
+		set_macro_page(3, 20)
+	else
+		set_macro_page(1, 20)
+	end
+end
+function job_filtered_action(spell, eventArgs)
+	if spell.type == 'WeaponSkill' then
+		local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
+		if available_ws:contains(80) then
+			local other_ws = S{'dimidiation','ground strike'}
+			if other_ws:contains(spell.english:lower()) then
+				windower.chat.input('/ws "Armor Break" '..spell.target.raw)
+                cancel_spell()
+				eventArgs.cancel = true
+			 elseif spell.english == "Resolution" then
+			 	windower.chat.input('/ws "Upheaval" '..spell.target.raw)
+                cancel_spell()
+				eventArgs.cancel = true
+			end
+		end
+	end
+end
 function check_flash_foil()
 	local spell_recasts = windower.ffxi.get_spell_recasts()
 	local now = os.clock()
@@ -518,7 +573,6 @@ function check_flash_foil()
 		return false
 	end
 end
-
 function check_autotankfull()
 	if (silent_check_amnesia() or not buffactive[state.RuneElement.value]) then return false end
 	local abil_recasts = windower.ffxi.get_ability_recasts()
@@ -548,37 +602,6 @@ function check_autotankfull()
 		return false
 	end
 end
-
-function update_melee_groups()
-	if player.equipment.main then
-		classes.CustomMeleeGroups:clear()
-		
-		if player.equipment.main == "Epeolatry" and state.Buff['Aftermath: Lv.3'] then
-				classes.CustomMeleeGroups:append('AM')
-		end
-	end	
-end
-
-function check_hasso()
-if player.sub_job == 'SAM' and player.status == 'Engaged' and not (state.Stance.value == 'None' or state.Buff.Hasso or state.Buff.Seigan or state.Buff['SJ Restriction'] or main_weapon_is_one_handed() or silent_check_amnesia()) then
-		
-		local abil_recasts = windower.ffxi.get_ability_recasts()
-		
-		if state.Stance.value == 'Hasso' and abil_recasts[138] < latency then
-			windower.chat.input('/ja "Hasso" <me>')
-			tickdelay = os.clock() + 1.1
-			return true
-		elseif state.Stance.value == 'Seigan' and abil_recasts[139] < latency then
-			windower.chat.input('/ja "Seigan" <me>')
-			tickdelay = os.clock() + 1.1
-			return true
-		end
-	
-	end
-		
-	return false
-end
-
 function check_buff()
 	if state.AutoBuffMode.value ~= 'Off' and not data.areas.cities:contains(world.area) then
 		local spell_recasts = windower.ffxi.get_spell_recasts()
@@ -615,39 +638,67 @@ function check_buff()
 		
 	return false
 end
+-- PBW top-level settings
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- __________.__                                ________                          __               .__.__  __      __  .__    .__           _____.__.__              
+-- \______   |  |   ____ _____    ______ ____   \______ \   ____     ____   _____/  |_    ____   __| _|___/  |_  _/  |_|  |__ |__| ______ _/ ____|__|  |   ____      
+--  |     ___|  | _/ __ \\__  \  /  ____/ __ \   |    |  \ /  _ \   /    \ /  _ \   __\ _/ __ \ / __ ||  \   __\ \   __|  |  \|  |/  ___/ \   __\|  |  | _/ __ \     
+--  |    |   |  |_\  ___/ / __ \_\___ \\  ___/   |    `   (  <_> ) |   |  (  <_> |  |   \  ___// /_/ ||  ||  |    |  | |   Y  |  |\___ \   |  |  |  |  |_\  ___/     
+--  |____|   |____/\___  (____  /____  >\___  > /_______  /\____/  |___|  /\____/|__|    \___  \____ ||__||__|    |__| |___|  |__/____  >  |__|  |__|____/\___  > /\ 
+--                     \/     \/     \/     \/          \/              \/                   \/     \/                      \/        \/                      \/  \/ 
+--
+--	Please do not edit this file!							Please do not edit this file!							Please do not edit this file!
+--
+--	Editing this file will cause you to be unable to use Github Desktop to update!
+--
+--	Any changes you wish to make in this file you should be able to make by overloading. That is Re-Defining the same variables or functions in another file, by copying and
+--	pasting them to a file that is loaded after the original file, all of my library files, and then job files are loaded first.
+--	The last files to load are the ones unique to you. User-Globals, Charactername-Globals, Charactername_Job_Gear, in that order, so these changes will take precedence.
+--
+--	You may wish to "hook" into existing functions, to add functionality without losing access to updates or fixes I make, for example, instead of copying and editing
+--	status_change(), you can instead use the function user_status_change() in the same manner, which is called by status_change() if it exists, most of the important 
+--  gearswap functions work like this in my files, and if it's unique to a specific job, user_job_status_change() would be appropriate instead.
+--
+--  Variables and tables can be easily redefined just by defining them in one of the later loaded files: autofood = 'Miso Ramen' for example.
+--  States can be redefined as well: state.HybridMode:options('Normal','PDT') though most of these are already redefined in the gear files for editing there.
+--	Commands can be added easily with: user_self_command(commandArgs, eventArgs) or user_job_self_command(commandArgs, eventArgs)
+--
+--	If you're not sure where is appropriate to copy and paste variables, tables and functions to make changes or add them:
+--		User-Globals.lua - 			This file loads with all characters, all jobs, so it's ideal for settings and rules you want to be the same no matter what.
+--		Charactername-Globals.lua -	This file loads with one character, all jobs, so it's ideal for gear settings that are usable on all jobs, but unique to this character.
+--		Charactername_Job_Gear.lua-	This file loads only on one character, one job, so it's ideal for things that are specific only to that job and character.
+--
+--
+--	If you still need help, feel free to contact me on discord or ask in my chat for help: https://discord.gg/ug6xtvQ
+--  !Please do NOT message me in game about anything third party related, though you're welcome to message me there and ask me to talk on another medium.
+--
+--  Please do not edit this file!							Please do not edit this file!							Please do not edit this file!
+-- __________.__                                ________                          __               .__.__  __      __  .__    .__           _____.__.__              
+-- \______   |  |   ____ _____    ______ ____   \______ \   ____     ____   _____/  |_    ____   __| _|___/  |_  _/  |_|  |__ |__| ______ _/ ____|__|  |   ____      
+--  |     ___|  | _/ __ \\__  \  /  ____/ __ \   |    |  \ /  _ \   /    \ /  _ \   __\ _/ __ \ / __ ||  \   __\ \   __|  |  \|  |/  ___/ \   __\|  |  | _/ __ \     
+--  |    |   |  |_\  ___/ / __ \_\___ \\  ___/   |    `   (  <_> ) |   |  (  <_> |  |   \  ___// /_/ ||  ||  |    |  | |   Y  |  |\___ \   |  |  |  |  |_\  ___/     
+--  |____|   |____/\___  (____  /____  >\___  > /_______  /\____/  |___|  /\____/|__|    \___  \____ ||__||__|    |__| |___|  |__/____  >  |__|  |__|____/\___  > /\ 
+--                     \/     \/     \/     \/          \/              \/                   \/     \/                      \/        \/                      \/  \/ 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-function check_buffup()
-	if buffup ~= '' then
-		local needsbuff = false
-		for i in pairs(buff_spell_lists[buffup]) do
-			if not buffactive[buff_spell_lists[buffup][i].Buff] and silent_can_use(buff_spell_lists[buffup][i].SpellID) then
-				needsbuff = true
-				break
-			end
-		end
-	
-		if not needsbuff then
-			add_to_chat(217, 'All '..buffup..' buffs are up!')
-			buffup = ''
-			return false
-		end
-		
-		local spell_recasts = windower.ffxi.get_spell_recasts()
-		
-		for i in pairs(buff_spell_lists[buffup]) do
-			if not buffactive[buff_spell_lists[buffup][i].Buff] and silent_can_use(buff_spell_lists[buffup][i].SpellID) and spell_recasts[buff_spell_lists[buffup][i].SpellID] < spell_latency then
-				windower.chat.input('/ma "'..buff_spell_lists[buffup][i].Name..'" <me>')
-				tickdelay = os.clock() + 2
-				return true
-			end
-		end
-		
-		return false
-	else
-		return false
-	end
-end
+-------------------------------------------------------------------------------------------------------------------
+-- Setup functions for this job.  Generally should not be modified.
+-------------------------------------------------------------------------------------------------------------------
+enmitydelay = os.clock()
+flashflag = true
+foilflag = true
+blueflag = true
 
+-- Select default macro book on initial load or subjob change.
+-- PBW top-level settings
+str_rayke = string.char(131,140,131,67,131,78)
+str_gambit = string.char(131,75,131,147,131,114,131,98,131,103)
+str_seconds = string.char(149,98)
+str_remaining = string.char(144,99,130,232)
+str_end = string.char(143,73,130,237,130,232)
+str_duration = string.char(142,157,145,177,142,158,138,212)
+str_using = string.char(130,240,142,103,151,112,130,181,130,196)
+-- PBW top-level settings
 buff_spell_lists = {
 	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
 		-- {Name='Phalanx',	Buff='Phalanx',			SpellID=106,	When='Always'},

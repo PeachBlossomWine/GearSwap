@@ -52,11 +52,14 @@
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-	include('Sel-Include.lua')
+		-- Load and initialize the include file.
+		include('Sel-Include.lua')
 end
 
 function job_setup()
+	-- From Sel (used by merged code)
+	state.AutoRewardMode = M(true, 'Auto Reward Mode')
+
 
 	state.Buff['Killer Instinct'] = buffactive['Killer Instinct'] or false
 	state.Buff["Unleash"] = buffactive["Unleash"] or false
@@ -255,31 +258,23 @@ end
 -------------------------------------------------------------------------------------------------------------------
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 -- Set eventArgs.useMidcastGear to true if we want midcast gear equipped on precast.
-function select_default_macro_book()
-	-- Default macro set/book
-	if player.sub_job == 'WAR' then
-		set_macro_page(1, 9)
-	else
-		set_macro_page(1, 9)
-	end
-end
 
 function job_filtered_action(spell, eventArgs)
 
 end
 
 function job_filter_precast(spell, spellMap, eventArgs)
-    if spell.english == "Bestial Loyalty" then
+	if spell.english == "Bestial Loyalty" then
 
 		local abil_recasts = windower.ffxi.get_ability_recasts()
 
 		if abil_recasts[94] ~= 0 then
-            send_command('@input /ja "Call Beast" <me>')
-            eventArgs.cancel = true
-            return
+				windower.chat.input('/ja "Call Beast" <me>')
+				eventArgs.cancel = true
+				return
 		end
 
-    end
+	end
 end
 
 function job_precast(spell, spellMap, eventArgs)
@@ -439,10 +434,381 @@ function job_midcast(spell, spellMap, eventArgs)
 
 end
 
-str_seconds = string.char(149,98)
-str_remaining = string.char(144,99,130,232)
-str_using = string.char(130,240,142,103,151,112,130,181,130,196)
+function job_post_aftercast(spell, spellMap, eventArgs)
+	if spell.type == 'Monster' then
+		petWillAct = os.clock()
 
+		if spell.interrupted then
+			return
+		end
+
+		if state.DefenseMode.value ~= 'None' and not state.Buff["Unleash"] then
+			return
+		end
+
+		local currentSet = get_pet_midcast_set(spell, spellMap)
+
+		if magic_ready_moves:contains(spell.english) then
+			if debuff_ready_moves:contains(spell.english) and sets.midcast.Pet.DebuffReady then
+				currentSet = set_combine(currentSet, sets.midcast.Pet.DebuffReady)
+			else
+				if sets.midcast.Pet.MagicReady[state.OffenseMode.value] then
+					currentSet = set_combine(currentSet, sets.midcast.Pet.MagicReady[state.OffenseMode.value])
+				else
+					currentSet = set_combine(currentSet, sets.midcast.Pet.MagicReady)
+				end
+			end
+
+		elseif physical_debuff_ready_moves:contains(spell.english) and sets.midcast.Pet.PhysicalDebuffReady then
+			currentSet = set_combine(currentSet, sets.midcast.Pet.PhysicalDebuffReady)
+		elseif multi_hit_ready_moves:contains(spell.english) and sets.midcast.Pet.MultiHitReady then
+			currentSet = set_combine(currentSet, sets.midcast.Pet.MultiHitReady)
+		else
+			if sets.midcast.Pet[state.OffenseMode.value] then
+				currentSet = set_combine(currentSet, sets.midcast.Pet[state.OffenseMode.value])
+			else
+				currentSet = set_combine(currentSet, sets.midcast.Pet.WS)
+			end
+		end
+
+		-- Check correlation mode for favorable and equip related gear.
+		if state.CorrelationMode.value == "Favorable" then
+			currentSet = set_combine(currentSet, sets.midcast.Pet.Favorable)
+		end
+
+		-- If Pet TP, before bonuses, is less than a certain value then equip Nukumi Manoplas +1
+		if tp_based_ready_moves:contains(spell.english) then
+			if pet.tp < 1900 or (PetJob ~= 'Warrior' and pet.tp < 2400) then
+				currentSet = set_combine(currentSet, sets.midcast.Pet.TPBonus)
+			end
+		end
+		
+		equip(currentSet)
+		
+		if state.Buff["Unleash"] and UnleashLock and not UnleashLocked then
+			UnleashLocked = true
+			internal_disable_set(currentSet, "OneHour")
+			add_to_chat(217, "Unleash is on, locking your current Ready set.")
+			eventArgs.handled = true
+		end
+
+	elseif spell.english == "Bestial Loyalty" or spell.english == 'Call Beast' then
+		eventArgs.handled = true
+	end
+end
+
+-------------------------------------------------------------------------------------------------------------------
+-- Customization hook for idle sets.
+-------------------------------------------------------------------------------------------------------------------
+
+function job_customize_idle_set(idleSet)
+	if pet.isvalid and can_dual_wield then
+		if pet.status == 'Engaged' and sets.idle.Pet.Engaged.DW then
+			equip(sets.idle.Pet.Engaged.DW)
+		elseif sets.idle.Pet.DW then
+			equip(sets.idle.Pet.DW)
+		end
+	end
+	
+	return idleSet
+end
+
+function job_state_change(stateField, newValue, oldValue)
+	if stateField == 'PetMode' then
+		update_pet_groups()
+		windower.send_command('gs c update auto')
+	end
+	
+	if pet_info[state.JugMode.value] then
+		windower.send_command('gs c update auto')
+	end
+end
+
+function job_pet_change(pet, gain)
+	update_pet_groups()
+end
+
+-- Update custom groups based on the current pet.
+function update_pet_groups()
+	classes.CustomIdleGroups:clear()
+	if pet.isvalid then
+		classes.CustomIdleGroups:append(state.PetMode.value)
+	end
+end
+
+-- Modify the default melee set after it was constructed.
+function job_customize_melee_set(meleeSet)
+	return meleeSet
+end
+
+-------------------------------------------------------------------------------------------------------------------
+-- Hooks for Reward, Correlation, Treasure Hunter, and Pet Mode handling.
+-------------------------------------------------------------------------------------------------------------------
+
+function job_buff_change(buff, gain)
+	if buff == 'Unleash' and UnleashLocked and not gain then
+		UnleashLocked = false
+		internal_enable_set("OneHour")
+		add_to_chat(217, "Unleash has worn, enabling all slots.")
+	end
+end
+
+function job_status_change(newStatus, oldStatus, eventArgs)
+	if newStatus == "Engaged" and pet.isvalid and pet.status == "Idle" and player.target.type == "MONSTER" and state.AutoFightMode.value and player.target.distance < 20 then
+		windower.chat.input('/pet Fight <t>')
+	end
+end
+
+function get_custom_wsmode(spell, spellMap, default_wsmode)
+
+end
+
+-------------------------------------------------------------------------------------------------------------------
+-- User code that supplements self-commands.
+-------------------------------------------------------------------------------------------------------------------
+
+-- Called by the 'update' self-command, for common needs.
+-- Set eventArgs.handled to true if we don't want automatic equipping of gear.
+function job_update(cmdParams, eventArgs)
+	update_pet_groups()
+end
+
+-- Set eventArgs.handled to true if we don't want the automatic display to be run.
+function display_current_job_state(eventArgs)
+	local msg = 'Melee'
+
+	if state.CombatForm.has_value then
+		msg = msg .. ' (' .. state.CombatForm.value .. ')'
+	end
+
+	msg = msg .. ': '
+
+	msg = msg .. state.OffenseMode.value
+	if state.HybridMode.value ~= 'Normal' then
+		msg = msg .. '/' .. state.HybridMode.value
+	end
+	msg = msg .. ', WS: ' .. state.WeaponskillMode.value
+
+	if state.DefenseMode.value ~= 'None' then
+		msg = msg .. ', ' .. 'Defense: ' .. state.DefenseMode.value .. ' (' .. state[state.DefenseMode.value .. 'DefenseMode'].value .. ')'
+	end
+
+	if state.Kiting.value then
+		msg = msg .. ', Kiting'
+	end
+
+	if state.ExtraMeleeMode.value ~= 'None' then
+		msg = msg .. ', Extra: ' .. state.ExtraMeleeMode.value
+	end
+
+	msg = msg .. ', Reward: '..state.RewardMode.value..', Correlation: '..state.CorrelationMode.value
+
+	add_to_chat(122, msg)
+
+	eventArgs.handled = true
+end
+
+-------------------------------------------------------------------------------------------------------------------
+-- Utility functions specific to this job.
+-------------------------------------------------------------------------------------------------------------------
+
+function job_self_command(commandArgs, eventArgs)
+	if commandArgs[1]:lower() == 'showcharge' then
+		add_to_chat(204, '~~~Current Ready Charges Available: ['..get_current_ready_count()..']~~~')
+
+	elseif commandArgs[1]:lower() == 'displaypetinfo' then
+		add_to_chat(8,''..state.JugMode.value..': '..pet_info[state.JugMode.value]..'')
+	elseif commandArgs[1]:lower() == 'unleashlock' then
+		if UnleashLock == true then
+			UnleashLock = false
+			add_to_chat(122, "Unleash no longer locks gear.")
+		elseif UnleashLock == false then
+			UnleashLock = true
+			add_to_chat(122, "Unleash now locks gear.")
+		end
+
+	elseif commandArgs[1]:lower() == 'ready' and pet.isvalid then
+
+		eventArgs.handled = true -- PBW: Sel's dispatcher would otherwise also run handle_ready
+
+			if pet.status == "Idle" and player.target.type == "MONSTER" then
+				windower.chat.input('/pet Fight <t>')
+			else
+				handle_ready(commandArgs)
+			end
+
+	end
+end
+
+function job_tick()
+	if check_pet() then return true end
+	if check_ready() then return true end
+    if check_buff() then return true end
+    if check_zerg_sp() then return true end
+	return false
+end
+
+
+function check_pet()
+	if pet.isvalid then
+		if pet.hpp < 34 and state.AutoRewardMode.value then
+			local abil_recasts = windower.ffxi.get_ability_recasts()
+			
+			if abil_recasts[103] < latency and not (buffactive.amnesia or buffactive.impairment) then
+				if item_available('Pet Food '..state.RewardMode.value..'') then
+					windower.chat.input('/ja "Reward" <me>')
+					add_tick_delay()
+					return true
+				else
+					return false
+				end
+			end
+		end
+	elseif state.AutoCallPet.value and not in_town then
+		local abil_recasts = windower.ffxi.get_ability_recasts()
+		if abil_recasts[94] < latency then
+			windower.chat.input('/ja "Bestial Loyalty" <me>')
+			add_tick_delay()
+			return true
+		elseif abil_recasts[104] < latency then
+			windower.chat.input('/ja "Call Beast" <me>')
+			add_tick_delay()
+			return true
+		else
+			return false
+		end
+	else
+		return false
+	end
+
+end
+
+function check_ready()
+	if state.AutoReadyMode.value and player.in_combat then
+	local abil_recasts = windower.ffxi.get_ability_recasts()
+	
+		if pet.isvalid then
+			if get_current_ready_count() > 0 and abil_recasts[102] < latency  then
+				if pet.status == "Idle" and player.target.type == "MONSTER" and abil_recasts[100] < latency then
+					windower.chat.input('/pet Fight <t>')
+					tickdelay = os.clock() + 1.7
+					return true
+				elseif pet.status == "Engaged" then 
+					windower.send_command('gs c ready')
+					tickdelay = os.clock() + 1.7
+					return true
+				end
+			elseif abil_recasts[102] > latency and pet.status == "Engaged" and not buffactive['Unleash'] then --get_current_ready_count() <= 0 and
+				windower.send_command:schedule(1,'input /pet "Heel" <me>')
+				tickdelay = os.clock() + 1.7
+				return true
+			else
+				return false
+			end	
+		else
+			return false
+		end
+	else
+		return false
+	end
+end
+
+function get_current_ready_count()
+	local readyRecast = windower.ffxi.get_ability_recasts()[102]
+
+	local maxCharges = 3
+
+	local ReadyChargeTimer = get_ready_charge_timer()
+
+	-- The *# is your current recharge timer.
+	local fullRechargeTime = 3*ReadyChargeTimer
+
+	local currentCharges = math.floor(maxCharges - maxCharges * readyRecast / fullRechargeTime)
+
+	return currentCharges
+end
+
+function job_zone_change(new_id,old_id)
+	state.AutoReadyMode:reset()
+end
+
+function handle_ready(commandArgs)
+	if in_town then
+		add_to_chat(123, 'Abort:You cannot use ready in town.')
+		return
+	elseif not pet.isvalid then
+		add_to_chat(123,'Abort: You do not have a pet.')
+		return
+	elseif get_current_ready_count() == 0 then
+		add_to_chat(123,'Abort: No pet charges!')
+		return
+	elseif not commandArgs[2] then
+		if ready_moves.default[pet.name] then
+			windower.chat.input('/pet "'..ready_moves.default[pet.name]..'" <me>')
+		else
+			windower.chat.input('/pet "Sic" <me>')
+		end
+		return
+	end
+
+	local ready = commandArgs[2]:lower()
+
+	if not ready_moves[ready] then
+		add_to_chat(123,'Abort: Unknown ready type: '..tostring(ready))
+	elseif ready_moves[ready][pet.name] then
+		windower.chat.input('/pet "'..ready_moves[ready][pet.name]..'" <me>')
+	elseif ready == 'default' then
+		windower.chat.input('/pet "Sic" <me>')
+	else
+		add_to_chat(123,'Abort: No '..ready..' ready move for '..pet.name..'.')
+	end
+end
+
+function get_ready_charge_timer()
+	local charge_timer = base_chargetimer
+	if state.Weapons.Value == 'None' then
+		if can_dual_wield and sets.midcast.Pet.ReadyRecastDW.sub and sets.midcast.Pet.ReadyRecastDW.sub == "Charmer's Merlin" then
+				charge_timer = charge_timer - 5
+		elseif sets.midcast.Pet.ReadyRecast.main and sets.midcast.Pet.ReadyRecast.main == "Charmer's Merlin" then
+			charge_timer = charge_timer - 5
+		end
+	elseif sets.weapons[state.Weapons.Value].main == "Charmer's Merlin" or sets.weapons[state.Weapons.Value].main == "Charmer's Merlin" then
+		charge_timer = charge_timer - 5
+	end
+	
+	if can_dual_wield and sets.midcast.Pet.ReadyRecastDW.legs and (sets.midcast.Pet.ReadyRecastDW.legs == "Desultor Tassets" or sets.midcast.Pet.ReadyRecastDW.legs == "Gleti's Breeches") then
+			charge_timer = charge_timer - 5
+	elseif sets.midcast.Pet.ReadyRecast.legs and (sets.midcast.Pet.ReadyRecast.legs == "Desultor Tassets" or sets.midcast.Pet.ReadyRecast.legs == "Gleti's Breeches") then
+			charge_timer = charge_timer - 5
+	end
+	
+	if charge_timer < 10 then
+		return 10
+	else
+		return charge_timer
+	end
+end
+
+buff_spell_lists = {
+	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
+		{Name='Haste',			Buff='Haste',		SpellID=57,		When='Always'},
+		{Name='Refresh',		Buff='Refresh',		SpellID=109,	When='Always'},
+		{Name='Phalanx',		Buff='Phalanx',		SpellID=106,	When='Always'},
+	},
+	Self = {
+		{Name='Haste',			Buff='Haste',		SpellID=57,		Reapply=false},
+		{Name='Refresh',		Buff='Refresh',		SpellID=109,	Reapply=false},
+		{Name='Phalanx',		Buff='Phalanx',		SpellID=106,	Reapply=false},
+	},
+}
+function select_default_macro_book()
+	-- Default macro set/book
+	if player.sub_job == 'WAR' then
+		set_macro_page(1, 9)
+	else
+		set_macro_page(1, 9)
+	end
+end
 function job_aftercast(spell, spellMap, eventArgs)
 	if spell.type == 'Monster' then
 		equip(get_pet_midcast_set(spell, spellMap))
@@ -499,317 +865,6 @@ function job_aftercast(spell, spellMap, eventArgs)
     end
 
 end
-
--------------------------------------------------------------------------------------------------------------------
--- Customization hook for idle sets.
--------------------------------------------------------------------------------------------------------------------
-
-function job_customize_idle_set(idleSet)
-	if pet.isvalid and pet.status == 'Engaged' and can_dual_wield and sets.idle.Pet.Engaged.DW then
-		equip(sets.idle.Pet.Engaged.DW)
-	end
-	
-    return idleSet
-end
-
-function job_state_change(stateField, newValue, oldValue)
-	if stateField == 'PetMode' then
-		update_pet_groups()
-		windower.send_command('gs c update auto')
-	end
-	
-	if pet_info[state.JugMode.value] then
-		windower.send_command('gs c update auto')
-	end
-end
-
-function job_pet_change(pet, gain)
-    update_pet_groups()
-end
-
--- Update custom groups based on the current pet.
-function update_pet_groups()
-    classes.CustomIdleGroups:clear()
-    if pet.isvalid then
-        classes.CustomIdleGroups:append(state.PetMode.value)
-    end
-end
-
--- Modify the default melee set after it was constructed.
-function job_customize_melee_set(meleeSet)
-    return meleeSet
-end
-
--------------------------------------------------------------------------------------------------------------------
--- Hooks for Reward, Correlation, Treasure Hunter, and Pet Mode handling.
--------------------------------------------------------------------------------------------------------------------
-
-function job_buff_change(buff, gain)
-	update_melee_groups()
-	if buff == 'Unleash' and UnleashLocked and not gain then
-		UnleashLocked = false
-		enable('main','sub','range','ammo','head','neck','lear','rear','body','hands','lring','rring','back','waist','legs','feet')
-		add_to_chat(217, "Unleash has worn, enabling all slots.")
-	end
-end
-
-function job_status_change(newStatus, oldStatus, eventArgs)
-	if newStatus == "Engaged" and pet.isvalid and pet.status == "Idle" and player.target.type == "MONSTER" and state.AutoFightMode.value and player.target.distance < 20 then
-		windower.chat.input('/pet Fight <t>')
-	end
-end
-
-function get_custom_wsmode(spell, spellMap, default_wsmode)
-        if default_wsmode ~= 'Fodder' then
-                if spell.english == "Ruinator" and (world.day_element == 'Water' or world.day_element == 'Wind' or world.day_element == 'Ice') then
-                        return 'Mekira'
-                end
-        end
-end
-
--------------------------------------------------------------------------------------------------------------------
--- User code that supplements self-commands.
--------------------------------------------------------------------------------------------------------------------
-
--- Called by the 'update' self-command, for common needs.
--- Set eventArgs.handled to true if we don't want automatic equipping of gear.
-function job_update(cmdParams, eventArgs)
-	update_pet_groups()
-	update_melee_groups()
-end
-
--- Set eventArgs.handled to true if we don't want the automatic display to be run.
-function display_current_job_state(eventArgs)
-    local msg = 'Melee'
-
-    if state.CombatForm.has_value then
-        msg = msg .. ' (' .. state.CombatForm.value .. ')'
-    end
-
-    msg = msg .. ': '
-
-    msg = msg .. state.OffenseMode.value
-    if state.HybridMode.value ~= 'Normal' then
-        msg = msg .. '/' .. state.HybridMode.value
-    end
-    msg = msg .. ', WS: ' .. state.WeaponskillMode.value
-
-    if state.DefenseMode.value ~= 'None' then
-        msg = msg .. ', ' .. 'Defense: ' .. state.DefenseMode.value .. ' (' .. state[state.DefenseMode.value .. 'DefenseMode'].value .. ')'
-    end
-
-    if state.Kiting.value then
-        msg = msg .. ', Kiting'
-    end
-
-    if state.ExtraMeleeMode.value ~= 'None' then
-        msg = msg .. ', Extra: ' .. state.ExtraMeleeMode.value
-    end
-
-    msg = msg .. ', Reward: '..state.RewardMode.value..', Correlation: '..state.CorrelationMode.value
-
-    add_to_chat(122, msg)
-
-    eventArgs.handled = true
-end
-
--------------------------------------------------------------------------------------------------------------------
--- Utility functions specific to this job.
--------------------------------------------------------------------------------------------------------------------
-function update_melee_groups()
-	if player.equipment.main then
-		classes.CustomMeleeGroups:clear()
-
-		if player.equipment.main == "Aymur" and state.Buff['Aftermath: Lv.3'] then
-				classes.CustomMeleeGroups:append('AM')
-		end
-	end
-end
-
-function job_self_command(commandArgs, eventArgs)
-	if commandArgs[1]:lower() == 'showcharge' then
-		add_to_chat(204, '~~~Current Ready Charges Available: ['..get_current_ready_count()..']~~~')
-
-	elseif commandArgs[1]:lower() == 'displaypetinfo' then
-		add_to_chat(8,''..state.JugMode.value..': '..pet_info[state.JugMode.value]..'')
-	elseif commandArgs[1]:lower() == 'unleashlock' then
-		if UnleashLock == true then
-			UnleashLock = false
-			add_to_chat(122, "Unleash no longer locks gear.")
-		elseif UnleashLock == false then
-			UnleashLock = true
-			add_to_chat(122, "Unleash now locks gear.")
-		end
-
-	elseif commandArgs[1]:lower() == 'ready' and pet.isvalid then
-
-			if pet.status == "Idle" and player.target.type == "MONSTER" then
-				windower.chat.input('/pet Fight <t>')
-			else
-				handle_ready(commandArgs)
-			end
-
-	end
-end
-
-function job_tick()
-	if check_pet() then return true end
-	if check_ready() then return true end
-    if check_buff() then return true end
-    if check_zerg_sp() then return true end
-	return false
-end
-
-function check_pet()
-
-	if pet.isvalid then
-		if pet.hpp < 34 then
-			local abil_recasts = windower.ffxi.get_ability_recasts()
-			
-			if abil_recasts[103] < latency and not (buffactive.amnesia or buffactive.impairment) then
-				if item_available('Pet Food '..state.RewardMode.value..'') then
-					windower.chat.input('/ja "Reward" <me>')
-					tickdelay = os.clock() + 1.1
-					return true
-				else
-					return false
-				end
-			end
-		end
-	elseif state.AutoCallPet.value and not data.areas.cities:contains(world.area) then
-		local abil_recasts = windower.ffxi.get_ability_recasts()
-		if abil_recasts[94] < latency then
-			send_command('@input /ja "Bestial Loyalty" <me>')
-			tickdelay = os.clock() + .7
-			return true
-		elseif abil_recasts[104] < latency then
-			send_command('@input /ja "Call Beast" <me>')
-			tickdelay = os.clock() + 1.1
-			return true
-		else
-			return false
-		end
-	else
-		return false
-	end
-
-end
-
-function check_ready()
-	if state.AutoReadyMode.value and player.in_combat then
-	local abil_recasts = windower.ffxi.get_ability_recasts()
-	
-		if pet.isvalid then
-			if get_current_ready_count() > 0 and abil_recasts[102] < latency  then
-				if pet.status == "Idle" and player.target.type == "MONSTER" and abil_recasts[100] < latency then
-					windower.chat.input('/pet Fight <t>')
-					tickdelay = os.clock() + 1.7
-					return true
-				elseif pet.status == "Engaged" then 
-					windower.send_command('gs c ready')
-					tickdelay = os.clock() + 1.7
-					return true
-				end
-			elseif abil_recasts[102] > latency and pet.status == "Engaged" and not buffactive['Unleash'] then --get_current_ready_count() <= 0 and
-				windower.send_command:schedule(1,'input /pet "Heel" <me>')
-				tickdelay = os.clock() + 1.7
-				return true
-			else
-				return false
-			end	
-		else
-			return false
-		end
-	else
-		return false
-	end
-end
-
-function get_current_ready_count()
-    local readyRecast = windower.ffxi.get_ability_recasts()[102]
-
-    local maxCharges = 3
-
-	local ReadyChargeTimer = get_ready_charge_timer()
-
-	-- The *# is your current recharge timer.
-    local fullRechargeTime = 3*ReadyChargeTimer
-
-    local currentCharges = math.floor(maxCharges - maxCharges * readyRecast / fullRechargeTime)
-
-    return currentCharges
-end
-
-function job_zone_change(new_id,old_id)
-	state.AutoReadyMode:reset()
-end
-
-function handle_ready(commandArgs)
-    if data.areas.cities:contains(world.area) then
-        add_to_chat(123, 'Abort:You cannot use ready in town.')
-        return
-    end
-
-    if not pet.isvalid then
-        add_to_chat(123,'Abort: You do not have a pet.')
-        return
-    end
-
-	if get_current_ready_count() == 0 then
-		add_to_chat(123,'Abort: No pet charges!')
-		return
-	end
-
-    if not commandArgs[2] then
-		if ready_moves.default[pet.name] then
-			windower.chat.input('/pet "'..ready_moves.default[pet.name]..'" <me>')
-		else
-			windower.chat.input('/pet "Sic" <me>')
-		end
-		return
-    end
-
-    local ready = commandArgs[2]:lower()
-
-    if not ready_moves[ready] then
-        add_to_chat(123,'Abort: Unknown ready type: '..tostring(ready))
-        return
-    end
-
-    if ready_moves[ready][pet.name] then
-		windower.chat.input('/pet "'..ready_moves[ready][pet.name]..'" <me>')
-	elseif ready == 'default' then
-		windower.chat.input('/pet "Sic" <me>')
-    else
-        add_to_chat(123,'Abort: No '..ready..' ready move for '..pet.name..'.')
-    end
-end
-
-function get_ready_charge_timer()
-	local charge_timer = base_chargetimer
-	if state.Weapons.Value == 'None' then
-		if can_dual_wield and sets.midcast.Pet.ReadyRecastDW.sub and sets.midcast.Pet.ReadyRecastDW.sub == "Charmer's Merlin" then
-				charge_timer = charge_timer - 5
-		elseif sets.midcast.Pet.ReadyRecast.main and sets.midcast.Pet.ReadyRecast.main == "Charmer's Merlin" then
-			charge_timer = charge_timer - 5
-		end
-	elseif sets.weapons[state.Weapons.Value].main == "Charmer's Merlin" or sets.weapons[state.Weapons.Value].main == "Charmer's Merlin" then
-		charge_timer = charge_timer - 5
-	end
-	
-    if can_dual_wield and sets.midcast.Pet.ReadyRecastDW.legs and (sets.midcast.Pet.ReadyRecastDW.legs == "Desultor Tassets" or sets.midcast.Pet.ReadyRecastDW.legs == "Gleti's Breeches") then
-            charge_timer = charge_timer - 5
-    elseif sets.midcast.Pet.ReadyRecast.legs and (sets.midcast.Pet.ReadyRecast.legs == "Desultor Tassets" or sets.midcast.Pet.ReadyRecast.legs == "Gleti's Breeches") then
-            charge_timer = charge_timer - 5
-    end
-	
-	if charge_timer < 10 then
-		return 10
-	else
-		return charge_timer
-	end
-end
-
 function check_buff()
 	if state.AutoBuffMode.value ~= 'Off' and player.in_combat and not silent_check_amnesia() then
 		
@@ -834,7 +889,6 @@ function check_buff()
 		
 	return false
 end
-
 function check_zerg_sp()
 	if state.AutoZergMode.value == 'On' and player.in_combat and not data.areas.cities:contains(world.area) then
 		add_to_chat(123, 'Zerg Mode ACTIVATION')
@@ -851,3 +905,7 @@ function check_zerg_sp()
 		
 	return false
 end
+-- PBW top-level settings
+str_seconds = string.char(149,98)
+str_remaining = string.char(144,99,130,232)
+str_using = string.char(130,240,142,103,151,112,130,181,130,196)

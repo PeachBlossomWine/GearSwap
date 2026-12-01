@@ -45,41 +45,32 @@
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-    include('Sel-Include.lua')
+	-- Load and initialize the include file.
+	include('Sel-Include.lua')
 end
-
 
 -- Setup vars that are user-independent.
 function job_setup()
 
-    state.Buff['Aftermath: Lv.3'] = buffactive['Aftermath: Lv.3'] or false
 	state.Buff['Spirit Surge'] = buffactive['Spirit Surge'] or false
-    state.Buff.Hasso = buffactive.Hasso or false
-    state.Buff.Seigan = buffactive.Seigan or false
+	state.Buff['Third Eye'] = buffactive['Third Eye'] or false
+	state.Buff.Hasso = buffactive.Hasso or false
+	state.Buff.Seigan = buffactive.Seigan or false
 	state.Stance = M{['description']='Stance','Hasso','Seigan','None'}
-	state.AutoJumpMode = M(false, 'Auto Jump Mode')
 	state.AutoBondMode = M(true, 'Auto Bond Mode')
 	
 	autows = 'Stardiver'
 	autofood = 'Soy Ramen'
 
 	Breath_HPP = 60
+	healing_breath_trigger_head = ''
 	
-	update_melee_groups()
-	init_job_states({"Capacity","AutoRuneMode","AutoTrustMode","AutoJumpMode","AutoWSMode","AutoShadowMode","AutoFoodMode","AutoStunMode","AutoDefenseMode",},{"AutoBuffMode","AutoSambaMode","Weapons","OffenseMode","WeaponskillMode","Stance","IdleMode","Passive","RuneElement","TreasureMode",})
-end
-
--- Select default macro book on initial load or subjob change.
-function select_default_macro_book()
-    -- Default macro set/book
-    if player.sub_job == 'WAR' then
-        set_macro_page(2, 14)
-    elseif player.sub_job == 'SAM' then
-        set_macro_page(1, 14)
-    else
-        set_macro_page(3, 14)
-    end
+	
+	if sets.midcast.HB_Trigger and sets.midcast.HB_Trigger.head then
+		healing_breath_trigger_head = standardize_slot(sets.midcast.HB_Trigger.head)
+	end
+	
+	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoJumpMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","Stance","IdleMode","Passive","RuneElement","TreasureMode",})
 end
 
 function job_precast(spell, spellMap, eventArgs)
@@ -197,12 +188,7 @@ function job_aftercast(spell, spellMap, eventArgs)
 	end
 end
 
-function job_buff_change(buff, gain)
-	update_melee_groups()
-end
-
 function job_update(cmdParams, eventArgs)
-    update_melee_groups()
 	find_breath_hpp()
 	
 	if player.sub_job ~= 'SAM' and state.Stance.value ~= "None" then
@@ -210,35 +196,14 @@ function job_update(cmdParams, eventArgs)
 	end
 end
 
-function job_filtered_action(spell, eventArgs)
-	if spell.type == 'WeaponSkill' then
-		local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
-		
-		if available_ws:contains(32) then
-			if spell.english == "Stardiver" then
-				send_command('@input /ws "Savage Blade" '..spell.target.raw)
-                cancel_spell()
-				eventArgs.cancel = true
-			end
-		end
+function job_update_melee_groups()
+	if pet.isvalid then
+		classes.CustomMeleeGroups:append('Pet')
 	end
-end
 
-function update_melee_groups()
-    classes.CustomMeleeGroups:clear()
-    
-    if data.areas.adoulin:contains(world.area) and buffactive.Ionis then
-		classes.CustomMeleeGroups:append('Adoulin')
-    end
-	
-	if player.equipment.main and player.equipment.main == "Ryunohige" and state.Buff['Aftermath: Lv.3'] then
-		classes.CustomMeleeGroups:append('AM')
+	if state.Buff['Spirit Surge'] then
+		classes.CustomMeleeGroups:append('SpiritSurge')
 	end
-    
-  -- Spirit Surge modifies the custom melee groups
-    if state.Buff['Spirit Surge'] then
-        classes.CustomMeleeGroups:append('SpiritSurge')
-    end
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -260,7 +225,7 @@ end
 
 -- Modify the default melee set after it was constructed.
 function job_customize_melee_set(meleeSet)
-    return meleeSet
+	return meleeSet
 end
 
 function check_hasso()
@@ -314,6 +279,58 @@ function check_jump()
     end
 end
 
+
+function find_breath_hpp()
+	if S{'WHM','BLM','RDM','SMN','BLU','SCH','GEO'}:contains(player.sub_job) then
+		if (healing_breath_trigger_head:contains('Vishap') or healing_breath_trigger_head:contains('Drachen')) then
+			Breath_HPP = 65
+		else
+			Breath_HPP = 45
+		end
+	elseif S{'PLD','DRK','BRD','NIN','RUN'}:contains(player.sub_job) then
+		if (healing_breath_trigger_head:contains('Vishap') or healing_breath_trigger_head:contains('Drachen')) then
+			Breath_HPP = 45
+		else
+			Breath_HPP = 35
+		end
+	end
+end
+
+buff_spell_lists = {
+	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
+		{Name='Haste',			Buff='Haste',		SpellID=57,		When='Always'},
+		{Name='Refresh',		Buff='Refresh',		SpellID=109,	When='Always'},
+		{Name='Phalanx',		Buff='Phalanx',		SpellID=106,	When='Always'},
+	},
+	Self = {
+		{Name='Haste',			Buff='Haste',		SpellID=57,		Reapply=false},
+		{Name='Refresh',		Buff='Refresh',		SpellID=109,	Reapply=false},
+		{Name='Phalanx',		Buff='Phalanx',		SpellID=106,	Reapply=false},
+	},
+}
+function select_default_macro_book()
+    -- Default macro set/book
+    if player.sub_job == 'WAR' then
+        set_macro_page(2, 14)
+    elseif player.sub_job == 'SAM' then
+        set_macro_page(1, 14)
+    else
+        set_macro_page(3, 14)
+    end
+end
+function job_filtered_action(spell, eventArgs)
+	if spell.type == 'WeaponSkill' then
+		local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
+		
+		if available_ws:contains(32) then
+			if spell.english == "Stardiver" then
+				send_command('@input /ws "Savage Blade" '..spell.target.raw)
+                cancel_spell()
+				eventArgs.cancel = true
+			end
+		end
+	end
+end
 function check_buff()
 	if state.AutoBuffMode.value ~= 'Off' and player.in_combat then
 		
@@ -354,23 +371,6 @@ function check_buff()
 		
 	return false
 end
-
-function find_breath_hpp()
-	if S{'WHM','BLM','RDM','SMN','BLU','SCH','GEO'}:contains(player.sub_job) then
-		if sets.midcast.HB_Trigger and (sets.midcast.HB_Trigger.head:contains('Vishap') or sets.midcast.HB_Trigger.head:contains('Drachen')) then
-			Breath_HPP = 65
-		else
-			Breath_HPP = 45
-		end
-	elseif S{'PLD','DRK','BRD','NIN','RUN'}:contains(player.sub_job) then
-		if sets.midcast.HB_Trigger and (sets.midcast.HB_Trigger.head:contains('Vishap') or sets.midcast.HB_Trigger.head:contains('Drachen')) then
-			Breath_HPP = 45
-		else
-			Breath_HPP = 35
-		end
-	end
-end
-
 function check_zerg_sp()
     if state.AutoZergMode.value == 'On' and player.status == 'Engaged' and player.in_combat and not data.areas.cities:contains(world.area) then
 		add_to_chat(123, 'Zerg Mode ACTIVATION')

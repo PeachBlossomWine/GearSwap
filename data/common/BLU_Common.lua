@@ -356,7 +356,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Flume Belt +1",
 	left_ear="Andoaa Earring",														-- 5 Skill
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 }
 	
@@ -512,7 +512,7 @@ sets.idle = {
 	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_da_back,
 }
@@ -550,7 +550,7 @@ sets.defense.PDT = {
 	waist="Flume Belt +1",
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -615,3 +615,17 @@ sets.Cure_Received = {waist="Gishdubar Sash"}
 sets.Self_Refresh = {waist="Gishdubar Sash"}
 sets.MagicBurst = {ring1="Mujin Band"}
 sets.Phalanx_Received = {} -- Taeon set
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.AccMaxTP = {ear1="Regal Earring",ear2="Telos Earring"}
+sets.HPCure = set_combine(sets.midcast.Cure, {main="Bunzi's Rod",ammo="Pemphredo Tathlum",head="Carmine Mask +1",neck="Incanter's Torque",ear1="Etiolation Earring",ear2="Mendi. Earring",ring1="Janniston Ring",ring2="Menelaus's Ring",back="Moonlight Cape",waist="Carrier's Sash",legs="Carmine Cuisses +1"})  -- Sel uses: sub="Nibiru Cudgel", body="Vrikodara Jupon", hands="Telchine Gloves", feet="Medium's Sabots"
+sets.midcast['Blue Magic'].AoEHealing = set_combine(sets.midcast['Blue Magic'].Healing, {main="Bunzi's Rod",sub="Sakpata's Sword",ammo="Staunch Tathlum +1",head="Nyame Helm",neck="Unmoving Collar +1",ear1="Tuisto Earring",ear2="Odnowa Earring +1",ring1="Janniston Ring",ring2="Gelatinous Ring +1",back="Moonlight Cape",waist="Eschan Stone",legs="Nyame Flanchard",feet="Nyame Sollerets"})  -- Sel uses: body="Vrikodara Jupon", hands="Telchine Gloves"
+sets.midcast['Blue Magic'].UnlockedAoEHealing = set_combine(sets.midcast['Blue Magic'].Healing, {main="Bunzi's Rod",sub="Sakpata's Sword",ammo="Staunch Tathlum +1",head="Nyame Helm",neck="Unmoving Collar +1",ear1="Tuisto Earring",ear2="Odnowa Earring +1",body="Nyame Mail",ring1="Janniston Ring",ring2="Gelatinous Ring +1",back="Moonlight Cape",waist="Eschan Stone",legs="Nyame Flanchard",feet="Nyame Sollerets"})  -- Sel uses: hands="Telchine Gloves"
+sets.midcast['Blue Magic'].UnlockedHealing = set_combine(sets.midcast['Blue Magic'].Healing, {main="Bunzi's Rod",sub="Sakpata's Sword",ammo="Staunch Tathlum +1",head="Nyame Helm",neck="Loricate Torque +1",ear1="Regal Earring",ear2="Mendi. Earring",body="Nyame Mail",ring1="Metamor. Ring +1",ring2="Janniston Ring",back="Moonlight Cape",waist="Luminary Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"})  -- Sel uses: hands="Telchine Gloves"
+sets.precast.WS.DT = set_combine(sets.precast.WS, {ammo="Aurgelmir Orb +1",head="Malignance Chapeau",neck="Loricate Torque +1",ear1="Cessance Earring",body="Malignance Tabard",hands="Malignance Gloves",ring1="Murky Ring",ring2="Ilabrat Ring",waist="Fotia Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear2="Brutal Earring", back=gear.da_jse_back

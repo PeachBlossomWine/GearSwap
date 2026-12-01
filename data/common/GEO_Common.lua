@@ -210,7 +210,7 @@ sets.midcast.Geomancy = {
 	waist="Shinjutsu-no-Obi +1",													-- CMP 15
 	left_ear="Magnetic Earring",													-- CMP 5
 	right_ear="Calamitous Earring",													-- CMP 4
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back="Solemnity Cape",															-- CMP 5
 }
@@ -232,7 +232,7 @@ sets.midcast.Geomancy.Indi = {
 	waist="Shinjutsu-no-Obi +1",														
 	left_ear="Magnetic Earring",
 	right_ear="Calamitous Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_skill_back,															-- 20%
 }
@@ -266,7 +266,7 @@ sets.midcast.Cure.DT = set_combine(sets.midcast.Cure, {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard", 
 	feet=gear.jse_empy_feet,
-	left_ring="Defending Ring", 
+	left_ring="Murky Ring", 
 	back="Solemnity Cape",
 })
 	
@@ -520,7 +520,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Embla Sash",								-- 10%
 	left_ear="Andoaa Earring",						--		-5 Skill
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back="Solemnity Cape",
 }
@@ -573,7 +573,7 @@ sets.idle = {
 	waist="Null Belt",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",															-- 10%
+	left_ring="Murky Ring",															-- 10%
 	right_ring=gear.stikini_ring,													
 	back=gear.jse_pet_back,
 }
@@ -591,7 +591,7 @@ sets.idle.DT = {
 	waist="Null Belt",
 	left_ear={name="Odnowa Earring +1",priority=500},									-- 3
 	right_ear={name="Etiolation Earring",priority=500},														
-	left_ring="Defending Ring",															-- 10
+	left_ring="Murky Ring",															-- 10
 	right_ring=gear.stikini_ring,
 	back=gear.jse_pet_back,																
 }
@@ -620,7 +620,7 @@ sets.idle.Pet = {																										--Regen / Pet DT
 	waist="Isa Belt",																									-- 1 / 3
 	left_ear="Odnowa Earring +1",																						
 	right_ear="Etiolation Earring",																						
-	left_ring="Defending Ring",															-- 10%
+	left_ring="Murky Ring",															-- 10%
 	right_ring=gear.stikini_ring,
 	back=gear.jse_pet_back,																								-- 15 / 0
 }
@@ -639,7 +639,7 @@ sets.idle.DT.Pet = {
 	waist="Isa Belt",																									-- 1 / 0
 	left_ear={name="Odnowa Earring +1",priority=500},									-- 3
 	right_ear="Genmei Earring",
-	left_ring="Defending Ring",															-- 10
+	left_ring="Murky Ring",															-- 10
 	right_ring=gear.stikini_ring,
 	back=gear.jse_pet_back,																								-- 15 / 0
 }
@@ -673,7 +673,7 @@ sets.defense.PDT = {
 	waist="Porous Rope",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -731,3 +731,15 @@ sets.engaged = {
 -- Gear that converts elemental damage done to recover MP.	
 sets.RecoverMP = {}
 sets.buff.Sleep = set_combine(sets.buff.Sleep, {main="Lorg Mor"})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.ResistantMagicBurst = set_combine(sets.MagicBurst, {sub="Enki Strap",head="Ea Hat +1",neck="Mizu. Kubikazari",ring1="Mujin Band"})  -- Sel uses: main=gear.grioavolr_nuke_staff, body="Ea Houppe. +1", legs="Ea Slops +1", feet="Jhakri Pigaches +2"
+sets.TPEat = {neck="Chrys. Torque"}
+sets.latent_refresh_grip = {sub="Oneiros Grip"}
+sets.engaged.DW = set_combine(sets.engaged, {ammo="Hasty Pinion +1",head="Befouled Crown",hands="Regal Cuffs",back="Moonlight Cape",waist="Witful Belt",legs="Assid. Pants +1"})  -- Sel uses: neck="Asperity Necklace", ear1="Dudgeon Earring", ear2="Heartseeker Earring", body="Jhakri Robe +2", ring1="Ramuh Ring +1", ring2="Ramuh Ring +1", feet="Battlecast Gaiters"

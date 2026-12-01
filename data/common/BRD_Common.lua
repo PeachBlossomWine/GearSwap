@@ -300,7 +300,7 @@ sets.midcast.SongEffect = {
 	waist=gear.dt_waist,					-- 4
 	left_ear="Odnowa Earring +1",			-- 3
 	right_ear="Genmei Earring",				-- 2
-	left_ring="Defending Ring",				-- 10
+	left_ring="Murky Ring",				-- 10
 	right_ring="Gelatinous Ring +1",		-- 7
 	back=gear.jse_back,						-- 10
 }
@@ -317,7 +317,7 @@ sets.midcast.SongEffect.Melee = {
 	waist=gear.dt_waist,					-- 4
 	left_ear="Odnowa Earring +1",			-- 3
 	right_ear="Genmei Earring",				-- 2
-	left_ring="Defending Ring",				-- 10
+	left_ring="Murky Ring",				-- 10
 	right_ring="Gelatinous Ring +1",		-- 7
 	back=gear.jse_back,						-- 10	
 }
@@ -334,7 +334,7 @@ sets.midcast.SongEffect.Pianissimo = {
 	waist=gear.dt_waist,					-- 4
 	left_ear="Odnowa Earring +1",			-- 3
 	right_ear="Genmei Earring",				-- 2
-	left_ring="Defending Ring",				-- 10
+	left_ring="Murky Ring",				-- 10
 	right_ring="Gelatinous Ring +1",		-- 7
 	back=gear.jse_back,						-- 10	
 }
@@ -437,7 +437,7 @@ sets.midcast.SongDebuff.Tank = {
     waist="Plat. Mog. Belt",
     left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
     right_ear="Etiolation Earring",
-    left_ring="Defending Ring",
+    left_ring="Murky Ring",
     right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
     back="Moonbeam Cape",
 }
@@ -460,7 +460,7 @@ sets.midcast.Lullaby.Tank = {
     waist="Plat. Mog. Belt",
     left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
     right_ear="Etiolation Earring",
-    left_ring="Defending Ring",
+    left_ring="Murky Ring",
     right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
     back="Moonbeam Cape",
 }
@@ -494,7 +494,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Embla Sash",																-- 10%
 	left_ear="Genmei Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 }
 
@@ -507,7 +507,7 @@ sets.midcast['Enhancing Magic'].Melee = {
 	waist="Embla Sash",																-- 10%
 	left_ear="Genmei Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 }
 
@@ -563,7 +563,7 @@ sets.midcast.Cure = {
 	waist=gear.dt_waist,
 	left_ear="Mendi. Earring",						-- 5%
 	right_ear="Regal Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Lebeche Ring",						-- 3%
 	back=gear.jse_back,
 }
@@ -578,7 +578,7 @@ sets.midcast.Cure.Melee = {
 	waist=gear.dt_waist,
 	left_ear="Mendi. Earring",						-- 5%
 	right_ear="Regal Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Lebeche Ring",						-- 3%
 	back="Solemnity Cape",							-- 7%
 }
@@ -614,7 +614,7 @@ sets.idle = {
 	waist="Null Belt",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.tp_back,
 }
@@ -632,7 +632,7 @@ sets.idle.Town = {
 	waist="Null Belt",
 	left_ear="Dignitary's Earring",
 	right_ear="Regal Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Inyanga Ring",
 	back=gear.jse_back,
 }
@@ -653,7 +653,7 @@ sets.idle.DT = {
 	waist="Null Belt",	
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Inyanga Ring",
 	back=gear.tp_back,
 }
@@ -671,7 +671,7 @@ sets.idle.Tank = {
     waist="Plat. Mog. Belt",
     left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
     right_ear="Etiolation Earring",
-    left_ring="Defending Ring",
+    left_ring="Murky Ring",
     right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
     back="Moonbeam Cape",
 }
@@ -688,7 +688,7 @@ sets.defense.PDT = {
 	waist=gear.dt_waist,
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -722,3 +722,21 @@ sets.engaged = {
 
 -- Set if dual-wielding
 sets.engaged.DW = set_combine(sets.engaged, {waist="Reiki Yotai", left_ear="Suppanomimi"})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.AccMaxTP = {ear2="Telos Earring"}  -- Sel uses: ear1="Mache Earring +1"
+sets.Cure_Received = {neck="Phalaina Locket",ring2="Kunaji Ring",waist="Gishdubar Sash"}  -- Sel uses: hands="Buremte Gloves"
+sets.MaxTP = {ear1="Ishvara Earring",ear2="Telos Earring"}
+sets.Self_Healing = {neck="Phalaina Locket",ring2="Kunaji Ring",waist="Gishdubar Sash"}  -- Sel uses: hands="Buremte Gloves"
+sets.Self_Refresh = {back="Grapevine Cape",waist="Gishdubar Sash"}
+sets.TPEat = {neck="Chrys. Torque"}
+sets.latent_refresh_grip = {sub="Oneiros Grip"}
+sets.buff.DTSublimation = {waist="Embla Sash"}
+sets.buff.Sublimation = {waist="Embla Sash"}
+sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",head="Bunzi's Hat",neck="Voltsurge Torque",ear2="Loquac. Earring",body="Inyanga Jubbah +2",hands="Leyline Gloves",ring1="Kishar Ring",ring2="Lebeche Ring",waist="Witful Belt",legs="Aya. Cosciales +2"})  -- Sel uses: main=gear.grioavolr_fc_staff, ear1="Enchntr. Earring +1", back=gear.magic_jse_back, feet="Bihu Slippers +1"

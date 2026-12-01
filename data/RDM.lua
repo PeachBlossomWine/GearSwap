@@ -45,31 +45,43 @@
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-    include('Sel-Include.lua')
+	-- Load and initialize the include file.
+	include('Sel-Include.lua')
 end
 
 
 -- Setup vars that are user-independent.  state.Buff vars initialized here will automatically be tracked.
 function job_setup()
 
-    state.Buff.Saboteur = buffactive.Saboteur or false
+	state.Buff.Saboteur = buffactive.Saboteur or false
+	state.Buff.Spontaneity = buffactive.Spontaneity or false
 	state.Buff.Stymie = buffactive.Stymie or false
+	state.Buff['Elemental Seal'] = buffactive['Elemental Seal'] or false
 	state.Buff.Chainspell = buffactive.Chainspell or false
-	state.Buff['Aftermath: Lv.3'] = buffactive['Aftermath: Lv.3'] or false
+
+	state.AutoBuffMode = M{['description'] = 'Auto Buff Mode','Off','Auto','AutoMelee','AutoMage'}
+    state.GainSpell = M{['description']='GainSpell','STR','DEX','VIT','AGI','INT','MND','CHR','None'}
 	
-    LowTierNukes = S{'Stone', 'Water', 'Aero', 'Fire', 'Blizzard', 'Thunder',
-        'Stone II', 'Water II', 'Aero II', 'Fire II', 'Blizzard II', 'Thunder II',
-        'Stonega', 'Waterga', 'Aeroga', 'Firaga', 'Blizzaga', 'Thundaga'}
+	-- Whether to swap weapons for Temper/Phalanx under a certain tp threshhold even when weapons are locked.
+	state.BuffWeaponsMode	= M{['description'] = 'Buff Weapons Mode','Never','500','1000','Always'}
+	state.MurgleisMode		= M{['description'] = 'Murgleis Mode','Always','Never','500','1000'}
 	
-	state.RecoverMode = M('35%', '60%', 'Always', 'Never')
-	
+	LowTierNukes = S{'Stone', 'Water', 'Aero', 'Fire', 'Blizzard', 'Thunder',
+		'Stone II', 'Water II', 'Aero II', 'Fire II', 'Blizzard II', 'Thunder II',
+		'Stonega', 'Waterga', 'Aeroga', 'Firaga', 'Blizzaga', 'Thundaga'}
+
 	autows = "Savage Blade"
-	autofood = 'Pear Crepe'
+	autofood = 'Grape Daifuku'
 	enspell = ''
 	
-	update_melee_groups()
-	init_job_states({"Capacity","AutoRuneMode","AutoTrustMode","AutoNukeMode","AutoWSMode","AutoShadowMode","AutoFoodMode","AutoStunMode","AutoDefenseMode",},{"AutoBuffMode","AutoSambaMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","RecoverMode","ElementalMode","CastingMode","TreasureMode",})
+	for _,buff in ipairs(player.buff_details) do
+		if data.spells.enspells:contains(buff.name) then
+			enspell = buff.name
+			break
+		end
+	end
+
+	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoNukeMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","RecoverMode","ElementalMode","CastingMode","TreasureMode"})
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -77,40 +89,66 @@ end
 -------------------------------------------------------------------------------------------------------------------
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 -- Set eventArgs.useMidcastGear to true if we want midcast gear equipped on precast.
-function select_default_macro_book()
-	if player.sub_job == 'BLM' then
-		set_macro_page(1, 5)
-	elseif player.sub_job == 'SCH' then
-		set_macro_page(1, 5)
-	elseif player.sub_job == 'NIN' then
-		set_macro_page(1, 5)
-	else
-		set_macro_page(1, 5)
-	end
-end
 
-weapon_castingmode = {['None']='Normal',['Murgleis']='Melee',['Crocea Mors']='Melee',['Sequence']='Melee',['Naegling']='Melee',['DualMurCea']='Melee',['DualMurgleis']='Melee',['DualCrocea']='Melee',['DualCroDay']='Melee',['DualSequence']='Melee',['DualSavage']='Melee',['DualEvis']='Melee',['DualClubs']='Melee',}
-
-function user_job_state_change(stateField, newValue, oldValue)
-	if stateField == 'Weapons' then
-		if weapon_castingmode[newValue] then 
-			state.CastingMode:set(weapon_castingmode[newValue]) 
+function job_filtered_action(spell, eventArgs)
+	if spell.type == 'WeaponSkill' then
+		local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
+		if available_ws:contains(160) then
+			if spell.english == "Savage Blade" then
+				windower.chat.input('/ws "Black Halo" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			elseif spell.english == "Shining Blade" then
+				windower.chat.input('/ws "Shining Strike" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			elseif spell.english == "Flat Blade" then
+				windower.chat.input('/ws "Brainshaker" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			elseif spell.english == "Chant Du Cygne" then
+				windower.chat.input('/ws "True Strike" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			elseif spell.english == "Sanguine Blade" then
+				windower.chat.input('/ws "Starlight" <me>')
+				cancel_spell()
+				eventArgs.cancel = true
+			end
+		elseif available_ws:contains(16) then
+			if spell.english == "Savage Blade" then
+				windower.chat.input('/ws "Exenterator" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			elseif spell.english == "Circle Blade" then
+				windower.chat.input('/ws "Aeolian Edge" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			elseif spell.english == "Chant Du Cygne" then
+				windower.chat.input('/ws "Evisceration" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			elseif spell.english == "Sanguine Blade" then
+				windower.chat.input('/ws "Energy Drain" '..spell.target.raw)
+				cancel_spell()
+				eventArgs.cancel = true
+			end		
 		end
 	end
 end
 
-function user_job_buff_change(buff, gain)
-	if buff:startswith('Addendum: ') or buff:endswith(' Arts') then
-		style_lock = true
+function job_pretarget(spell, spellMap, eventArgs)
+	if spell.english == 'Phalanx' and spell.target.type == 'PLAYER' then
+		windower.chat.input('/ma "Phalanx II" '..spell.target.raw)
+		eventArgs.cancel = true
 	end
 end
 
-function job_filtered_action(spell, eventArgs)
-
-end
-
-function job_pretarget(spell, spellMap, eventArgs)
-
+function job_filter_precast(spell, spellMap, eventArgs)
+	if spell.english == 'Convert' and player.mp == 0 then
+		add_to_chat(123,'Abort: Convert will fail with 0 MP.')
+		eventArgs.cancel = true
+	end
 end
 
 function job_precast(spell, spellMap, eventArgs)
@@ -177,18 +215,31 @@ function job_precast(spell, spellMap, eventArgs)
 end
 
 function job_post_precast(spell, spellMap, eventArgs)
-	if spell.type == 'WeaponSkill' then
+	if spell.action_type == 'Magic' then
+		if state.Buff.Chainspell or state.Buff.Spontaneity then
+			equip(get_midcast_set(spell, spellMap))
+		end
+	elseif spell.type == 'WeaponSkill' then
 		local WSset = standardize_set(get_precast_set(spell, spellMap))
 		local wsacc = check_ws_acc()
-		
+
 		if (WSset.ear1 == "Moonshade Earring" or WSset.ear2 == "Moonshade Earring") then
 			-- Replace Moonshade Earring if we're at cap TP
-			if get_effective_player_tp(spell, WSset) > 3200 then
-				if wsacc:contains('Acc') and not buffactive['Sneak Attack'] and sets.AccMaxTP then
-					equip(sets.AccMaxTP[spell.english] or sets.AccMaxTP)
-				elseif sets.MaxTP then
-					equip(sets.MaxTP[spell.english] or sets.MaxTP)
+			if get_effective_player_tp(spell, WSset) >= 3000 then
+				if data.weaponskills.elemental:contains(spell.english) then
+					if wsacc:contains('Acc') and sets.MagicalAccMaxTP then
+						equip(sets.MagicalAccMaxTP[spell.english] or sets.MagicalAccMaxTP)
+					elseif sets.MagicalMaxTP then
+						equip(sets.MagicalMaxTP[spell.english] or sets.MagicalMaxTP)
+					elseif sets.MaxTP then
+						equip(sets.MaxTP[spell.english] or sets.MaxTP)
+					end
 				else
+					if wsacc:contains('Acc') and not buffactive['Sneak Attack'] and sets.AccMaxTP then
+						equip(sets.AccMaxTP[spell.english] or sets.AccMaxTP)
+					elseif sets.MaxTP then
+						equip(sets.MaxTP[spell.english] or sets.MaxTP)
+					end
 				end
 			end
 		end
@@ -268,43 +319,24 @@ function job_post_midcast(spell, spellMap, eventArgs)
 end
 
 function job_aftercast(spell, spellMap, eventArgs)
-    if not spell.interrupted then
-        if state.UseCustomTimers.value and spell.english == 'Sleep' or spell.english == 'Sleepga' then
-            send_command('@timers c "'..spell.english..' ['..spell.target.name..']" 60 down spells/00220.png')
-        elseif state.UseCustomTimers.value and spell.english == 'Sleep II' then
-            send_command('@timers c "'..spell.english..' ['..spell.target.name..']" 90 down spells/00220.png')
-        elseif spell.skill == 'Elemental Magic' and state.MagicBurstMode.value == 'Single' then
-            state.MagicBurstMode:reset()
-			if state.DisplayMode.value then update_job_states()	end
-		elseif data.spells.enspells:contains(spell.english) then
-			enspell = spell.english
-			update_melee_groups()
-		end
-	end
+
 end
 
 function job_buff_change(buff, gain)
-	if buff == enspell and not gain then
-		enspell = ''
+	if gain then
+		if data.spells.enspells:contains(buff) then
+			enspell = buff
+		end
+	else
+		if buff == enspell then
+			enspell = ''
+		end
 	end
-	update_melee_groups()
 end
 
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for non-casting events.
 -------------------------------------------------------------------------------------------------------------------
-
-function job_update(cmdParams, eventArgs)
-	update_melee_groups()
-end
-
-    -- Allow jobs to override this code
-function job_self_command(commandArgs, eventArgs)
-	if commandArgs[1]:lower() == 'elemental' then
-		handle_elemental(commandArgs)
-		eventArgs.handled = true			
-	end
-end
 
 -------------------------------------------------------------------------------------------------------------------
 -- User code that supplements standard library decisions.
@@ -354,88 +386,407 @@ function job_customize_melee_set(meleeSet)
 			meleeSet = set_combine(meleeSet, sets.element.enspell[enspell_element])
 		end
 
-		local single_obi_intensity = 0
-		local orpheus_intensity = 0
-		local hachirin_intensity = 0
-
-		if item_available("Orpheus's Sash") then
-			orpheus_intensity = 15
+		if enspell_element == world.day_element and item_equippable("Zodiac Ring") and not state.OffenseMode.value:contains('Acc') then
+			equip({ring2="Zodiac Ring"})
 		end
 
-		if item_available(data.elements.obi_of[enspell_element]) then
-			if enspell_element == world.weather_element then
-				single_obi_intensity = single_obi_intensity + data.weather_bonus_potency[world.weather_intensity]
-			end
-			if enspell_element == world.day_element then
-				single_obi_intensity = single_obi_intensity + 10
-			end
-		end
-		
-		if item_available('Hachirin-no-Obi') then
-			if enspell_element == world.weather_element then
-				hachirin_intensity = hachirin_intensity + data.weather_bonus_potency[world.weather_intensity]
-			elseif enspell_element == data.elements.weak_to[world.weather_element] then
-				hachirin_intensity = hachirin_intensity - data.weather_bonus_potency[world.weather_intensity]
-			end
-			if enspell_element == world.day_element then
-				hachirin_intensity = hachirin_intensity + 10
-			elseif enspell_element == data.elements.weak_to[world.day_element] then
-				hachirin_intensity = hachirin_intensity - 10
-			end
-		end
-	
-		if single_obi_intensity >= hachirin_intensity and single_obi_intensity >= orpheus_intensity and single_obi_intensity >= 5 then
-			meleeSet = set_combine(meleeSet, {waist=data.elements.obi_of[enspell_element]})
-		elseif hachirin_intensity >= orpheus_intensity and hachirin_intensity >= 5 then
-			meleeSet = set_combine(meleeSet, {waist="Hachirin-no-Obi"})
-		elseif orpheus_intensity >= 5 then
+		if item_equippable("Orpheus's Sash") then
 			meleeSet = set_combine(meleeSet, {waist="Orpheus's Sash"})
+		elseif enspell_element == world.weather_element or enspell_element == world.day_element then
+			if item_equippable(data.elements.obi_of[enspell_element]) then
+				meleeSet = set_combine(meleeSet, {waist=data.elements.obi_of[enspell_element]})
+			elseif item_equippable('Hachirin-no-Obi') then
+				local day_potency = (enspell_element == world.day_element and 10) or (enspell_element == data.elements.weak_to[world.day_element] and -10) or 0
+				local weather_potency = (enspell_element == world.weather_element and data.weather_bonus_potency[world.weather_intensity]) or (data.elements.weak_to[world.weather_element] and (data.weather_bonus_potency[world.weather_intensity] * -1)) or 0
+				if (day_potency + weather_potency) >= 5 then
+					meleeSet = set_combine(meleeSet, {waist="Hachirin-no-Obi"})
+				end
+			end
 		end
-
 	end
 
-    return meleeSet
+	return meleeSet
 end
 
 -- Set eventArgs.handled to true if we don't want the automatic display to be run.
 function display_current_job_state(eventArgs)
-    display_current_caster_state()
-    eventArgs.handled = true
+	display_current_caster_state()
+	eventArgs.handled = true
 end
 
 -- Custom spell mapping.
 function job_get_spell_map(spell, default_spell_map)
-	if  default_spell_map == 'Cure' or default_spell_map == 'Curaga'  then
-		if world.weather_element == 'Light' then
-                return 'LightWeatherCure'
+	if default_spell_map == 'Cure' or default_spell_map == 'Curaga'  then
+		if state.Weapons.value ~= 'None' and not state.UnlockWeapons.value then
+			if world.weather_element == 'Light' then
+				return 'MeleeLightWeatherCure'
+			elseif world.day_element == 'Light' then
+				return 'MeleeLightDayCure'
+			else
+				return 'MeleeCure'
+			end
+		elseif world.weather_element == 'Light' then
+			return 'LightWeatherCure'
 		elseif world.day_element == 'Light' then
-                return 'LightDayCure'
-        end
-	end	
-	
-	if spell.skill == 'Enfeebling Magic' then
-		if spell.english:startswith('Dia') then
-			return "Dia"
-		elseif spell.type == "WhiteMagic" or spell.english:startswith('Frazzle') or spell.english:startswith('Distract') then
-			return 'MndEnfeebles'
-        else
-            return 'IntEnfeebles'
-        end
-    end
-	
-	if spell.skill == 'Elemental Magic' and default_spell_map ~= 'ElementalEnfeeble' then
-        if LowTierNukes:contains(spell.english) then
-            return 'LowTierNuke'
-        else
-            return 'HighTierNuke'
-        end
-    end
-	
+			return 'LightDayCure'
+		end
+	elseif spell.skill == 'Elemental Magic' and default_spell_map ~= 'ElementalEnfeeble' and not spell.english:contains('helix') then
+		if LowTierNukes:contains(spell.english) then
+			return 'LowTierNuke'
+		else
+			return 'HighTierNuke'
+		end
+	end
 end
 
--- Handling Elemental spells within Gearswap.
--- Format: gs c elemental <nuke, helix, skillchain1, skillchain2, weather>
+function job_self_command(commandArgs, eventArgs)
+    if commandArgs[1] == 'gainspell' then
+		if state.GainSpell.value == 'None' then
+			add_to_chat(123,'Gainspell set to [None]')
+		else
+			windower.chat.input('/ma "Gain-'..state.GainSpell.value..'" <me>')
+		end
+		eventArgs.handled = true
+	end
+end
+
+function handle_job_elemental(command, target)
+	if command == 'enspell' then
+		windower.chat.input('/ma "En'..data.elements.enspell_of[state.ElementalMode.value]..'" <me>')
+		return true
+	elseif command == 'enspell2' then
+		windower.chat.input('/ma "En'..data.elements.enspell_of[state.ElementalMode.value]..' II" <me>')
+		return true
+	elseif command == 'weather' then
+		if player.sub_job ~= 'SCH' then
+			windower.chat.input('/ma "Phalanx II" '..target)
+		else
+			local spell_recasts = windower.ffxi.get_spell_recasts()
+			if target == player.id and buffactive[data.elements.storm_of[state.ElementalMode.value]] and not buffactive['Klimaform'] and spell_recasts[287] < spell_latency then
+				windower.chat.input('/ma "Klimaform" <me>')
+			else
+				windower.chat.input('/ma "'..data.elements.storm_of[state.ElementalMode.value]..'" '..target)
+			end
+		end
+		return true
+	elseif command:endswith('nuke') then
+		local spell_recasts = windower.ffxi.get_spell_recasts()
+		
+		if state.ElementalMode.value == 'Light' then
+			if spell_recasts[29] < spell_latency and actual_cost('Banish II') < player.mp then
+				windower.chat.input('/ma "Banish II" '..target..'')
+			elseif spell_recasts[28] < spell_latency and actual_cost('Banish') < player.mp then
+				windower.chat.input('/ma "Banish" '..target..'')
+			else
+				add_to_chat(123,'Abort: Banishes on cooldown or not enough MP.')
+			end
+		else
+			local spell_recasts = windower.ffxi.get_spell_recasts()
+			local tiers = {' V',' IV',' III',' II',''}
+			
+			if command == 'smallnuke' then
+				tiers = {' II',''}
+			end
+
+			for k in ipairs(tiers) do
+				local spell_name = data.elements.nuke_of[state.ElementalMode.value]..tiers[k]
+				local spell_id = get_spell_id_by_name(spell_name)
+				if silent_can_cast(spell_name) and spell_recasts[spell_id] < spell_latency and actual_cost(spell_id) < player.mp then
+					windower.chat.input('/ma "'..spell_name..'" '..target..'')
+					return true
+				end
+			end
+			add_to_chat(123,'Abort: All '..state.ElementalMode.value..' nukes on cooldown or or not enough MP.')
+		end
+		return true
+	end
+	
+	return false
+end
+
+function job_tick()
+	if check_arts() then return true end
+	if check_buff() then return true end
+	if check_buffup() then return true end
+    if check_zerg_sp() then return true end
+	return false
+end
+
+function check_arts()
+	if not data.areas.cities:contains(world.area) and ((state.AutoArts.value and player.in_combat) and state.AutoBuffMode.value ~= 'Off') then
+		local abil_recasts = windower.ffxi.get_ability_recasts()
+		
+		if not buffactive.Composure then	
+			local abil_recasts = windower.ffxi.get_ability_recasts()	
+			if abil_recasts[50] < latency then	
+				tickdelay = os.clock() + 1.1
+				windower.chat.input('/ja "Composure" <me>')	
+				return true
+			end	
+		end	
+
+		if player.sub_job == 'SCH' and not (state.Buff['SJ Restriction']) then
+			if state.AutoArtsType.value == 'Light' then
+				if not state.Buff['Addendum: White'] then
+					if not state.Buff['Light Arts'] and abil_recasts[228] < latency and not state.Buff['Addendum: White'] then
+						windower.chat.input('/ja "Light Arts" <me>')
+					elseif state.Buff['Light Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: White'] and get_current_stratagem_count() > 0 then
+						windower.chat.input('/ja "Addendum: White" <me>')
+					end
+					tickdelay = os.clock() + 2.1
+					return true
+				end		
+			elseif state.AutoArtsType.value == 'Dark' then
+				if not state.Buff['Addendum: Black'] then
+					if not state.Buff['Dark Arts'] and abil_recasts[232] < latency and not state.Buff['Addendum: Black'] then
+						windower.chat.input('/ja "Dark Arts" <me>')
+					elseif state.Buff['Dark Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: Black'] and get_current_stratagem_count() > 0 then
+						windower.chat.input('/ja "Addendum: Black" <me>')
+					end
+					tickdelay = os.clock() + 2.1
+					return true
+				end
+			end
+		end
+	end
+	
+	return false
+end
+
+function job_update_melee_groups()
+	if enspell ~= '' then
+		if enspell:endswith('II') then
+			classes.CustomMeleeGroups:append('Enspell2')
+		else
+			classes.CustomMeleeGroups:append('Enspell')
+		end
+	end
+end
+
+buff_spell_lists = {
+	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
+		{Name='Refresh III',	Buff='Refresh',		SpellID=894,	When='Always'},
+		{Name='Haste II',		Buff='Haste',		SpellID=511,	When='Always'},
+		{Name='Aurorastorm',	Buff='Aurorastorm',	SpellID=119,	When='Idle'},
+		{Name='Reraise',		Buff='Reraise',		SpellID=135,	When='Always'},
+	},
+	
+	AutoMelee = {
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	When='Always'},
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	When='Always'},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	When='Always'},
+		{Name='Temper II',		Buff='Multi Strikes',	SpellID=895,	When='Always'},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	When='Always'},
+	},
+	
+	AutoMage = {
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	When='Always'},
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	When='Always'},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	When='Always'},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	When='Always'},
+		{Name='Gain-INT',		Buff='INT Boost',		SpellID=490,	When='Always'},
+		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		When='Always'},
+		{Name='Blink',			Buff='Blink',			SpellID=53,		When='Always'},
+		{Name='Shell V',		Buff='Shell',			SpellID=52,		When='Always'},
+		{Name='Protect V',		Buff='Protect',			SpellID=47,		When='Always'},
+		{Name='Stoneskin',		Buff='Stoneskin',		SpellID=54,		When='Always'},
+	},
+
+	Default = {
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
+		{Name='Gain-MND',		Buff='MND Boost',		SpellID=491,	Reapply=false},
+		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		Reapply=false},
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	Reapply=false},
+		{Name='Stoneskin',		Buff='Stoneskin',		SpellID=54,		Reapply=false},
+		{Name='Blink',			Buff='Blink',			SpellID=53,		Reapply=false},
+		{Name='Shell V',		Buff='Shell',			SpellID=52,		Reapply=false},
+		{Name='Protect V',		Buff='Protect',			SpellID=47,		Reapply=false},
+	},
+
+	MageBuff = {
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
+		{Name='Gain-INT',		Buff='INT Boost',		SpellID=490,	Reapply=false},
+		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		Reapply=false},
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	Reapply=false},
+		{Name='Stoneskin',		Buff='Stoneskin',		SpellID=54,		Reapply=false},
+		{Name='Blink',			Buff='Blink',			SpellID=53,		Reapply=false},
+		{Name='Shell V',		Buff='Shell',			SpellID=52,		Reapply=false},
+		{Name='Protect V',		Buff='Protect',			SpellID=47,		Reapply=false},
+	},
+	
+	FullMeleeBuff = {
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	Reapply=false},
+		{Name='Temper II',		Buff='Multi Strikes',	SpellID=895,	Reapply=false},
+		{Name='Gain-STR',		Buff='STR Boost',		SpellID=486,	Reapply=false},
+		{Name='Enthunder',		Buff='Enthunder',		SpellID=104,	Reapply=false},
+		{Name='Shock Spikes',	Buff='Shock Spikes',	SpellID=251,	Reapply=false},
+		{Name='Shell V',		Buff='Shell',			SpellID=52,		Reapply=false},
+		{Name='Protect V',		Buff='Protect',			SpellID=47,		Reapply=false},
+		{Name='Barblizzard',	Buff='Barblizzard',		SpellID=61,		Reapply=false},
+		{Name='Barparalyze',	Buff='Barparalyze',		SpellID=74,		Reapply=false},
+		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		Reapply=false},
+		{Name='Regen II',		Buff='Regen',			SpellID=110,	Reapply=false},
+		{Name='Stoneskin',		Buff='Stoneskin',		SpellID=54,		Reapply=false},
+		{Name='Blink',			Buff='Blink',			SpellID=53,		Reapply=false},
+	},
+	
+	MeleeBuff = {
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	Reapply=false},
+		{Name='Temper II',		Buff='Multi Strikes',	SpellID=895,	Reapply=false},
+		{Name='Gain-STR',		Buff='STR Boost',		SpellID=486,	Reapply=false},
+		{Name='Enthunder',		Buff='Enthunder',		SpellID=104,	Reapply=false},
+		{Name='Shock Spikes',	Buff='Shock Spikes',	SpellID=251,	Reapply=false},
+	},
+
+	Odin = {
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	Reapply=false},
+		{Name='Gain-INT',		Buff='INT Boost',		SpellID=490,	Reapply=false},
+		{Name='Temper II',		Buff='Multi Strikes',	SpellID=895,	Reapply=false},
+		{Name='Regen II',		Buff='Regen',			SpellID=110,	Reapply=false},
+		{Name='Enaero',			Buff='Enaero',			SpellID=102,	Reapply=false},
+		{Name='Stoneskin',		Buff='Stoneskin',		SpellID=54,		Reapply=false},
+		{Name='Shell V',		Buff='Shell',			SpellID=52,		Reapply=false},
+		{Name='Protect V',		Buff='Protect',			SpellID=47,		Reapply=false},
+	},
+	
+	HybridCleave = {
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
+		{Name='Phalanx II',		Buff='Phalanx',			SpellID=107,	Reapply=false},
+		{Name='Gain-INT',		Buff='INT Boost',		SpellID=490,	Reapply=false},
+		{Name='Enthunder II',	Buff='Enthunder II',	SpellID=316,	Reapply=false},
+		{Name='Temper II',		Buff='Multi Strikes',	SpellID=895,	Reapply=false},
+		{Name='Shell V',		Buff='Shell',			SpellID=52,		Reapply=false},
+		{Name='Protect V',		Buff='Protect',			SpellID=47,		Reapply=false},
+	},
+}
+function select_default_macro_book()
+	if player.sub_job == 'BLM' then
+		set_macro_page(1, 5)
+	elseif player.sub_job == 'SCH' then
+		set_macro_page(1, 5)
+	elseif player.sub_job == 'NIN' then
+		set_macro_page(1, 5)
+	else
+		set_macro_page(1, 5)
+	end
+end
+function user_job_state_change(stateField, newValue, oldValue)
+	if stateField == 'Weapons' then
+		if weapon_castingmode[newValue] then 
+			state.CastingMode:set(weapon_castingmode[newValue]) 
+		end
+	end
+end
+function user_job_buff_change(buff, gain)
+	if buff:startswith('Addendum: ') or buff:endswith(' Arts') then
+		style_lock = true
+	end
+end
+function job_tick_moving()
+	if state.AutoMovingMode.value then
+		if check_arts() then return true end
+		if check_buff() then return true end
+		if check_buffup() then return true end
+		if check_zerg_sp() then return true end
+		return false
+	end
+end
+function check_buff()
+	if state.AutoBuffMode.value ~= 'Off' and not data.areas.cities:contains(world.area) then
+		local spell_recasts = windower.ffxi.get_spell_recasts()
+		local abil_recasts = windower.ffxi.get_ability_recasts()
+		local battle_target = windower.ffxi.get_mob_by_target('bt') or false
+		
+		for i in pairs(buff_spell_lists[state.AutoBuffMode.Value]) do
+			if not buffactive[buff_spell_lists[state.AutoBuffMode.Value][i].Buff] and (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Always' or 
+            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Combat' and (player.in_combat or being_attacked)) or 
+            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Engaged' and player.status == 'Engaged') or 
+            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Idle' and player.status == 'Idle') or 
+            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'OutOfCombat' and not (player.in_combat or being_attacked))) and 
+			((buff_spell_lists[state.AutoBuffMode.Value][i].Buff == 'Haste' and not buffactive['Slow'] and not buffactive['Haste']) or not (buff_spell_lists[state.AutoBuffMode.Value][i].Buff == 'Haste')) and
+            spell_recasts[buff_spell_lists[state.AutoBuffMode.Value][i].SpellID] < spell_latency and 
+            player.mp > res.spells[buff_spell_lists[state.AutoBuffMode.Value][i].SpellID].mp_cost and 
+            silent_can_use(buff_spell_lists[state.AutoBuffMode.Value][i].SpellID) and 
+            (((player.sub_job == 'SCH' and data.spells.addendum_white:contains(buff_spell_lists[state.AutoBuffMode.Value][i].Name) and not buffactive['Addendum: White'] and get_current_stratagem_count() > 0) or (player.sub_job == 'SCH' and data.spells.addendum_white:contains(buff_spell_lists[state.AutoBuffMode.Value][i].Name) and buffactive['Addendum: White'])) or (player.sub_job ~= 'SCH' or (not(data.spells.addendum_white:contains(buff_spell_lists[state.AutoBuffMode.Value][i].Name)) and player.sub_job == 'SCH'))) then
+				windower.chat.input('/ma "'..buff_spell_lists[state.AutoBuffMode.Value][i].Name..'" <me>')
+				tickdelay = os.clock() + 2
+				return true
+			end
+		end
+
+		-- Convert
+		if abil_recasts[49] < latency and player.mpp < 25 and not silent_check_amnesia() and player.in_combat and (battle_target and battle_target.distance:sqrt() < (battle_target.model_size + 20.1) and battle_target.valid_target) then
+			add_to_chat(122,'MP low, Converting!')
+			windower.chat.input('/ja Convert <me>')
+			tickdelay = os.clock() + 2
+			return true
+		end
+	else
+		return false
+	end
+end
+function check_zerg_sp()
+	if state.AutoZergMode.value == 'On' and player.in_combat and not data.areas.cities:contains(world.area) then
+		local abil_recasts = windower.ffxi.get_ability_recasts()
+
+		if (not buffactive['Chainspell'] and abil_recasts[0] < latency) then
+			add_to_chat(123, 'Zerg Mode ACTIVATION')
+            windower.chat.input('/ja "Chainspell" <me>')
+			tickdelay = os.clock() + 1.8
+			return true		
+		else
+			return false
+		end
+	end
+		
+	return false
+end
+-- PBW top-level settings
+weapon_castingmode = {['None']='Normal',['Murgleis']='Melee',['Crocea Mors']='Melee',['Sequence']='Melee',['Naegling']='Melee',['DualMurCea']='Melee',['DualMurgleis']='Melee',['DualCrocea']='Melee',['DualCroDay']='Melee',['DualSequence']='Melee',['DualSavage']='Melee',['DualEvis']='Melee',['DualClubs']='Melee',}
+-- PBW top-level settings
+buff_spell_lists = {
+	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
+		-- {Name='Refresh III',	Buff='Refresh',			SpellID=894,	When='Always'},
+		-- {Name='Haste II',		Buff='Haste',			SpellID=511,	When='Always'},
+		-- {Name='Aurorastorm',	Buff='Aurorastorm',		SpellID=119,	When='Always'},
+		-- {Name='Temper II',		Buff='Multi Strikes',	SpellID=895,	When='Engaged'},
+		-- {Name='Phalanx',		Buff='Phalanx',			SpellID=106,	When='Engaged'},
+        -- {Name='Shell V',		Buff='Shell',			SpellID=52,		When='Always'},
+		-- {Name='Protect V',		Buff='Protect',			SpellID=47,		When='Always'},
+        -- {Name='Reraise',		Buff='Reraise',			SpellID=135,	When='Always'},
+	},
+	Default = {
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
+		{Name='Stoneskin',		Buff='Stoneskin',		SpellID=54,		Reapply=false},
+		{Name='Shell V',		Buff='Shell',			SpellID=52,		Reapply=false},
+		{Name='Protect V',		Buff='Protect',			SpellID=47,		Reapply=false},
+		{Name='Temper II',		Buff='Multi Strikes',	SpellID=895, 	Reapply=false},
+		{Name='Phalanx',		Buff='Phalanx',			SpellID=106,	Reapply=false},
+		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		Reapply=false},
+        {Name='Reraise',	    Buff='Reraise',		    SpellID=135,	Reapply=false},
+	},
+	Rebuff = {
+		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=true},
+		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=true},
+		{Name='Phalanx',		Buff='Phalanx',			SpellID=106,	Reapply=true},
+		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		Reapply=true},
+	},
+}
+
+-- PBW: job-specific elemental commands (Sel moved these into the lib; PBW keeps the job version)
 function handle_elemental(cmdParams)
+	-- PBW: accept both the job_self_command form ('elemental', cmd, ...) and Sel's lib dispatcher form (cmd, ...)
+	if not cmdParams[1] or cmdParams[1]:lower() ~= 'elemental' then table.insert(cmdParams, 1, 'elemental') end
     -- cmdParams[1] == 'elemental'
     -- cmdParams[2] == ability to use
 
@@ -561,220 +912,3 @@ function handle_elemental(cmdParams)
         add_to_chat(123,'Unrecognized elemental command.')
     end
 end
-
-
-function job_tick_moving()
-	if state.AutoMovingMode.value then
-		if check_arts() then return true end
-		if check_buff() then return true end
-		if check_buffup() then return true end
-		if check_zerg_sp() then return true end
-		return false
-	end
-end
-	
-function job_tick()
-	if check_arts() then return true end
-	if check_buff() then return true end
-	if check_buffup() then return true end
-    if check_zerg_sp() then return true end
-	return false
-end
-
-function check_arts()
-	if not data.areas.cities:contains(world.area) and ((state.AutoArts.value and player.in_combat) and state.AutoBuffMode.value ~= 'Off') then
-		local abil_recasts = windower.ffxi.get_ability_recasts()
-		
-		if not buffactive.Composure then	
-			local abil_recasts = windower.ffxi.get_ability_recasts()	
-			if abil_recasts[50] < latency then	
-				tickdelay = os.clock() + 1.1
-				windower.chat.input('/ja "Composure" <me>')	
-				return true
-			end	
-		end	
-
-		if player.sub_job == 'SCH' and not (state.Buff['SJ Restriction']) then
-			if state.AutoArtsType.value == 'Light' then
-				if not state.Buff['Addendum: White'] then
-					if not state.Buff['Light Arts'] and abil_recasts[228] < latency and not state.Buff['Addendum: White'] then
-						windower.chat.input('/ja "Light Arts" <me>')
-					elseif state.Buff['Light Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: White'] and get_current_stratagem_count() > 0 then
-						windower.chat.input('/ja "Addendum: White" <me>')
-					end
-					tickdelay = os.clock() + 2.1
-					return true
-				end		
-			elseif state.AutoArtsType.value == 'Dark' then
-				if not state.Buff['Addendum: Black'] then
-					if not state.Buff['Dark Arts'] and abil_recasts[232] < latency and not state.Buff['Addendum: Black'] then
-						windower.chat.input('/ja "Dark Arts" <me>')
-					elseif state.Buff['Dark Arts'] and abil_recasts[233] < latency and not state.Buff['Addendum: Black'] and get_current_stratagem_count() > 0 then
-						windower.chat.input('/ja "Addendum: Black" <me>')
-					end
-					tickdelay = os.clock() + 2.1
-					return true
-				end
-			end
-		end
-	end
-	
-	return false
-end
-
--- function check_arts()	
-	-- if buffup ~= '' or (not data.areas.cities:contains(world.area) and ((state.AutoArts.value and player.in_combat) or state.AutoBuffMode.value ~= 'Off')) then
-
- 		-- local abil_recasts = windower.ffxi.get_ability_recasts()	
-
- 		-- if not buffactive.Composure then	
-			-- local abil_recasts = windower.ffxi.get_ability_recasts()	
-			-- if abil_recasts[50] < latency then	
-				-- tickdelay = os.clock() + 1.1
-				-- windower.chat.input('/ja "Composure" <me>')	
-				-- return true	
-			-- end	
-		-- end	
-
- 		-- if player.sub_job == 'SCH' and not (state.Buff['SJ Restriction'] or arts_active()) and abil_recasts[228] < latency then	
-			-- windower.chat.input('/ja "Light Arts" <me>')	
-			-- tickdelay = os.clock() + 1.1
-			-- return true	
-		-- end	
-
- 	-- end	
-
- 	-- return false	
--- end
-
-function check_buff()
-	if state.AutoBuffMode.value ~= 'Off' and not data.areas.cities:contains(world.area) then
-		local spell_recasts = windower.ffxi.get_spell_recasts()
-		local abil_recasts = windower.ffxi.get_ability_recasts()
-		local battle_target = windower.ffxi.get_mob_by_target('bt') or false
-		
-		for i in pairs(buff_spell_lists[state.AutoBuffMode.Value]) do
-			if not buffactive[buff_spell_lists[state.AutoBuffMode.Value][i].Buff] and (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Always' or 
-            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Combat' and (player.in_combat or being_attacked)) or 
-            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Engaged' and player.status == 'Engaged') or 
-            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'Idle' and player.status == 'Idle') or 
-            (buff_spell_lists[state.AutoBuffMode.Value][i].When == 'OutOfCombat' and not (player.in_combat or being_attacked))) and 
-			((buff_spell_lists[state.AutoBuffMode.Value][i].Buff == 'Haste' and not buffactive['Slow'] and not buffactive['Haste']) or not (buff_spell_lists[state.AutoBuffMode.Value][i].Buff == 'Haste')) and
-            spell_recasts[buff_spell_lists[state.AutoBuffMode.Value][i].SpellID] < spell_latency and 
-            player.mp > res.spells[buff_spell_lists[state.AutoBuffMode.Value][i].SpellID].mp_cost and 
-            silent_can_use(buff_spell_lists[state.AutoBuffMode.Value][i].SpellID) and 
-            (((player.sub_job == 'SCH' and data.spells.addendum_white:contains(buff_spell_lists[state.AutoBuffMode.Value][i].Name) and not buffactive['Addendum: White'] and get_current_stratagem_count() > 0) or (player.sub_job == 'SCH' and data.spells.addendum_white:contains(buff_spell_lists[state.AutoBuffMode.Value][i].Name) and buffactive['Addendum: White'])) or (player.sub_job ~= 'SCH' or (not(data.spells.addendum_white:contains(buff_spell_lists[state.AutoBuffMode.Value][i].Name)) and player.sub_job == 'SCH'))) then
-				windower.chat.input('/ma "'..buff_spell_lists[state.AutoBuffMode.Value][i].Name..'" <me>')
-				tickdelay = os.clock() + 2
-				return true
-			end
-		end
-
-		-- Convert
-		if abil_recasts[49] < latency and player.mpp < 25 and not silent_check_amnesia() and player.in_combat and (battle_target and battle_target.distance:sqrt() < (battle_target.model_size + 20.1) and battle_target.valid_target) then
-			add_to_chat(122,'MP low, Converting!')
-			windower.chat.input('/ja Convert <me>')
-			tickdelay = os.clock() + 2
-			return true
-		end
-	else
-		return false
-	end
-end
-
-function check_buffup()
-	if buffup ~= '' then
-		local needsbuff = false
-		for i in pairs(buff_spell_lists[buffup]) do
-			if not buffactive[buff_spell_lists[buffup][i].Buff] and silent_can_use(buff_spell_lists[buffup][i].SpellID) then
-				needsbuff = true
-				break
-			end
-		end
-	
-		if not needsbuff then
-			add_to_chat(217, 'All '..buffup..' buffs are up!')
-			buffup = ''
-			return false
-		end
-		
-		local spell_recasts = windower.ffxi.get_spell_recasts()
-		
-		for i in pairs(buff_spell_lists[buffup]) do
-			if not buffactive[buff_spell_lists[buffup][i].Buff] and silent_can_use(buff_spell_lists[buffup][i].SpellID) and spell_recasts[buff_spell_lists[buffup][i].SpellID] < spell_latency then
-				windower.chat.input('/ma "'..buff_spell_lists[buffup][i].Name..'" <me>')
-				tickdelay = os.clock() + 2
-				return true
-			end
-		end
-		
-		return false
-	else
-		return false
-	end
-end
-
-function update_melee_groups()
-	classes.CustomMeleeGroups:clear()
-	
-	if enspell ~= '' then
-		if enspell:endswith('II') then
-			classes.CustomMeleeGroups:append('Enspell2')
-		else
-			classes.CustomMeleeGroups:append('Enspell')
-		end
-	end
-	
-	if player.equipment.main and player.equipment.main == "Murgleis" and state.Buff['Aftermath: Lv.3'] then
-		classes.CustomMeleeGroups:append('AM')
-	end	
-end
-
-
-function check_zerg_sp()
-	if state.AutoZergMode.value == 'On' and player.in_combat and not data.areas.cities:contains(world.area) then
-		local abil_recasts = windower.ffxi.get_ability_recasts()
-
-		if (not buffactive['Chainspell'] and abil_recasts[0] < latency) then
-			add_to_chat(123, 'Zerg Mode ACTIVATION')
-            windower.chat.input('/ja "Chainspell" <me>')
-			tickdelay = os.clock() + 1.8
-			return true		
-		else
-			return false
-		end
-	end
-		
-	return false
-end
-
-
-buff_spell_lists = {
-	Auto = {--Options for When are: Always, Engaged, Idle, OutOfCombat, Combat
-		-- {Name='Refresh III',	Buff='Refresh',			SpellID=894,	When='Always'},
-		-- {Name='Haste II',		Buff='Haste',			SpellID=511,	When='Always'},
-		-- {Name='Aurorastorm',	Buff='Aurorastorm',		SpellID=119,	When='Always'},
-		-- {Name='Temper II',		Buff='Multi Strikes',	SpellID=895,	When='Engaged'},
-		-- {Name='Phalanx',		Buff='Phalanx',			SpellID=106,	When='Engaged'},
-        -- {Name='Shell V',		Buff='Shell',			SpellID=52,		When='Always'},
-		-- {Name='Protect V',		Buff='Protect',			SpellID=47,		When='Always'},
-        -- {Name='Reraise',		Buff='Reraise',			SpellID=135,	When='Always'},
-	},
-	Default = {
-		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=false},
-		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=false},
-		{Name='Stoneskin',		Buff='Stoneskin',		SpellID=54,		Reapply=false},
-		{Name='Shell V',		Buff='Shell',			SpellID=52,		Reapply=false},
-		{Name='Protect V',		Buff='Protect',			SpellID=47,		Reapply=false},
-		{Name='Temper II',		Buff='Multi Strikes',	SpellID=895, 	Reapply=false},
-		{Name='Phalanx',		Buff='Phalanx',			SpellID=106,	Reapply=false},
-		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		Reapply=false},
-        {Name='Reraise',	    Buff='Reraise',		    SpellID=135,	Reapply=false},
-	},
-	Rebuff = {
-		{Name='Refresh III',	Buff='Refresh',			SpellID=894,	Reapply=true},
-		{Name='Haste II',		Buff='Haste',			SpellID=511,	Reapply=true},
-		{Name='Phalanx',		Buff='Phalanx',			SpellID=106,	Reapply=true},
-		{Name='Aquaveil',		Buff='Aquaveil',		SpellID=55,		Reapply=true},
-	},
-}

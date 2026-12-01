@@ -420,7 +420,7 @@ sets.idle = {
 	waist="Null Belt",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",																	-- 10%
+	left_ring="Murky Ring",																	-- 10%
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_tp_back,																		-- 10%
 }
@@ -461,7 +461,7 @@ sets.defense.PDT = {
 	waist="Null Belt",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -533,7 +533,7 @@ sets.engaged.Tank = {
 	waist=gear.tp_dw_waist,
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Chirich Ring +1",
 	back=gear.jse_tp_back,
 }
@@ -547,3 +547,16 @@ sets.engaged.DW.DT = set_combine(sets.engaged.DT, {waist="Reiki Yotai", left_ear
 sets.engaged.DW.Tank = set_combine(sets.engaged.Tank, {waist="Reiki Yotai", left_ear="Suppanomimi",})
 sets.engaged.Acc.DW.DT = set_combine(sets.engaged.DW.DT, {waist="Reiki Yotai", left_ear="Suppanomimi",})
 sets.engaged.Acc.DW.Tank = set_combine(sets.engaged.DW.Tank, {waist="Reiki Yotai", left_ear="Suppanomimi",})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.DayIdle = {}
+sets.NightIdle = {}
+sets.resting = set_combine(sets.idle, {})
+sets.precast.CorsairShot.Proc = set_combine(sets.precast.CorsairShot, {neck="Iskur Gorget",ear1="Crep. Earring",ear2="Telos Earring",body="Malignance Tabard",ring1="Chirich Ring +1",ring2="Chirich Ring +1",waist="Yemaya Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ammo=gear.RAbullet, head="Volte Cap", hands="Volte Bracers", back=gear.ranger_wsd_jse_back
+sets.precast.WS.Proc = set_combine(sets.engaged, {head="Malignance Chapeau",neck="Null Loop",ear1="Crep. Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear2="Chas. Earring +1", ring1="Cacoethic Ring +1"

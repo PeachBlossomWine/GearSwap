@@ -45,8 +45,8 @@
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-    include('Sel-Include.lua')
+	-- Load and initialize the include file.
+	include('Sel-Include.lua')
 end
 
 
@@ -77,15 +77,6 @@ end
 -------------------------------------------------------------------------------------------------------------------
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 -- Set eventArgs.useMidcastGear to true if we want midcast gear equipped on precast.
--- Select default macro book on initial load or subjob change.
-function select_default_macro_book()
-	-- Default macro set/book
-	if player.sub_job == 'WAR' then
-		set_macro_page(1, 2)
-	else
-		set_macro_page(1, 2)
-	end
-end
 
 function job_filtered_action(spell, eventArgs)
 	if spell.type == 'WeaponSkill' then
@@ -161,16 +152,20 @@ function job_post_precast(spell, spellMap, eventArgs)
 			end
 		end
 		
-        if state.Buff['Impetus'] and (spell.english == "Ascetic's Fury" or spell.english == "Victory Smite") then
+		if state.Buff['Impetus'] and (spell.english == "Ascetic's Fury" or spell.english == "Victory Smite") then
 			if sets.buff.ImpetusWS then
 				equip(sets.buff.ImpetusWS)
 			else
 				equip(sets.buff.Impetus)
 			end
-		elseif buffactive.Footwork and (spell.english == "Dragon Kick" or spell.english	 == "Tornado Kick") then
-			equip(sets.FootworkWS)
+		elseif state.Buff['Footwork'] and (spell.english == "Dragon Kick" or spell.english	 == "Tornado Kick") then
+			if sets.buff.FootworkWS then
+				equip(sets.buff.FootworkWS)
+			else
+				equip(sets.buff.Footwork)
+			end
 		end
-	elseif spell.english == 'Boost' and not (player.in_combat or being_attacked or player.status == 'Engaged') and sets.precast.JA['Boost'].OutOfCombat then
+	elseif spell.english == 'Boost' and not (in_combat or player.status == 'Engaged') and sets.precast.JA['Boost'].OutOfCombat then
 		equip(sets.precast.JA['Boost'].OutOfCombat)
 	end
 end
@@ -183,13 +178,6 @@ end
 -- Job-specific hooks for non-casting events.
 -------------------------------------------------------------------------------------------------------------------
 
--- Called when a player gains or loses a buff.
--- buff == buff gained or lost
--- gain == true if the buff was gained, false if it was lost.
-function job_buff_change(buff, gain)
-	update_melee_groups()
-end
-
 -------------------------------------------------------------------------------------------------------------------
 -- User code that supplements standard library decisions.
 -------------------------------------------------------------------------------------------------------------------
@@ -201,7 +189,7 @@ function job_customize_melee_set(meleeSet)
 		if state.Buff['Impetus'] then
 			meleeSet = set_combine(meleeSet, sets.buff.Impetus)
 		end
-		if buffactive.Footwork then
+		if state.Buff['Footwork'] then
 			meleeSet = set_combine(meleeSet, sets.buff.Footwork)
 		end
 	end
@@ -210,24 +198,19 @@ function job_customize_melee_set(meleeSet)
 		meleeSet = set_combine(meleeSet, sets.buff.Boost)
 	end
 	
-    return meleeSet
+	return meleeSet
 end
 
 function job_customize_defense_set(defenseSet)
-    return defenseSet
+	return defenseSet
 end
 
 function job_customize_idle_set(idleSet)
-    if state.Buff['Boost'] and sets.buff.Boost then
-        idleSet = set_combine(idleSet, sets.buff.Boost)
-    end
+	if state.Buff['Boost'] and sets.buff.Boost then
+		idleSet = set_combine(idleSet, sets.buff.Boost)
+	end
 	
-    return idleSet
-end
-
--- Called by the 'update' self-command.
-function job_update(cmdParams, eventArgs)
-    update_melee_groups()
+	return idleSet
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -240,68 +223,68 @@ end
 
 --[[ Keep track of the current hit count while Impetus is up.
 function on_action_for_impetus(action)
-    if state.Buff.Impetus then
-        -- count melee hits by player
-        if action.actor_id == player.id then
-            if action.category == 1 then
-                for _,target in pairs(action.targets) do
-                    for _,action in pairs(target.actions) do
-                        -- Reactions (bitset):
-                        -- 1 = evade
-                        -- 2 = parry
-                        -- 4 = block/guard
-                        -- 8 = hit
-                        -- 16 = JA/weaponskill?
-                        -- If action.reaction has bits 1 or 2 set, it missed or was parried. Reset count.
-                        if (action.reaction % 4) > 0 then
-                            info.impetus_hit_count = 0
-                        else
-                            info.impetus_hit_count = info.impetus_hit_count + 1
-                        end
-                    end
-                end
-            elseif action.category == 3 then
-                -- Missed weaponskill hits will reset the counter.  Can we tell?
-                -- Reaction always seems to be 24 (what does this value mean? 8=hit, 16=?)
-                -- Can't tell if any hits were missed, so have to assume all hit.
-                -- Increment by the minimum number of weaponskill hits: 2.
-                for _,target in pairs(action.targets) do
-                    for _,action in pairs(target.actions) do
-                        -- This will only be if the entire weaponskill missed or was parried.
-                        if (action.reaction % 4) > 0 then
-                            info.impetus_hit_count = 0
-                        else
-                            info.impetus_hit_count = info.impetus_hit_count + 2
-                        end
-                    end
-                end
-            end
-        elseif action.actor_id ~= player.id and action.category == 1 then
-            -- If mob hits the player, check for counters.
-            for _,target in pairs(action.targets) do
-                if target.id == player.id then
-                    for _,action in pairs(target.actions) do
-                        -- Spike effect animation:
-                        -- 63 = counter
-                        -- ?? = missed counter
-                        if action.has_spike_effect then
-                            -- spike_effect_message of 592 == missed counter
-                            if action.spike_effect_message == 592 then
-                                info.impetus_hit_count = 0
-                            elseif action.spike_effect_animation == 63 then
-                                info.impetus_hit_count = info.impetus_hit_count + 1
-                            end
-                        end
-                    end
-                end
-            end
-        end
-        
-        --add_to_chat(123,'Current Impetus hit count = ' .. tostring(info.impetus_hit_count))
-    else
-        info.impetus_hit_count = 0
-    end
-    
+	if state.Buff.Impetus then
+		-- count melee hits by player
+		if action.actor_id == player.id then
+			if action.category == 1 then
+				for _,target in pairs(action.targets) do
+					for _,action in pairs(target.actions) do
+						-- Reactions (bitset):
+						-- 1 = evade
+						-- 2 = parry
+						-- 4 = block/guard
+						-- 8 = hit
+						-- 16 = JA/weaponskill?
+						-- If action.reaction has bits 1 or 2 set, it missed or was parried. Reset count.
+						if (action.reaction % 4) > 0 then
+							info.impetus_hit_count = 0
+						else
+							info.impetus_hit_count = info.impetus_hit_count + 1
+						end
+					end
+				end
+			elseif action.category == 3 then
+				-- Missed weaponskill hits will reset the counter.  Can we tell?
+				-- Reaction always seems to be 24 (what does this value mean? 8=hit, 16=?)
+				-- Can't tell if any hits were missed, so have to assume all hit.
+				-- Increment by the minimum number of weaponskill hits: 2.
+				for _,target in pairs(action.targets) do
+					for _,action in pairs(target.actions) do
+						-- This will only be if the entire weaponskill missed or was parried.
+						if (action.reaction % 4) > 0 then
+							info.impetus_hit_count = 0
+						else
+							info.impetus_hit_count = info.impetus_hit_count + 2
+						end
+					end
+				end
+			end
+		elseif action.actor_id ~= player.id and action.category == 1 then
+			-- If mob hits the player, check for counters.
+			for _,target in pairs(action.targets) do
+				if target.id == player.id then
+					for _,action in pairs(target.actions) do
+						-- Spike effect animation:
+						-- 63 = counter
+						-- ?? = missed counter
+						if action.has_spike_effect then
+							-- spike_effect_message of 592 == missed counter
+							if action.spike_effect_message == 592 then
+								info.impetus_hit_count = 0
+							elseif action.spike_effect_animation == 63 then
+								info.impetus_hit_count = info.impetus_hit_count + 1
+							end
+						end
+					end
+				end
+			end
+		end
+		
+		--add_to_chat(123,'Current Impetus hit count = ' .. tostring(info.impetus_hit_count))
+	else
+		info.impetus_hit_count = 0
+	end
+	
 end
 ]]
 
@@ -315,6 +298,24 @@ function job_tick()
 	return false
 end
 
+
+function job_update_melee_groups()
+	if state.Buff['Hundred Fists'] then
+		classes.CustomMeleeGroups:append('HF')
+	end
+
+	if state.Buff['Footwork'] then
+		classes.CustomMeleeGroups:append('Footwork')
+	end
+end
+function select_default_macro_book()
+	-- Default macro set/book
+	if player.sub_job == 'WAR' then
+		set_macro_page(1, 2)
+	else
+		set_macro_page(1, 2)
+	end
+end
 function check_buff()
 	if state.AutoBuffMode.value ~= 'Off' and player.in_combat and player.status == 'Engaged' then
 		local abil_recasts = windower.ffxi.get_ability_recasts()
@@ -360,7 +361,6 @@ function check_buff()
 
 	return false
 end
-
 function check_jump()
     if state.AutoJumpMode.value and player.status == 'Engaged' and player.sub_job == 'DRG' and not buffactive['SJ Restriction'] then
         local abil_recasts = windower.ffxi.get_ability_recasts()
@@ -380,21 +380,5 @@ function check_jump()
         else
             return false
         end
-    end
-end
-
-function update_melee_groups()
-    classes.CustomMeleeGroups:clear()
-
-	if buffactive.footwork and not buffactive['hundred fists'] then
-        classes.CustomMeleeGroups:append('Footwork')
-    end
-	
-	if player.equipment.main and player.equipment.main == "Glanzfaust" and state.Buff['Aftermath: Lv.3'] then
-		classes.CustomMeleeGroups:append('AM')
-	end
-	
-    if state.Buff['Hundred Fists'] then
-        classes.CustomMeleeGroups:append('HF')
     end
 end

@@ -8,7 +8,7 @@ state.PhysicalDefenseMode:options('PDT')
 state.MagicalDefenseMode:options('MDT')
 state.ResistDefenseMode:options('MEVA')
 state.WeaponskillMode:options('Normal','SubtleBlow')
-state.Weapons:options('None','DualMurCea','DualMurgleis','DualCrocea','DualCroDay','DualSequence','DualSavage','DualEvis','DualClubs','Murgleis','Crocea','Sequence','Naegling','Maxentius')
+state.Weapons:options('None','DualMurCea','DualMurgleis','DualCrocea','DualCroDay','DualSequence','DualSavage','DualEvis','DualClubs','Murgleis','Crocea','Sequence','Naegling','Maxentius','Gleti')
 state.AutoArts = M(true, 'AutoArts') 
 state.AutoZergMode:reset()
 

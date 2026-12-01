@@ -37,6 +37,7 @@ sets.weapons.Trishula = {main="Trishula",sub="Utu Grip"}
 sets.weapons.GaeBuide = {main="Gae Buide",sub="Utu Grip"}
 sets.weapons.ShiningOne = {main="Shining One",sub="Utu Grip"}
 sets.weapons.Malignance = {main="Malignance Pole",sub="Utu Grip"}
+sets.weapons.Diarmuid = {main="Diarmuid",sub="Utu Grip"}
 sets.weapons.Naegling = {main="Naegling",sub="Legion Scutum"}
 sets.weapons.DualSavage = {main="Naegling",sub="Kraken Club"}
 
@@ -207,7 +208,7 @@ sets.idle = {
 	waist="Flume Belt +1",																			-- 4%
 	left_ear="Infused Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",																		-- 10%
+	left_ring="Murky Ring",																		-- 10%
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_da_back,																			-- 10%
 }
@@ -238,7 +239,7 @@ sets.defense.PDT = {
 	waist="Flume Belt +1",
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }

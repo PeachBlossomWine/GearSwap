@@ -52,7 +52,7 @@ sets.precast.Waltz = {
 	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
 	right_ear="Handler's Earring +1",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
 	back=gear.waltz_back,
 }
@@ -274,7 +274,7 @@ sets.idle = {
 	waist="Null Belt",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",			-- 10%
+	left_ring="Murky Ring",			-- 10%
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_stp_back,				-- 10%
 }
@@ -300,7 +300,7 @@ sets.defense.PDT = {
 	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -339,7 +339,7 @@ sets.engaged.DT = {
 	waist="Windbuffet Belt +1",
 	left_ear="Sherida Earring",
 	right_ear=gear.empy_earring,
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Chirich Ring +1",
 	back=gear.jse_stp_back,
 }
@@ -364,3 +364,12 @@ sets.engaged.Regain = {
 sets.buff['Saber Dance'] = {legs="Horos Tights +4"}
 sets.buff['Climactic Flourish'] = {head=gear.jse_empy_head} --ammo="Charis Feather", 
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
+
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Yamarang",neck="Loricate Torque +1",hands="Kurys Gloves",ring1="Murky Ring",back="Moonlight Cape",waist="Flume Belt +1",legs="Dashing Subligar"})  -- Sel uses: head="Wh. Rarab Cap +1", ear1="Brutal Earring", ear2="Sanare Earring", body="Dread Jupon", ring2="Dark Ring", feet="Ahosi Leggings"

@@ -131,7 +131,7 @@ sets.precast.WS.Proc = {
 	waist="Gishdubar Sash",
 	left_ear="Infused Earring",
 	right_ear="Telos Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }
@@ -253,7 +253,7 @@ sets.idle = {
 	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_da_back,
 }
@@ -273,7 +273,7 @@ sets.defense.PDT = {
 	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.dt_moon_back,
 }

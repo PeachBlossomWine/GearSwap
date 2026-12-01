@@ -176,7 +176,7 @@ sets.midcast.Cure.DT = set_combine(sets.midcast.Cure, {
 	body={name="Nyame Mail",priority=500},
 	legs="Nyame Flanchard",
 	neck="Loricate Torque +1",
-	left_ring="Defending Ring", 
+	left_ring="Murky Ring", 
 	right_ring=gear.stikini_ring,
 })
 
@@ -214,7 +214,7 @@ sets.midcast['Enhancing Magic'] = {
 	waist="Embla Sash",																-- 10%
 	left_ear="Andoaa Earring",
 	right_ear="Genmei Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back=gear.jse_mab_back,
 }
@@ -407,7 +407,7 @@ sets.midcast['Elemental Magic'].Proc = {
 	waist="Luminary Sash",
 	left_ear="Lugalbanda Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back="Solemnity Cape",
 }
@@ -463,7 +463,7 @@ sets.idle = {
 	waist="Porous Rope",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring=gear.stikini_ring,
 	back=gear.jse_mab_back,
 }
@@ -490,7 +490,7 @@ sets.idle.DT = {
 	waist="Porous Rope",
 	left_ear="Lugalbanda Earring",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring=gear.stikini_ring,
 	back=gear.jse_mab_back,
 }
@@ -509,7 +509,7 @@ sets.defense.PDT = {
 	waist="Porous Rope",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
-	left_ring="Defending Ring",
+	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
 	back="Moonbeam Cape",
 }
@@ -557,3 +557,20 @@ sets.buff['Klimaform'] = {feet=gear.jse_empy_feet}
 sets.buff.Sublimation = {head="Acad. Mortar. +3", body="Peda. Gown +3", waist="Embla Sash"}
 sets.buff.DTSublimation = {waist="Embla Sash"}
 
+
+--------------------------------------
+-- Sets Selindrile's current code supports (added 2026-11-30 during the Sel sync).
+-- Built from Sel's sample (Mytha) sets, keeping only gear already used in these Common files;
+-- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
+-- Adjust freely; an empty set {} does nothing.
+--------------------------------------
+sets.HPCure = set_combine(sets.midcast.Cure, {main="Daybreak",sub="Ammurapi Shield",ammo="Regal Gem",head="Nyame Helm",neck="Sanctity Necklace",ear1="Etiolation Earring",ear2="Odnowa Earring +1",ring2="Kunaji Ring",waist="Gishdubar Sash",legs="Nyame Flanchard"})  -- Sel uses: body="Bunzi's Robe", hands="Bokwus Gloves", ring1="Sirona's Ring", back="Oretan. Cape +1", feet="Medium's Sabots"
+sets.HPDown = {sub="Oneiros Grip",ammo="Homiliary",neck="Loricate Torque +1",ear2="Ethereal Earring",ring1="Mephitas's Ring +1",ring2="Metamor. Ring +1",back="Null Shawl",waist="Luminary Sash"}  -- Sel uses: main="Mpaca's Staff", head="Wivre Hairpin", ear1="Hirudinea Earring", body="Jhakri Robe +2", hands="Jhakri Cuffs +2", legs="Jhakri Slops +1", feet="Jhakri Pigaches +2"
+sets.HelixBurst = set_combine(sets.MagicBurst, {main="Bunzi's Rod",sub="Ammurapi Shield",ring2="Mujin Band"})  -- Sel uses: neck="Mizukage-no-Kubikazari"
+sets.ResistantHelixBurst = {main="Bunzi's Rod",sub="Ammurapi Shield",ring2="Mujin Band"}  -- Sel uses: neck="Mizukage-no-Kubikazari"
+sets.buff['Dark Arts'] = {}
+sets.buff.Focalization = {}
+sets.buff['Light Arts'] = {}
+local pbw_myrkr = sets.precast.WS.Myrkr
+sets.precast.WS = {ammo="Oshasha's Treatise",head="Nyame Helm",neck="Fotia Gorget",ear2="Moonshade Earring",body="Nyame Mail",hands="Nyame Gauntlets",back="Null Shawl",waist="Fotia Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"}  -- Sel uses: ear1="Brutal Earring", ring1="Epaminondas's Ring", ring2="Cornelia's Ring"
+sets.precast.WS.Myrkr = pbw_myrkr
