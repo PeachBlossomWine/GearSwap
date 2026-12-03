@@ -170,10 +170,10 @@ sets.precast.WS['Blade: Chi'] ={
 sets.precast.WS['Blade: To'] = set_combine(sets.precast.WS['Blade: Chi'], {})
 
 -- Swap to these on Moonshade using WS if at 3000 TP
-sets.MaxTP = {head="Nyame Helm",ear1="Lugra Earring +1",ear2="Crep. Earring"}
-sets.AccMaxTP = {head="Nyame Helm",ear1="Lugra Earring +1",ear2="Crep. Earring"}
-sets.AccDayMaxTPWSEars = {ear1="Lugra Earring +1",ear2="Crep. Earring"}
-sets.DayMaxTPWSEars = {ear1="Lugra Earring +1",ear2="Crep. Earring"}
+sets.MaxTP = {head="Nyame Helm",ear1="Lugra Earring +1",ear2="Alabaster Earring"}
+sets.AccMaxTP = {head="Nyame Helm",ear1="Lugra Earring +1",ear2="Alabaster Earring"}
+sets.AccDayMaxTPWSEars = {ear1="Lugra Earring +1",ear2="Alabaster Earring"}
+sets.DayMaxTPWSEars = {ear1="Lugra Earring +1",ear2="Alabaster Earring"}
 sets.AccDayWSEars = {ear1="Lugra Earring +1",ear2="Moonshade Earring"}
 sets.DayWSEars = {ear1="Lugra Earring +1",ear2="Moonshade Earring"}
 
@@ -193,7 +193,7 @@ sets.midcast.ElementalNinjutsu = {
 	neck="Baetyl Pendant",
 	waist="Eschan Stone",
 	left_ear="Friomisi Earring",
-	right_ear="Crep. Earring",
+	right_ear="Alabaster Earring",
 	left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
 	right_ring="Medada's Ring",
 	--back="",
@@ -210,7 +210,7 @@ sets.midcast.NinjutsuDebuff = {
 	feet="Malignance Boots",
 	neck="Incanter's Torque",
 	waist="Eschan Stone",
-	left_ear="Digni. Earring",
+	left_ear="Alabaster Earring",
 	right_ear="Crep. Earring",
 	left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
 	right_ring="Medada's Ring",
@@ -229,7 +229,7 @@ sets.midcast.RA = {
 	neck="Ninja Nodowa +2",
 	waist="Yemaya Belt",
 	left_ear="Telos Earring",
-	right_ear="Crep. Earring",
+	right_ear="Alabaster Earring",
 	left_ring="Dingir Ring",
 	right_ring="Crepuscular Ring",
 	back=gear.jse_da_back,
@@ -265,7 +265,7 @@ sets.idle.Town = {
 	neck="Ninja Nodowa +2",
 	waist="Windbuffet Belt +1",
 	left_ear="Telos Earring",
-	right_ear="Crep. Earring",
+	right_ear="Alabaster Earring",
 	left_ring={name="Petrov Ring",priority=500},
 	right_ring={name="Gere Ring",priority=250},
 	back=gear.jse_da_back,

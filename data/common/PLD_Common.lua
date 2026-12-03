@@ -480,7 +480,7 @@ sets.engaged = {
 	neck="Combatant's Torque",
 	waist="Windbuffet Belt +1",
 	left_ear="Telos Earring",
-	right_ear="Crep. Earring",
+	right_ear="Alabaster Earring",
 	left_ring={name="Moonlight Ring", priority=110},
 	right_ring="Petrov Ring",
 	--back=tp cape

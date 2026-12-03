@@ -75,7 +75,7 @@ sets.precast.CorsairShot = {
 	neck="Comm. Charm +2",
 	waist="Eschan Stone",
 	left_ear="Friomisi Earring",
-	right_ear="Crep. Earring",
+	right_ear="Alabaster Earring",
 	left_ring="Dingir Ring",
 	right_ring="Regal Ring",
 	back=gear.jse_mab_back,
@@ -93,7 +93,7 @@ sets.precast.CorsairShot['Light Shot'] = {
 	feet="Malignance Boots",
 	neck="Sanctity Necklace",
 	waist="Eschan Stone",
-	left_ear="Digni. Earring",
+	left_ear="Alabaster Earring",
 	right_ear="Crep. Earring",
 	left_ring=gear.weather_ring,
 	right_ring="Regal Ring",
@@ -328,7 +328,7 @@ sets.midcast['Enfeebling Magic'] = {
 	feet="Chass. Bottes +3",
 	neck="Null Loop",
 	waist="Null Belt",
-	left_ear="Crep. Earring",
+	left_ear="Alabaster Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Stikini Ring +1",
 	right_ring="Metamorph Ring +1",
@@ -352,7 +352,7 @@ sets.midcast.RA = {
 	feet="Ikenga's Clogs",
 	neck="Iskur Gorget",
 	waist="Yemaya Belt",
-	left_ear="Crep. Earring",
+	left_ear="Alabaster Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Dingir Ring",
 	right_ring="Ilabrat Ring",
@@ -408,7 +408,7 @@ sets.idle.Town = {
 	neck="Comm. Charm +2",
 	waist="Null Belt",
 	left_ear="Telos Earring",
-	right_ear="Crep. Earring",
+	right_ear="Alabaster Earring",
 	left_ring="Regal Ring",
 	right_ring="Dingir Ring",
 	back=gear.jse_tp_back,
@@ -531,8 +531,8 @@ sets.engaged.Acc.DW.Tank = set_combine(sets.engaged.DW.Tank, {waist="Reiki Yotai
 sets.DayIdle = {}
 sets.NightIdle = {}
 sets.resting = set_combine(sets.idle, {})
-sets.precast.CorsairShot.Proc = set_combine(sets.precast.CorsairShot, {neck="Iskur Gorget",ear1="Crep. Earring",ear2="Telos Earring",body="Malignance Tabard",ring1="Chirich Ring +1",ring2="Chirich Ring +1",waist="Yemaya Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ammo=gear.RAbullet, head="Volte Cap", hands="Volte Bracers", back=gear.ranger_wsd_jse_back
-sets.precast.WS.Proc = set_combine(sets.engaged, {head="Malignance Chapeau",neck="Null Loop",ear1="Crep. Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear2="Chas. Earring +1", ring1="Cacoethic Ring +1"
+sets.precast.CorsairShot.Proc = set_combine(sets.precast.CorsairShot, {neck="Iskur Gorget",ear1="Alabaster Earring",ear2="Telos Earring",body="Malignance Tabard",ring1="Chirich Ring +1",ring2="Chirich Ring +1",waist="Yemaya Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ammo=gear.RAbullet, head="Volte Cap", hands="Volte Bracers", back=gear.ranger_wsd_jse_back
+sets.precast.WS.Proc = set_combine(sets.engaged, {head="Malignance Chapeau",neck="Null Loop",ear1="Alabaster Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear2="Chas. Earring +1", ring1="Cacoethic Ring +1"
 
 --------------------------------------------------------------------------------------------------
 -- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
