@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available("Andartia's Mantle") then
     gear.jse_dex_back = {name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Weapon skill damage +10%','DEX+10','Phys. dmg. taken-10%',}}
     gear.jse_da_back = {name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Accuracy+10','Phys. dmg. taken-10%',}}
@@ -16,14 +19,6 @@ elseif item_available("Hattori Earring") then
 	gear.empy_earring = "Hattori Earring"
 else
 	gear.empy_earring = "Crep. Earring"
-end
-
-if item_available("Hattori Kyahan +3") then
-	gear.jse_empy_feet = "Hattori Kyahan +3"
-elseif item_available("Hattori Kyahan +2") then
-	gear.jse_empy_feet = "Hattori Kyahan +2"
-else
-	gear.jse_empy_feet = "Hattori Kyahan +1"
 end
 
 
@@ -56,7 +51,7 @@ sets.Enmity = {
 	legs={ name="Nyame Flanchard", augments={'Path: B',}},
 	feet={ name="Nyame Sollerets", augments={'Path: B',}},
 	neck={ name="Loricate Torque +1", augments={'Path: A',}},
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Friomisi Earring",
 	right_ear="Suppanomimi",
 	left_ring="Petrov Ring",
@@ -67,7 +62,7 @@ sets.Enmity = {
 -- Precast sets to enhance JAs
 sets.precast.JA['Mijin Gakure'] = {}
 sets.precast.JA['Futae'] = {}
-sets.precast.JA['Sange'] = {body="Mochi. Chainmail +3"}
+sets.precast.JA['Sange'] = {body="Mochi. Chainmail +4"}
 sets.precast.JA['Provoke'] = sets.Enmity
 sets.precast.JA['Warcry'] = sets.Enmity
 
@@ -90,7 +85,7 @@ sets.precast.FC = {
 	legs={ name="Rawhide Trousers", augments={'MP+50','"Fast Cast"+5','"Refresh"+1',}},
 	feet={ name="Nyame Sollerets", augments={'Path: B',}},
 	neck="Baetyl Pendant",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",
 	right_ear="Etiolation Earring",
 	left_ring=gear.weather_ring,
@@ -98,7 +93,7 @@ sets.precast.FC = {
 	back=gear.jse_da_back,
 }
 
-sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {neck="Magoraga Beads",body="Mochi. Chainmail +3", feet=gear.jse_empy_feet })
+sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {neck="Magoraga Beads",body="Mochi. Chainmail +4", feet="Hattori Kyahan +3" })
 sets.precast.FC.Shadows = set_combine(sets.precast.FC.Utsusemi, {})
 
 -- Snapshot for ranged
@@ -113,7 +108,7 @@ sets.precast.WS = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.nin_jse_neck,
+	neck="Ninja Nodowa +2",
 	waist="Sailfi Belt +1",
 	left_ear="Lugra Earring +1",
 	right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -128,14 +123,14 @@ sets.precast.WS.Proc = {
 	body="Adhemar Jacket +1",
 	hands="Malignance Gloves",
 	legs="Rawhide Trousers",
-	feet="Hachi. Kyahan +1",
+	feet="Hachiya Kyahan +4",
 	neck="Combatant's Torque",
 	waist="Gishdubar Sash",
 	left_ear="Infused Earring",
 	right_ear="Telos Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.precast.WS['Freezebite'] = set_combine(sets.precast.WS.Proc, {})
@@ -164,7 +159,7 @@ sets.precast.WS['Blade: Chi'] ={
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.nin_jse_neck,
+	neck="Ninja Nodowa +2",
 	waist="Sailfi Belt +1",
 	left_ear="Lugra Earring +1",
 	right_ear="Moonshade Earring",
@@ -231,7 +226,7 @@ sets.midcast.RA = {
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Malignance Boots",
-	neck=gear.nin_jse_neck,
+	neck="Ninja Nodowa +2",
 	waist="Yemaya Belt",
 	left_ear="Telos Earring",
 	right_ear="Crep. Earring",
@@ -252,7 +247,7 @@ sets.idle = {
 	legs="Malignance Tights",
 	feet="Malignance Boots",
 	neck="Sanctity Necklace",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
@@ -267,7 +262,7 @@ sets.idle.Town = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.nin_jse_neck,
+	neck="Ninja Nodowa +2",
 	waist="Windbuffet Belt +1",
 	left_ear="Telos Earring",
 	right_ear="Crep. Earring",
@@ -277,19 +272,19 @@ sets.idle.Town = {
 }
 
 sets.defense.PDT = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
 	body="Adamantite Armor",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Loricate Torque +1",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -300,7 +295,7 @@ sets.resting = sets.idle
 sets.idle.Weak = sets.defense.PDT
 
 sets.Kiting = {feet="Danzo Sune-Ate"}
-sets.DuskKiting = {feet="Hachi. Kyahan +1"}
+sets.DuskKiting = {feet="Hachiya Kyahan +4"}
 sets.DuskIdle = {}
 sets.DayIdle = {}
 sets.NightIdle = {}
@@ -317,7 +312,7 @@ sets.engaged = {
 	hands="Malignance Gloves",
 	legs="Mpaca's Hose",
 	feet="Malignance Boots",
-	neck=gear.nin_jse_neck,
+	neck="Ninja Nodowa +2",
 	waist="Windbuffet Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
@@ -333,7 +328,7 @@ sets.engaged.DT = {
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Malignance Boots",
-	neck=gear.nin_jse_neck,
+	neck="Ninja Nodowa +2",
 	waist="Windbuffet Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
@@ -342,7 +337,7 @@ sets.engaged.DT = {
 	back=gear.jse_da_back,
 }
 
-sets.engaged.Proc = set_combine(sets.engaged.DT, {ammo=gear.dt_ammo,})
+sets.engaged.Proc = set_combine(sets.engaged.DT, {ammo="Staunch Tathlum +1",})
 
 --------------------------------------
 -- Custom buff sets
@@ -367,3 +362,35 @@ sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 sets.MagicBurst = {ring1="Mujin Band"}  -- Sel uses: ring2="Locus Ring"
 sets.Skillchain = {}  -- Sel uses: legs="Ryuo Hakama"
 sets.buff.Futae = {}
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.Proc.Hoxne = set_combine(sets.engaged.Proc, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Proc.Hoxne = set_combine(sets.precast.WS.Proc, {})
+sets.precast.WS.Freezebite.Hoxne = set_combine(sets.precast.WS.Freezebite, {})
+sets.precast.WS["Raiden Thrust"].Hoxne = set_combine(sets.precast.WS["Raiden Thrust"], {})
+sets.precast.WS["Energy Drain"].Hoxne = set_combine(sets.precast.WS["Energy Drain"], {})
+sets.precast.WS.Cyclone.Hoxne = set_combine(sets.precast.WS.Cyclone, {})
+sets.precast.WS["Tachi: Koki"].Hoxne = set_combine(sets.precast.WS["Tachi: Koki"], {})
+sets.precast.WS["Tachi: Jinpu"].Hoxne = set_combine(sets.precast.WS["Tachi: Jinpu"], {})
+sets.precast.WS["Seraph Blade"].Hoxne = set_combine(sets.precast.WS["Seraph Blade"], {})
+sets.precast.WS["Red Lotus Blade"].Hoxne = set_combine(sets.precast.WS["Red Lotus Blade"], {})
+sets.precast.WS["Shadow of Death"].Hoxne = set_combine(sets.precast.WS["Shadow of Death"], {})
+sets.precast.WS["Blade: Ei"].Hoxne = set_combine(sets.precast.WS["Blade: Ei"], {})
+sets.precast.WS["Seraph Strike"].Hoxne = set_combine(sets.precast.WS["Seraph Strike"], {})
+sets.precast.WS.Sunburst.Hoxne = set_combine(sets.precast.WS.Sunburst, {})
+sets.precast.WS["Earth Crusher"].Hoxne = set_combine(sets.precast.WS["Earth Crusher"], {})
+sets.precast.WS["Blade: Metsu"].Hoxne = set_combine(sets.precast.WS["Blade: Metsu"], {})
+sets.precast.WS["Blade: Shun"].Hoxne = set_combine(sets.precast.WS["Blade: Shun"], {})
+sets.precast.WS["Blade: Ten"].Hoxne = set_combine(sets.precast.WS["Blade: Ten"], {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS["Blade: Chi"].Hoxne = set_combine(sets.precast.WS["Blade: Chi"], {})
+sets.precast.WS["Blade: To"].Hoxne = set_combine(sets.precast.WS["Blade: To"], {})

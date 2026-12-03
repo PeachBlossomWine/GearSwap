@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 autows_list = {['TizThib']='Expiacion',['TizThib']='Expiacion',['NaegThib']='Savage Blade',['NaegZan']='Savage Blade',['Maxentius']='Black Halo',}
 
 if item_available("Hashi. Earring +2") then
@@ -12,36 +15,6 @@ elseif item_available("Hashishin Earring") then
 else
 	gear.empy_earring = "Telos Earring"
 	gear.empy_nuke_earring = "Friomisi Earring"
-end
-
-if item_available("Hashishin Kavuk +3") then
-	gear.jse_empy_head = "Hashishin Kavuk +3"
-else
-	gear.jse_empy_head = "Hashishin Kavuk +2"
-end
-
-if item_available("Hashishin Mintan +3") then
-	gear.jse_empy_body = "Hashishin Mintan +3"
-else
-	gear.jse_empy_body = "Hashishin Mintan +2"
-end
-
-if item_available("Hashi. Bazu. +3") then
-	gear.jse_empy_hands = "Hashi. Bazu. +3"
-else
-	gear.jse_empy_hands = "Hashi. Bazu. +2"
-end
-
-if item_available("Hashishin Tayt +3") then
-	gear.jse_empy_legs = "Hashishin Tayt +3"
-else
-	gear.jse_empy_legs = "Hashishin Tayt +2"
-end
-
-if item_available("Hashi. Basmak +3") then
-	gear.jse_empy_feet = "Hashi. Basmak +3"
-else
-	gear.jse_empy_feet = "Hashi. Basmak +2"
 end
 
 -- Weapons sets
@@ -60,10 +33,10 @@ sets.weapons.MACC = {main="Sakpata's Sword",sub="Bunzi's Rod"}
 sets.weapons.Learn = {main="Nihility",sub="Qutrub Knife"}
 
 -- Buff sets
-sets.buff['Burst Affinity'] = {feet=gear.jse_empy_feet}
+sets.buff['Burst Affinity'] = {feet="Hashi. Basmak +3"}
 sets.buff['Chain Affinity'] = {} --feet="Assim. Charuqs +2"
 sets.buff.Convergence = {} --head="Luh. Keffiyeh +1"
-sets.buff.Diffusion = {feet="Luhlaza Charuqs +3"}
+sets.buff.Diffusion = {feet="Luhlaza Ch. +4"}
 sets.buff.Enchainment = {}
 sets.buff.Efflux = {back=gear.jse_da_back} --legs="Hashishin Tayt +1"
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
@@ -107,7 +80,7 @@ sets.precast.FC = {
 }
 
 sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {})
-sets.precast.FC['Blue Magic'] = set_combine(sets.precast.FC, {body=gear.jse_empy_body}) 	-- 15
+sets.precast.FC['Blue Magic'] = set_combine(sets.precast.FC, {body="Hashishin Mintan +3"}) 	-- 15
 
 sets.precast.RA = {ranged="Aureole"}
 
@@ -122,7 +95,7 @@ sets.precast.WS = {
 	hands="Nyame Gauntlets",																				-- 7
 	legs="Nyame Flanchard",																					-- 10
 	feet="Nyame Sollerets",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Sailfi Belt +1",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear="Ishvara Earring",																			-- 2
@@ -138,7 +111,7 @@ sets.precast.WS['Chant du Cygne'] = {
 	hands="Gleti's Gauntlets",
 	legs="Gleti's Breeches",
 	feet="Gleti's Boots",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Fotia Belt",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear="Odr Earring",
@@ -152,7 +125,7 @@ sets.precast.WS['Black Halo'] = {
 	head="Nyame Helm",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
-	legs="Luhlaza Shalwar +3",
+	legs="Luh. Shalwar +4",
 	feet="Nyame Sollerets",
 	neck="Fotia Gorget",
 	waist="Fotia Belt",
@@ -168,9 +141,9 @@ sets.precast.WS['Seraph Blade'] = {
 	head="Nyame Helm",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
-	legs="Luhlaza Shalwar +3",
+	legs="Luh. Shalwar +4",
 	feet="Nyame Sollerets",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Sacro Cord",
 	left_ear="Moonshade Earring",
 	right_ear="Regal Earring",
@@ -184,9 +157,9 @@ sets.precast.WS['Sanguine Blade'] = {
 	head="Pixie Hairpin +1",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
-	legs="Luhlaza Shalwar +3",
+	legs="Luh. Shalwar +4",
 	feet="Nyame Sollerets",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Sacro Cord",
 	left_ear="Friomisi Earring",
 	right_ear="Regal Earring",
@@ -217,11 +190,11 @@ sets.midcast['Blue Magic'] = {}
 sets.midcast['Blue Magic'].Physical = {
 	ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 	head="Malignance Chapeau",
-	body="Assim. Jubbah +3",
+	body="Assim. Jubbah +4",
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Malignance Boots",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Grunfeld Rope",
 	left_ear="Telos Earring",
 	right_ear="Digni. Earring",
@@ -272,12 +245,12 @@ sets.midcast['Blue Magic'].PhysicalHP.Resistant = set_combine(sets.midcast['Blue
 
 sets.midcast['Blue Magic'].Magical = {
 	ammo="Pemphredo Tathlum",
-	head=gear.jse_empy_head,			-- 8% Haste
-	body=gear.jse_empy_body,			-- 4% Haste, 15% FC "Blue magic recast delay"
-	hands=gear.jse_empy_hands,			-- 3% Haste, 15% FC "Blue magic recast delay"
-	legs=gear.jse_empy_legs,			-- 5% Haste
-	feet=gear.jse_empy_feet,			-- 3% Haste
-	neck=gear.blu_jse_neck,
+	head="Hashishin Kavuk +3",			-- 8% Haste
+	body="Hashishin Mintan +3",			-- 4% Haste, 15% FC "Blue magic recast delay"
+	hands="Hashi. Bazu. +3",			-- 3% Haste, 15% FC "Blue magic recast delay"
+	legs="Hashishin Tayt +3",			-- 5% Haste
+	feet="Hashi. Basmak +3",			-- 3% Haste
+	neck="Mirage Stole +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_nuke_earring,
@@ -295,12 +268,12 @@ sets.midcast['Blue Magic'].Magical = {
 -- +304 INT
 sets.midcast['Blue Magic'].Magical.Resistant = {
 	ammo="Pemphredo Tathlum",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,				-- 16% SRCT		/ -13% DT
-	hands=gear.jse_empy_hands,				-- 16% SRCT		/ -10% DT
-	legs=gear.jse_empy_legs,				--				/ -12% DT
-	feet=gear.jse_empy_feet,
-	neck=gear.blu_jse_neck,
+	head="Hashishin Kavuk +3",
+	body="Hashishin Mintan +3",				-- 16% SRCT		/ -13% DT
+	hands="Hashi. Bazu. +3",				-- 16% SRCT		/ -10% DT
+	legs="Hashishin Tayt +3",				--				/ -12% DT
+	feet="Hashi. Basmak +3",
+	neck="Mirage Stole +2",
 	waist="Acuity Belt +1",
 	left_ear="Digni. Earring",
 	right_ear="Regal Earring",
@@ -311,7 +284,7 @@ sets.midcast['Blue Magic'].Magical.Resistant = {
 sets.midcast['Tenebral Crush'] = set_combine(sets.midcast['Blue Magic'].Magical, {})
 
 sets.midcast['Tenebral Crush'].Resistant = set_combine(sets.midcast['Blue Magic'].Magical.Resistant, {
-	head="Assim. Keffiyeh +3",
+	head="Assim. Keffiyeh +4",
 	back="Aurist's Cape +1",
 })
 
@@ -326,11 +299,11 @@ sets.midcast['Blue Magic'].MagicAccuracy = sets.midcast['Blue Magic'].Magical.Re
 sets.midcast['Enfeebling Magic'] = {
 	ammo="Pemphredo Tathlum",
 	head="Malignance Chapeau",
-	body=gear.jse_empy_body,
+	body="Hashishin Mintan +3",
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Malignance Boots",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Luminary Sash",
 	left_ear="Digni. Earring",
 	right_ear="Regal Earring",
@@ -386,7 +359,7 @@ sets.element.Light = {}
 sets.midcast.Cure = {
 	ammo="Hydrocera",
 	head="Nyame Helm",
-	body=gear.jse_empy_body,
+	body="Hashishin Mintan +3",
 	hands=gear.telchine_enhancing_hands,
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
@@ -414,9 +387,9 @@ sets.midcast['Blue Magic'].Stun = {
 	head="Malignance Chapeau",
 	body="Malignance Tabard",
 	hands="Malignance Gloves",
-	legs="Luhlaza Shalwar +3",
+	legs="Luh. Shalwar +4",
 	feet="Malignance Boots",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Luminary Sash",
 	left_ear="Digni. Earring",
 	right_ear="Regal Earring",
@@ -434,7 +407,7 @@ sets.midcast['Blue Magic'].Stun.Resistant = set_combine(sets.midcast['Blue Magic
 sets.midcast['Blue Magic']['White Wind'] = {
 	ammo="Hydrocera",
 	head="Nyame Helm",
-	body=gear.jse_empy_body,
+	body="Hashishin Mintan +3",
 	hands=gear.telchine_enhancing_hands,
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
@@ -452,7 +425,7 @@ sets.midcast['Blue Magic']['Healing Breeze'] = sets.midcast['Blue Magic']['White
 sets.midcast['Blue Magic'].Healing = {
 	ammo="Hydrocera",
 	head="Nyame Helm",
-	body=gear.jse_empy_body,
+	body="Hashishin Mintan +3",
 	hands=gear.telchine_enhancing_hands,
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
@@ -470,12 +443,12 @@ sets.NonElementalCure = {waist="Luminary Sash"}
 
 sets.midcast['Blue Magic'].SkillBasedBuff = {
 	ammo="Pemphredo Tathlum",
-	head="Assim. Keffiyeh +3",
-	body="Assim. Jubbah +3",
+	head="Assim. Keffiyeh +4",
+	body="Assim. Jubbah +4",
 	hands="Malignance Gloves",
-	legs="Assim. Shalwar +3",
-	feet={ name="Luhlaza Charuqs +3", augments={'Enhances "Diffusion" effect',}},
-	neck=gear.blu_jse_neck,
+	legs="Assim. Shalwar +4",
+	feet={ name="Luhlaza Ch. +4", augments={'Enhances "Diffusion" effect',}},
+	neck="Mirage Stole +2",
 	waist="Luminary Sash",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_nuke_earring,
@@ -504,7 +477,7 @@ sets.Learning = {}
 sets.idle = {
 	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
-	body=gear.jse_empy_body,		
+	body="Hashishin Mintan +3",		
 	hands="Gleti's Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
@@ -526,7 +499,7 @@ sets.idle.Town = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Flume Belt +1",
 	left_ear="Telos Earring",
 	right_ear="Suppanomimi",
@@ -552,7 +525,7 @@ sets.defense.PDT = {
 	right_ear="Odnowa Earring +1",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -581,7 +554,7 @@ sets.engaged = {
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Malignance Boots",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Reiki Yotai",
 	left_ear="Suppanomimi",
 	right_ear=gear.empy_earring,
@@ -597,7 +570,7 @@ sets.engaged.DT = {
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Nyame Sollerets",
-	neck=gear.blu_jse_neck,
+	neck="Mirage Stole +2",
 	waist="Reiki Yotai",
 	left_ear="Suppanomimi",
 	right_ear=gear.empy_earring,
@@ -629,3 +602,27 @@ sets.midcast['Blue Magic'].AoEHealing = set_combine(sets.midcast['Blue Magic'].H
 sets.midcast['Blue Magic'].UnlockedAoEHealing = set_combine(sets.midcast['Blue Magic'].Healing, {main="Bunzi's Rod",sub="Sakpata's Sword",ammo="Staunch Tathlum +1",head="Nyame Helm",neck="Unmoving Collar +1",ear1="Tuisto Earring",ear2="Odnowa Earring +1",body="Nyame Mail",ring1="Janniston Ring",ring2="Gelatinous Ring +1",back="Moonlight Cape",waist="Eschan Stone",legs="Nyame Flanchard",feet="Nyame Sollerets"})  -- Sel uses: hands="Telchine Gloves"
 sets.midcast['Blue Magic'].UnlockedHealing = set_combine(sets.midcast['Blue Magic'].Healing, {main="Bunzi's Rod",sub="Sakpata's Sword",ammo="Staunch Tathlum +1",head="Nyame Helm",neck="Loricate Torque +1",ear1="Regal Earring",ear2="Mendi. Earring",body="Nyame Mail",ring1="Metamor. Ring +1",ring2="Janniston Ring",back="Moonlight Cape",waist="Luminary Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"})  -- Sel uses: hands="Telchine Gloves"
 sets.precast.WS.DT = set_combine(sets.precast.WS, {ammo="Aurgelmir Orb +1",head="Malignance Chapeau",neck="Loricate Torque +1",ear1="Cessance Earring",body="Malignance Tabard",hands="Malignance Gloves",ring1="Murky Ring",ring2="Ilabrat Ring",waist="Fotia Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear2="Brutal Earring", back=gear.da_jse_back
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.Hoxne.AM = set_combine(sets.engaged.AM, {})
+sets.engaged.DT.Hoxne.AM = set_combine(sets.engaged.DT.AM, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS["Chant du Cygne"].Hoxne = set_combine(sets.precast.WS["Chant du Cygne"], {})
+sets.precast.WS["Black Halo"].Hoxne = set_combine(sets.precast.WS["Black Halo"], {})
+sets.precast.WS["Seraph Blade"].Hoxne = set_combine(sets.precast.WS["Seraph Blade"], {})
+sets.precast.WS["Sanguine Blade"].Hoxne = set_combine(sets.precast.WS["Sanguine Blade"], {})
+sets.precast.WS.Requiescat.Hoxne = set_combine(sets.precast.WS.Requiescat, {})
+sets.precast.WS.Realmrazer.Hoxne = set_combine(sets.precast.WS.Realmrazer, {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS["Vorpal Blade"].Hoxne = set_combine(sets.precast.WS["Vorpal Blade"], {})
+sets.precast.WS.Expiacion.Hoxne = set_combine(sets.precast.WS.Expiacion, {})
+sets.precast.WS["Flash Nova"].Hoxne = set_combine(sets.precast.WS["Flash Nova"], {})
+sets.precast.WS.DT.Hoxne = set_combine(sets.precast.WS.DT, {})

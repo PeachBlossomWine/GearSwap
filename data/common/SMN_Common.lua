@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 --------------------------------------
 -- Precast Sets
 --------------------------------------
@@ -7,40 +10,6 @@ else
 	gear.impact_body = "Twilight Cloak"
 end
 
-
-if item_available("Beckoner's Horn +3") then
-	gear.jse_empy_head = "Beckoner's Horn +3"
-elseif item_available("Beckoner's Horn +2") then
-	gear.jse_empy_head = "Beckoner's Horn +2"
-else
-	gear.jse_empy_head = "Beckoner's Horn +1"
-end
-
-if item_available("Beck. Doublet +3") then
-	gear.jse_empy_body = "Beck. Doublet +3"
-elseif item_available("Beck. Doublet +2") then
-	gear.jse_empy_body = "Beck. Doublet +2"
-else
-	gear.jse_empy_body = "Beck. Doublet +1"
-end
-
-if item_available("Beck. Spats +3") then
-	gear.jse_empy_legs = "Beck. Spats +3"
-elseif item_available("Beck. Spats +2") then
-	gear.jse_empy_legs = "Beck. Spats +2"
-else
-	gear.jse_empy_legs = "Beck. Spats +1"
-end
-
-if item_available("Beck. Pigaches +3") then
-	gear.jse_empy_feet = "Beck. Pigaches +3"
-elseif item_available("Beck. Pigaches +2") then
-	gear.jse_empy_feet = "Beck. Pigaches +2"
-elseif item_available("Apogee Pumps +1") then
-	gear.jse_empy_feet = "Apogee Pumps +1"
-else
-	gear.jse_empy_feet = "Convo. Pigaches +3"
-end
 
 
 if item_available("Beck. Earring +2") then
@@ -64,24 +33,24 @@ sets.weapons.Nirvana = {main="Nirvana", sub="Elan Strap +1"}
 sets.TreasureHunter = set_combine(sets.TreasureHunter, {waist="Chaac Belt"})
 	
 -- Precast sets to enhance JAs
-sets.precast.JA['Astral Flow'] = {head="Glyphic Horn"}
+sets.precast.JA['Astral Flow'] = {head="Glyphic Horn +4"}
 
 -- +127 Skill = 601 Skill Total
 sets.precast.JA['Elemental Siphon'] = {
 	main="Espiritus",						-- 15
 	sub="Elan Strap +1",
 	ammo="Epitaph",
-	head=gear.jse_empy_head,				-- 13
-	body=gear.jse_empy_body,				-- 14
+	head="Beckoner's Horn +3",				-- 13
+	body="Beck. Doublet +3",				-- 14
 	hands="Lamassu Mitts +1",				-- 20
-	legs=gear.jse_empy_legs,				-- 20
-	feet=gear.jse_empy_feet,
+	legs="Beck. Spats +3",				-- 20
+	feet="Beck. Pigaches +3",
 	neck="Incanter's Torque",				-- 10
 	waist="Lucidity Sash",					-- 7
 	left_ear="C. Palug Earring",			-- 5
 	right_ear=gear.empy_earring,
 	left_ring="Evoker's Ring",				-- 10
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.skill_back,					-- 13
 }
 
@@ -89,7 +58,7 @@ sets.precast.JA['Avatar\'s Favor'] = set_combine(sets.precast.JA['Elemental Siph
 sets.precast.JA['Mana Cede'] = {}
 
 -- Pact delay reduction gear
-sets.precast.BloodPactWard = {ammo="Epitaph", body="Con. Doublet +3" }
+sets.precast.BloodPactWard = {ammo="Epitaph", body="Con. Doublet +4" }
 sets.precast.BloodPactRage = sets.precast.BloodPactWard
 
 -- Fast cast sets for spells
@@ -278,11 +247,11 @@ sets.midcast.Pet.BloodPactWard = {
 	main="Espiritus",						-- 15
 	sub="Elan Strap +1",
 	ammo="Epitaph",
-	head=gear.jse_empy_head,				-- 13
-	body=gear.jse_empy_body,				-- 14
+	head="Beckoner's Horn +3",				-- 13
+	body="Beck. Doublet +3",				-- 14
 	hands="Lamassu Mitts +1",				-- 22
-	legs=gear.jse_empy_legs,				-- 20
-	feet=gear.jse_empy_feet,
+	legs="Beck. Spats +3",				-- 20
+	feet="Beck. Pigaches +3",
 	neck="Incanter's Torque",				-- 10
 	waist="Lucidity Sash",					-- 7
 	left_ear="C. Palug Earring",			-- 5
@@ -304,11 +273,11 @@ sets.midcast.Pet.PhysicalBloodPactRage = {
 	sub="Elan Strap +1",
 	ammo="Epitaph",
 	head="Apogee Crown +1",
-	body="Con. Doublet +3",
+	body="Con. Doublet +4",
 	hands=gear.merlinic_physpact_hands,
 	legs="Apogee Slacks +1",
-	feet=gear.jse_empy_feet,
-	neck=gear.smn_jse_neck,
+	feet="Beck. Pigaches +3",
+	neck="Smn. Collar +2",
 	waist="Incarnation Sash",
 	left_ear="Lugalbanda Earring",
 	right_ear=gear.empy_earring,
@@ -329,10 +298,10 @@ sets.midcast.Pet.MagicalBloodPactRage = {
 	sub="Elan Strap +1",
 	ammo="Epitaph",
 	head=gear.nuke_head,
-	body="Con. Doublet +3",
+	body="Con. Doublet +4",
 	hands=gear.merlinic_mabpact_hands,
 	legs="Enticer's Pants",
-	feet=gear.jse_empy_feet,
+	feet="Beck. Pigaches +3",
 	neck="Adad Amulet",
 	waist="Regal Belt",
 	left_ear="Lugalbanda Earring",
@@ -353,11 +322,11 @@ sets.midcast.Pet['Flaming Crush'] = {
 	sub="Elan Strap +1",
 	ammo="Epitaph",
 	head="C. Palug Crown",
-	body="Con. Doublet +3",
+	body="Con. Doublet +4",
 	hands=gear.merlinic_mabpact_hands,
 	legs="Apogee Slacks +1",
-	feet=gear.jse_empy_feet,
-	neck=gear.smn_jse_neck,
+	feet="Beck. Pigaches +3",
+	neck="Smn. Collar +2",
 	waist="Regal Belt",
 	left_ear="Lugalbanda Earring",
 	right_ear=gear.empy_earring,
@@ -383,7 +352,7 @@ sets.idle = {
 	main="Daybreak",
 	sub="Genmei Shield",
 	ammo="Epitaph",
-	head=gear.jse_empy_head,
+	head="Beckoner's Horn +3",
 	body="Shomonjijoe +1",
 	hands="Asteria Mitts +1",
 	legs="Assid. Pants +1",
@@ -401,7 +370,7 @@ sets.idle.DT = {
 	main="Daybreak",
 	sub="Genmei Shield",				-- 10
 	ammo="Epitaph",
-	head=gear.jse_empy_head,
+	head="Beckoner's Horn +3",
 	body="Inyanga Jubbah +2",
 	hands="Nyame Gauntlets",			-- 7
 	legs="Nyame Flanchard",				-- 8
@@ -424,7 +393,7 @@ sets.idle.Town = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.smn_jse_neck,
+	neck="Smn. Collar +2",
 	waist="Regal Belt",
 	left_ear="C. Palug Earring",
 	right_ear=gear.empy_earring,
@@ -455,11 +424,11 @@ sets.idle.Avatar = {
 	main=gear.smn_physical_staff,
 	sub="Khonsu",
 	ammo="Epitaph",
-	head=gear.jse_empy_head,
+	head="Beckoner's Horn +3",
 	body="Shomonjijoe +1",
 	hands="Asteria Mitts +1",			-- MP Refresh
 	legs="Assid. Pants +1",
-	feet=gear.jse_empy_feet,
+	feet="Beck. Pigaches +3",
 	neck="Caller's Pendant",			-- TP Regain
 	waist="Regal Belt",
 	left_ear="C. Palug Earring",
@@ -473,11 +442,11 @@ sets.idle.DT.Avatar = {
 	main=gear.smn_physical_staff,
 	sub="Khonsu",						-- 6
 	ammo="Epitaph",
-	head=gear.jse_empy_head,			-- 9
+	head="Beckoner's Horn +3",			-- 9
 	body="Shomonjijoe +1",
 	hands="Nyame Gauntlets",			-- 7
 	legs="Assid. Pants +1",
-	feet=gear.jse_empy_feet,
+	feet="Beck. Pigaches +3",
 	neck=gear.smn_petdt_neck,			-- 4
 	waist="Regal Belt",					-- 3
 	left_ear="C. Palug Earring",
@@ -526,7 +495,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -573,3 +542,16 @@ sets.engaged.Spirit = sets.idle.DT.Avatar
 sets.resting = set_combine(sets.idle, {ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="C. Palug Earring",ear2="Ethereal Earring",body="Shomonjijoe +1",ring1="Murky Ring",waist="Fucho-no-obi",legs="Assid. Pants +1"})  -- Sel uses: main="Mpaca's Staff", sub="Umbra Strap", head="Beckoner's Horn +1", hands=gear.merlinic_refresh_hands, ring2="Sheltered Ring", back="Umbra Cape", feet="Baayami Sabots"
 sets.buff.DTSublimation = {waist="Embla Sash"}
 sets.buff.Sublimation = {waist="Embla Sash"}
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.Avatar.Hoxne = set_combine(sets.engaged.Avatar, {})
+sets.engaged.AvatarFavor.Hoxne = set_combine(sets.engaged.AvatarFavor, {})
+sets.engaged.Spirit.Hoxne = set_combine(sets.engaged.Spirit, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})

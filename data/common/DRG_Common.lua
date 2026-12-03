@@ -1,33 +1,12 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available("Pel. Earring +2") then
 	gear.empy_earring = "Pel. Earring +2"
 elseif item_available("Pel. Earring +1") then
 	gear.empy_earring = "Pel. Earring +1"
 else
 	gear.empy_earring = "Pel. Earring"
-end
-
-if item_available("Pel. Vambraces +3") then
-	gear.jse_empy_hands = "Pel. Vambraces +3"
-elseif item_available("Pel. Vambraces +2") then
-	gear.jse_empy_hands = "Pel. Vambraces +2"
-else
-	gear.jse_empy_hands = "Pel. Vambraces +1"
-end
-
-if item_available("Pelt. Cuissots +3") then
-	gear.jse_empy_legs = "Pelt. Cuissots +3"
-elseif item_available("Pelt. Cuissots +2") then
-	gear.jse_empy_legs = "Pelt. Cuissots +2"
-else
-	gear.jse_empy_legs = "Pelt. Cuissots +1"
-end
-
-if item_available("Pelt. Schyn. +3") then
-	gear.jse_empy_feet = "Pelt. Schyn. +3"
-elseif item_available("Pelt. Schyn. +2") then
-	gear.jse_empy_feet = "Pelt. Schyn. +2"
-else
-	gear.jse_empy_feet = "Pelt. Schyn. +1"
 end
 
 
@@ -43,16 +22,16 @@ sets.weapons.DualSavage = {main="Naegling",sub="Kraken Club"}
 
 
 -- Precast Sets
-sets.precast.JA.Angon = {ammo="Angon", hands="Ptero. Fin. G. +3"}
-sets.precast.JA['Ancient Circle'] = {legs="Vishap Brais +3"}
+sets.precast.JA.Angon = {ammo="Angon", hands="Ptero. Fin. G. +4"}
+sets.precast.JA['Ancient Circle'] = {legs="Vishap Brais +4"}
 
 sets.precast.Jump = {
 	ammo="Coiste Bodhar",
 	head="Hjarrandi Helm",
-	body="Ptero. Mail +3",
-	hands="Vis. Fng. Gaunt. +3",
-	legs="Ptero. Brais +3",
-	feet=gear.jse_empy_feet,
+	body="Ptero. Mail +4",
+	hands="Vish. Fin. +4",
+	legs="Ptero. Brais +4",
+	feet="Pelt. Schyn. +3",
 	neck="Dgn. Collar +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Sherida Earring",
@@ -62,18 +41,18 @@ sets.precast.Jump = {
 	back=gear.TPBack,
 }
 sets.precast.JA['High Jump'] = set_combine(sets.precast.Jump, {})
-sets.precast.JA['Spirit Jump'] = set_combine(sets.precast.Jump, {legs=gear.jse_empy_legs, feet=gear.jse_empy_feet})
-sets.precast.JA['Soul Jump'] = set_combine(sets.precast.Jump, {legs=gear.jse_empy_legs, body="Vishap Mail +3"})
+sets.precast.JA['Spirit Jump'] = set_combine(sets.precast.Jump, {legs="Pelt. Cuissots +3", feet="Pelt. Schyn. +3"})
+sets.precast.JA['Soul Jump'] = set_combine(sets.precast.Jump, {legs="Pelt. Cuissots +3", body="Vishap Mail +4"})
 
 sets.precast.JA['Super Jump'] = {}
-sets.precast.JA['Spirit Link'] = {head="Vishap Armet +3", hands=gear.jse_empy_hands, feet="Ptero. Greaves +3"}
-sets.precast.JA['Call Wyvern'] = {body="Ptero. Mail +3", neck="Dgn. Collar +2", right_ear=gear.empy_earring}
+sets.precast.JA['Spirit Link'] = {head="Vishap Armet +4", hands="Pel. Vambraces +3", feet="Ptero. Greaves +4"}
+sets.precast.JA['Call Wyvern'] = {body="Ptero. Mail +4", neck="Dgn. Collar +2", right_ear=gear.empy_earring}
 sets.precast.JA['Deep Breathing'] = {} 
-sets.precast.JA['Spirit Surge'] = {body="Ptero. Mail +3"}
-sets.precast.JA['Steady Wing'] = {legs="Vishap Brais +3", feet="Ptero. Greaves +3"}
+sets.precast.JA['Spirit Surge'] = {body="Ptero. Mail +4"}
+sets.precast.JA['Steady Wing'] = {legs="Vishap Brais +4", feet="Ptero. Greaves +4"}
 
 -- Breath sets
-sets.precast.JA['Restoring Breath'] = {head="Ptero. Armet +3", legs="Vishap Brais +3", feet="Ptero. Greaves +3", neck="Dgn. Collar +2", back="Brigantia's Mantle"}
+sets.precast.JA['Restoring Breath'] = {head="Ptero. Armet +4", legs="Vishap Brais +4", feet="Ptero. Greaves +4", neck="Dgn. Collar +2", back="Brigantia's Mantle"}
 sets.precast.JA['Smiting Breath'] = {back="Brigantia's Mantle"}
 sets.HealingBreath = {back="Brigantia's Mantle"}
 sets.SmitingBreath = {back="Brigantia's Mantle"}
@@ -106,7 +85,7 @@ sets.Self_Refresh = {waist="Gishdubar Sash"}
 sets.midcast.FastRecast = sets.precast.FC
 	
 -- Put HP+ gear and the AF head to make healing breath trigger more easily with this set.
-sets.midcast.HB_Trigger = set_combine(sets.midcast.FastRecast, {head="Vishap Armet +3"})
+sets.midcast.HB_Trigger = set_combine(sets.midcast.FastRecast, {head="Vishap Armet +4"})
 
 -- Weaponskill sets
 
@@ -143,7 +122,7 @@ sets.precast.WS['Savage Blade'].KI.SubtleBlow = set_combine(sets.precast.WS.KI.S
 -- Stardiver - DA%
 sets.precast.WS['Stardiver'] = {
 	ammo="Coiste Bodhar",
-	head="Ptero. Armet +3",
+	head="Ptero. Armet +4",
 	body="Gleti's Cuirass",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
@@ -159,10 +138,10 @@ sets.precast.WS['Stardiver'] = {
 
 sets.precast.WS['Impulse Drive'] = {
 	ammo="Knobkierrie",
-	head="Ptero. Armet +3",
+	head="Ptero. Armet +4",
 	body="Gleti's Cuirass",
 	hands="Nyame Gauntlets",
-	legs=gear.jse_empy_legs,
+	legs="Pelt. Cuissots +3",
 	feet="Nyame Sollerets",
 	neck="Dgn. Collar +2",
 	waist={ name="Sailfi Belt +1", augments={'Path: A',}},
@@ -175,10 +154,10 @@ sets.precast.WS['Impulse Drive'] = {
 
 sets.precast.WS['Drakesbane'] = {
 	ammo="Coiste Bodhar",
-	head="Ptero. Armet +3",
+	head="Ptero. Armet +4",
 	body="Gleti's Cuirass",
 	hands="Gleti's Gauntlets",
-	legs=gear.jse_empy_legs,
+	legs="Pelt. Cuissots +3",
 	feet="Nyame Sollerets",
 	neck="Dgn. Collar +2",
 	waist={ name="Sailfi Belt +1", augments={'Path: A',}},
@@ -224,7 +203,7 @@ sets.idle.Refresh = set_combine(sets.idle, {
 	body="Crepuscular Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 })
 
 -- Defense sets
@@ -241,7 +220,7 @@ sets.defense.PDT = {
 	right_ear="Odnowa Earring +1",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 	
 sets.defense.MDT = sets.defense.PDT 
@@ -275,9 +254,9 @@ sets.engaged = {
 	ammo="Hesperiidae",
 	head="Hjarrandi Helm",
 	body="Gleti's Cuirass",
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	hands="Pel. Vambraces +3",
+	legs="Pelt. Cuissots +3",
+	feet="Pelt. Schyn. +3",
 	neck="Dgn. Collar +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Sherida Earring",
@@ -299,8 +278,8 @@ sets.engaged.DW = {
     ring2="Chirich Ring +1",
     back=gear.jse_stp_back,
     waist="Kentarch Belt +1",
-    legs=gear.jse_empy_legs,
-    feet=gear.jse_empy_feet	
+    legs="Pelt. Cuissots +3",
+    feet="Pelt. Schyn. +3"	
 }
 
 -- Pet LV 1+ / -33 DT
@@ -335,9 +314,35 @@ sets.engaged.DW.DT = {
     ring2="Chirich Ring +1",
     back=gear.jse_stp_back,
     waist="Kentarch Belt +1",
-    legs=gear.jse_empy_legs,
-    feet=gear.jse_empy_feet	
+    legs="Pelt. Cuissots +3",
+    feet="Pelt. Schyn. +3"	
 }
 
 sets.engaged.AM = sets.engaged
 sets.engaged.AM.DT = sets.engaged.DT
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.Hoxne.AM = set_combine(sets.engaged.AM, {})
+sets.engaged.DW.DT.Hoxne = set_combine(sets.engaged.DW.DT, {})
+sets.engaged.Hoxne.AM.DT = set_combine(sets.engaged.AM.DT, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})
+sets.precast.WS.KI.Hoxne = set_combine(sets.precast.WS.KI, {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS.Stardiver.Hoxne = set_combine(sets.precast.WS.Stardiver, {})
+sets.precast.WS["Impulse Drive"].Hoxne = set_combine(sets.precast.WS["Impulse Drive"], {})
+sets.precast.WS.Drakesbane.Hoxne = set_combine(sets.precast.WS.Drakesbane, {})
+sets.precast.WS["Sonic Thrust"].Hoxne = set_combine(sets.precast.WS["Sonic Thrust"], {})
+sets.precast.WS.KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS.KI.SubtleBlow, {})
+sets.precast.WS["Savage Blade"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Savage Blade"].SubtleBlow, {})
+sets.precast.WS["Savage Blade"].KI.Hoxne = set_combine(sets.precast.WS["Savage Blade"].KI, {})
+sets.precast.WS["Savage Blade"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Savage Blade"].KI.SubtleBlow, {})

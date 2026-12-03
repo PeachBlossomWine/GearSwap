@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available("Chango") then
 	gear.war_greataxe = "Chango"
 elseif item_available("Lycurgos") then
@@ -12,30 +15,6 @@ elseif item_available("Boii Earring") then
 	gear.empy_earring = "Boii Earring"
 else
 	gear.empy_earring = "Cessance Earring"
-end
-
-if item_available("Boii Lorica +3") then
-	gear.jse_empy_body = "Boii Lorica +3"
-elseif item_available("Boii Lorica +2") then
-	gear.jse_empy_body = "Boii Lorica +2"
-else
-	gear.jse_empy_body = "Boii Lorica +1"
-end
-
-if item_available("Boii Mufflers +3") then
-	gear.jse_empy_hands = "Boii Mufflers +3"
-elseif item_available("Boii Mufflers +2") then
-	gear.jse_empy_hands = "Boii Mufflers +2"
-else
-	gear.jse_empy_hands = "Boii Mufflers +1"
-end
-
-if item_available("Boii Cuisses +3") then
-	gear.jse_empy_legs = "Boii Cuisses +3"
-elseif item_available("Boii Cuisses +2") then
-	gear.jse_empy_legs = "Boii Cuisses +2"
-else
-	gear.jse_empy_legs = "Boii Cuisses +1"
 end
 
 autows_list = {['Chango']='Upheaval',['Nandaka']='Resolution',['ShiningOne']='Impulse Drive',['Drepanum']='Spiral Hell',['Laphria']='Disaster',['Helheim']='Fimbulvetr',['Loxotic']='Judgment',['Dolichenus']='Decimation',['Naegling']='Savage Blade',['Ikenga']='Calamity',['Xoanon']='Shell Crusher'}
@@ -68,16 +47,16 @@ sets.weapons.ProcPolearm = {main="Tzee Xicu's Blade",sub="Utu Grip"}
 sets.weapons.ProcStaff = {main="Sophistry",sub="Utu Grip"}
 
 -- Precast sets to enhance JAs
-sets.precast.JA['Berserk'] = {back="Cichol's Mantle", body="Pummeler's Lorica +3", feet="Agoge Calligae +3"}
-sets.precast.JA['Aggressor'] = {head="Pummeler's Mask +3", body="Agoge Lorica +3"}
+sets.precast.JA['Berserk'] = {back="Cichol's Mantle", body="Pumm. Lorica +4", feet="Agoge Calligae +4"}
+sets.precast.JA['Aggressor'] = {head="Pumm. Mask +4", body="Agoge Lorica +4"}
 sets.precast.JA['Warcry'] = {head="Agoge Mask +4"}
-sets.precast.JA['Defender'] = {hands="Agoge Mufflers +3"}
-sets.precast.JA['Mighty Strikes'] = {hands="Agoge Mufflers +3"}
+sets.precast.JA['Defender'] = {hands="Agoge Mufflers +4"}
+sets.precast.JA['Mighty Strikes'] = {hands="Agoge Mufflers +4"}
 sets.precast.JA["Warrior's Charge"] = {}
-sets.precast.JA['Tomahawk'] = {ammo="Thr. Tomahawk", feet="Agoge Calligae +3"}
+sets.precast.JA['Tomahawk'] = {ammo="Thr. Tomahawk", feet="Agoge Calligae +4"}
 sets.precast.JA['Retaliation'] = {}
-sets.precast.JA['Restraint'] = {hands=gear.jse_empy_hands}
-sets.precast.JA['Blood Rage'] = {body=gear.jse_empy_body}
+sets.precast.JA['Restraint'] = {hands="Boii Mufflers +3"}
+sets.precast.JA['Blood Rage'] = {body="Boii Lorica +3"}
 sets.precast.JA['Brazen Rush'] = {}
 sets.precast.JA['Provoke'] = set_combine(sets.Enmity,{})
 
@@ -96,9 +75,9 @@ sets.precast.WS = {
 	head="Nyame Helm",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
-	legs=gear.jse_empy_legs,
+	legs="Boii Cuisses +3",
 	feet="Nyame Sollerets",
-	neck=gear.war_jse_neck,
+	neck="War. Beads +2",
 	waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 	left_ear="Thrud Earring",
 	right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -126,14 +105,14 @@ sets.precast.WS.Proc = {
 	body="Dagon Breast.",
 	hands="Leyline Gloves",
 	legs="Sakpata's Cuisses",
-	feet="Agoge Calligae +3",
+	feet="Agoge Calligae +4",
 	neck="Combatant's Torque",
 	waist="Gishdubar Sash",
 	left_ear="Infused Earring",
 	right_ear="Telos Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {})
@@ -275,7 +254,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -295,11 +274,11 @@ sets.TreasureHunter = set_combine(sets.TreasureHunter, {feet="Valorous Greaves"}
 sets.engaged = {
 	ammo="Coiste Bodhar",
 	head="Hjarrandi Helm",
-	body=gear.jse_empy_body,
+	body="Boii Lorica +3",
 	hands="Sakpata's Gauntlets",
 	legs="Sakpata's Cuisses",
 	feet="Sakpata's Leggings",
-	neck=gear.war_jse_neck,
+	neck="War. Beads +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
@@ -311,11 +290,11 @@ sets.engaged = {
 sets.engaged.DT = {
 	ammo="Coiste Bodhar",
 	head="Sakpata's Helm",
-	body=gear.jse_empy_body,
+	body="Boii Lorica +3",
 	hands="Sakpata's Gauntlets",
 	legs="Sakpata's Cuisses",
 	feet="Sakpata's Leggings",
-	neck=gear.war_jse_neck,
+	neck="War. Beads +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
@@ -347,7 +326,7 @@ sets.engaged.SubtleBlow ={
 	hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},			-- 8
 	legs="Sakpata's Cuisses",
 	feet="Sakpata's Leggings",											-- 13
-	neck=gear.war_jse_neck,
+	neck="War. Beads +2",
 	waist="Sarissapho. Belt",	                                        -- 5
 	left_ear="Schere Earring",                                          -- 3
 	right_ear="Digni. Earring",											-- 5
@@ -365,3 +344,53 @@ sets.engaged.SubtleBlow.Auspice = set_combine(sets.engaged.SubtleBlow, {
 sets.engaged.Enmity = set_combine(sets.engaged.DT, {right_ear="Schere Earring"})
 sets.engaged.Proc = set_combine(sets.engaged.DT, {neck="Combatant's Torque"})
 sets.idle.Town = sets.engaged.DT
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.MEVA.Hoxne = set_combine(sets.engaged.MEVA, {})
+sets.engaged.SubtleBlow.Hoxne = set_combine(sets.engaged.SubtleBlow, {})
+sets.engaged.Enmity.Hoxne = set_combine(sets.engaged.Enmity, {})
+sets.engaged.Proc.Hoxne = set_combine(sets.engaged.Proc, {})
+sets.engaged.SubtleBlow.Hoxne.Auspice = set_combine(sets.engaged.SubtleBlow.Auspice, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Enmity.Hoxne = set_combine(sets.precast.WS.Enmity, {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})
+sets.precast.WS.KI.Hoxne = set_combine(sets.precast.WS.KI, {})
+sets.precast.WS.Proc.Hoxne = set_combine(sets.precast.WS.Proc, {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS["Impulse Drive"].Hoxne = set_combine(sets.precast.WS["Impulse Drive"], {})
+sets.precast.WS.Upheaval.Hoxne = set_combine(sets.precast.WS.Upheaval, {})
+sets.precast.WS.Judgment.Hoxne = set_combine(sets.precast.WS.Judgment, {})
+sets.precast.WS.Freezebite.Hoxne = set_combine(sets.precast.WS.Freezebite, {})
+sets.precast.WS["Raiden Thrust"].Hoxne = set_combine(sets.precast.WS["Raiden Thrust"], {})
+sets.precast.WS["Energy Drain"].Hoxne = set_combine(sets.precast.WS["Energy Drain"], {})
+sets.precast.WS.Cyclone.Hoxne = set_combine(sets.precast.WS.Cyclone, {})
+sets.precast.WS["Tachi: Koki"].Hoxne = set_combine(sets.precast.WS["Tachi: Koki"], {})
+sets.precast.WS["Tachi: Jinpu"].Hoxne = set_combine(sets.precast.WS["Tachi: Jinpu"], {})
+sets.precast.WS["Seraph Blade"].Hoxne = set_combine(sets.precast.WS["Seraph Blade"], {})
+sets.precast.WS["Red Lotus Blade"].Hoxne = set_combine(sets.precast.WS["Red Lotus Blade"], {})
+sets.precast.WS["Shadow of Death"].Hoxne = set_combine(sets.precast.WS["Shadow of Death"], {})
+sets.precast.WS["Blade: Ei"].Hoxne = set_combine(sets.precast.WS["Blade: Ei"], {})
+sets.precast.WS["Seraph Strike"].Hoxne = set_combine(sets.precast.WS["Seraph Strike"], {})
+sets.precast.WS.Sunburst.Hoxne = set_combine(sets.precast.WS.Sunburst, {})
+sets.precast.WS["Earth Crusher"].Hoxne = set_combine(sets.precast.WS["Earth Crusher"], {})
+sets.precast.WS["Shell Crusher"].Hoxne = set_combine(sets.precast.WS["Shell Crusher"], {})
+sets.precast.WS.KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS.KI.SubtleBlow, {})
+sets.precast.WS["Savage Blade"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Savage Blade"].SubtleBlow, {})
+sets.precast.WS["Savage Blade"].KI.Hoxne = set_combine(sets.precast.WS["Savage Blade"].KI, {})
+sets.precast.WS["Savage Blade"].Enmity.Hoxne = set_combine(sets.precast.WS["Savage Blade"].Enmity, {})
+sets.precast.WS["Impulse Drive"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].SubtleBlow, {})
+sets.precast.WS["Impulse Drive"].KI.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].KI, {})
+sets.precast.WS["Impulse Drive"].Enmity.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].Enmity, {})
+sets.precast.WS.Upheaval.Enmity.Hoxne = set_combine(sets.precast.WS.Upheaval.Enmity, {})
+sets.precast.WS.Judgment.KI.Hoxne = set_combine(sets.precast.WS.Judgment.KI, {})
+sets.precast.WS.Judgment.Enmity.Hoxne = set_combine(sets.precast.WS.Judgment.Enmity, {})
+sets.precast.WS["Savage Blade"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Savage Blade"].KI.SubtleBlow, {})
+sets.precast.WS["Impulse Drive"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].KI.SubtleBlow, {})

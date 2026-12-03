@@ -1,21 +1,12 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available("Nukumi Earring +2") then
 	gear.empy_earring = "Nukumi Earring +2"
 elseif item_available("Nukumi Earring +1") then
 	gear.empy_earring = "Nukumi Earring +1"
 else
 	gear.empy_earring = "Nukumi Earring"
-end
-
-if item_available("Nukumi Manoplas +3") then
-	gear.jse_empy_hands = "Nukumi Manoplas +3"
-else
-	gear.jse_empy_hands = "Nukumi Manoplas +2"
-end
-
-if item_available("Nukumi Quijotes +3") then
-	gear.jse_empy_legs = "Nukumi Quijotes +3"
-else
-	gear.jse_empy_legs = "Nukumi Quijotes +2"
 end
 
 -- Weapons sets
@@ -27,10 +18,10 @@ sets.weapons.DualAxe =   	{main="Dolichenus", sub="Ikenga's Axe"}
 sets.weapons.Pangu =   		{main="Pangu", sub="Sacro Bulwark"}
 
 -- PRECAST SETS
-sets.precast.JA['Killer Instinct'] = {head="Ankusa Helm +3"}
-sets.precast.JA['Bestial Loyalty'] = {hands="Ankusa Gloves +3",feet="Gleti's Boots",right_ear=gear.empy_earring}
+sets.precast.JA['Killer Instinct'] = {head="Ankusa Helm +4"}
+sets.precast.JA['Bestial Loyalty'] = {hands="Ankusa Gloves +4",feet="Gleti's Boots",right_ear=gear.empy_earring}
 sets.precast.JA['Call Beast'] = sets.precast.JA['Bestial Loyalty']
-sets.precast.JA.Familiar = {legs="Ankusa Trousers +3"}
+sets.precast.JA.Familiar = {legs="An. Trousers +4"}
 sets.precast.JA.Tame = {}						 	-- head="Totemic Helm +1"
 sets.precast.JA.Spur = {back="Artio's Mantle"} 		-- feet="Nukumi Ocreae +1"
 
@@ -38,10 +29,10 @@ sets.precast.JA['Feral Howl'] = {}
 
 sets.precast.JA.Reward = {
 	head="Nyame Helm",
-	body="Tot. Jackcoat +3",
+	body="Tot. Jackcoat +4",
 	hands="Malignance Gloves",
-	legs="Ankusa Trousers +3",
-	feet="Ankusa Gaiters +3",
+	legs="An. Trousers +4",
+	feet="Ankusa Gaiters +4",
 	neck={ name="Loricate Torque +1", augments={'Path: A',}},
 	waist="Flume Belt +1",
     left_ear="Odnowa Earring +1",
@@ -97,7 +88,7 @@ sets.midcast.Cure = {
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Loricate Torque +1",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Calamitous Earring",
 	right_ear="Mendi. Earring",
 	left_ring="Regal Ring",
@@ -158,7 +149,7 @@ sets.midcast.Pet.WS = {
 	ammo="Hesperiidae",
 	head="Nyame Helm",
 	body="Nyame Mail",
-	hands=gear.jse_empy_hands,
+	hands="Nukumi Manoplas +3",
 	legs="Gleti's Breeches",
 	feet="Gleti's Boots",
 	neck="Adad Amulet",
@@ -174,7 +165,7 @@ sets.midcast.Pet.MagicReady = {
 	ammo="Hesperiidae",
 	head="Nyame Helm",
 	body="Nyame Mail",
-	hands=gear.jse_empy_hands,
+	hands="Nukumi Manoplas +3",
 	legs="Gleti's Breeches",
 	feet="Gleti's Boots",
 	neck="Adad Amulet",
@@ -238,9 +229,9 @@ sets.idle.Reraise = set_combine(sets.idle, {})
 sets.idle.Pet = {                       -- Master   -- Pet
 	ammo="Staunch Tathlum +1",          -- 3
 	head="Nyame Helm",                  -- 7				-- Switch to Empy head? Compare HP/MEVA
-	body="Tot. Jackcoat +3",            --          10
+	body="Tot. Jackcoat +4",            --          10
 	hands="Gleti's Gauntlets",          -- 7        8
-	legs=gear.jse_empy_legs,            --          8
+	legs="Nukumi Quijotes +3",            --          8
 	feet="Gleti's Boots",               -- 5
 	neck="Loricate Torque +1",          -- 6				-- Switch to Shepherd's Chain for -2% DT for pet
 	waist="Isa Belt",                   --          3
@@ -268,7 +259,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back="Moonbeam Cape",
+	back="Moonlight Cape",
 }
 sets.defense.MDT = sets.defense.PDT
 sets.defense.MEVA = sets.defense.PDT
@@ -429,3 +420,28 @@ sets.precast.JA['Bestial Loyalty'].SultryPatrice = set_combine(sets.precast.JA['
 sets.SpurAxe = {}  -- Sel uses: main="Skullrender"
 sets.SpurAxesDW = {}  -- Sel uses: main="Skullrender", sub="Skullrender"
 sets.idle.Pet.DW = {main="Agwu's Axe"}  -- Sel uses: sub="Astolfo"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.Acc.Hoxne = set_combine(sets.engaged.Acc, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+sets.engaged.HybridPet.Hoxne = set_combine(sets.engaged.HybridPet, {})
+sets.engaged.Acc.DT.Hoxne = set_combine(sets.engaged.Acc.DT, {})
+sets.engaged.DW.Acc.Hoxne = set_combine(sets.engaged.DW.Acc, {})
+sets.engaged.DW.DT.Hoxne = set_combine(sets.engaged.DW.DT, {})
+sets.engaged.HybridPet.Acc.Hoxne = set_combine(sets.engaged.HybridPet.Acc, {})
+sets.engaged.DW.HybridPet.Hoxne = set_combine(sets.engaged.DW.HybridPet, {})
+sets.engaged.DW.Acc.DT.Hoxne = set_combine(sets.engaged.DW.Acc.DT, {})
+sets.engaged.DW.HybridPet.Acc.Hoxne = set_combine(sets.engaged.DW.HybridPet.Acc, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Ruinator.Hoxne = set_combine(sets.precast.WS.Ruinator, {})
+sets.precast.WS.Onslaught.Hoxne = set_combine(sets.precast.WS.Onslaught, {})
+sets.precast.WS["Primal Rend"].Hoxne = set_combine(sets.precast.WS["Primal Rend"], {})
+sets.precast.WS.Cloudsplitter.Hoxne = set_combine(sets.precast.WS.Cloudsplitter, {})

@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available("Bhikku Earring +2") then
 	gear.empy_earring = "Bhikku Earring +2"
 elseif item_available("Bhikku Earring +1") then
@@ -6,42 +9,26 @@ else
 	gear.empy_earring = "Bhikku Earring"
 end
 
-if item_available("Bhikku Cyclas +3") then
-	gear.jse_empy_body = "Bhikku Cyclas +3"
-elseif item_available("Bhikku Cyclas +2") then
-	gear.jse_empy_body = "Bhikku Cyclas +2"
-else
-	gear.jse_empy_body = "Bhikku Cyclas +1"
-end
-
-if item_available("Bhikku Hose +3") then
-	gear.jse_empy_legs = "Bhikku Hose +3"
-elseif item_available("Bhikku Hose +2") then
-	gear.jse_empy_legs = "Bhikku Hose +2"
-else
-	gear.jse_empy_legs = "Bhikku Hose +1"
-end
-
 -- Weapons sets
 sets.weapons.Verethragna = {main="Verethragna"}
 sets.weapons.Godhands = {main="Godhands"}
 sets.weapons.Malignance = {main="Malignance Pole"}
 
 -- Precast Sets
-sets.precast.JA['Hundred Fists'] = {legs="Hesychast's Hose +3"}
+sets.precast.JA['Hundred Fists'] = {legs="Hesy. Hose +4"}
 sets.precast.JA['Boost'] = {}
-sets.precast.JA['Dodge'] = {feet="Anchorite's Gaiters +3"}
-sets.precast.JA['Focus'] = {head="Anchorite's Crown +3"}
-sets.precast.JA['Counterstance'] = {feet="Hes. Gaiters +3"}
+sets.precast.JA['Dodge'] = {feet="Anch. Gaiters +4"}
+sets.precast.JA['Focus'] = {head="Anchor. Crown +4"}
+sets.precast.JA['Counterstance'] = {feet="Hesy. Gaiters +4"}
 sets.precast.JA['Footwork'] = {feet="Shukuyu Sune-Ate"}
 sets.precast.JA['Formless Strikes'] = {}
-sets.precast.JA['Mantra'] = {feet="Hes. Gaiters +3"}
+sets.precast.JA['Mantra'] = {feet="Hesy. Gaiters +4"}
 
-sets.precast.JA['Chi Blast'] = {head="Hes. Crown +3"}
+sets.precast.JA['Chi Blast'] = {head="Hes. Crown +4"}
 
 sets.precast.JA['Chakra'] = {
-	body="Anch. Cyclas +3",
-	hands="Hes. Gloves +3",
+	body="Anch. Cyclas +4",
+	hands="Hesy. Gloves +4",
 }
 
 -- Waltz set (chr and vit)
@@ -75,7 +62,7 @@ sets.precast.WS = {
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Mnk. Nodowa +2",
-	waist=gear.mnk_tp_waist,
+	waist="Moonbow Belt +1",
 	left_ear="Schere Earring",
 	right_ear="Moonshade Earring",
 	left_ring="Gere Ring",
@@ -91,7 +78,7 @@ sets.precast.WS.Multi = {
 	legs="Mpaca's Hose",
 	feet="Mpaca's Boots",
 	neck="Mnk. Nodowa +2",
-	waist=gear.mnk_tp_waist,
+	waist="Moonbow Belt +1",
 	left_ear="Schere Earring",
 	right_ear="Moonshade Earring",
 	left_ring="Gere Ring",
@@ -112,8 +99,8 @@ sets.precast.WS['Shijin Spiral']   = set_combine(sets.precast.WS.Multi,	{back=ge
 sets.precast.WS['Asuran Fists']    = set_combine(sets.precast.WS.Multi, {back=gear.jse_da_back,})
 sets.precast.WS["Ascetic's Fury"]  = set_combine(sets.precast.WS.Multi, {})
 
-sets.precast.WS['Dragon Kick']     = set_combine(sets.precast.WS, {feet="Anch. Gaiters +3"})
-sets.precast.WS['Tornado Kick']    = set_combine(sets.precast.WS, {feet="Anch. Gaiters +3"})
+sets.precast.WS['Dragon Kick']     = set_combine(sets.precast.WS, {feet="Anch. Gaiters +4"})
+sets.precast.WS['Tornado Kick']    = set_combine(sets.precast.WS, {feet="Anch. Gaiters +4"})
 sets.precast.WS['Spinning Attack'] = set_combine(sets.precast.WS.Multi, {back=gear.jse_da_back,})
 sets.precast.WS['Shell Crusher']   = set_combine(sets.precast.WS.Multi, {
 	ammo="Pemphredo Tathlum",
@@ -159,14 +146,14 @@ sets.midcast.Utsusemi = set_combine(sets.midcast.FastRecast, {})
 
 -- Idle sets
 sets.idle = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Null Masque",
 	body="Malignance Tabard",
 	hands="Malignance Gloves",
 	legs="Malignance Tights",
 	feet="Malignance Boots",
 	neck="Sanctity Necklace",
-	waist=gear.mnk_tp_waist,
+	waist="Moonbow Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
@@ -185,7 +172,7 @@ sets.idle.Town = {
 	legs="Mpaca's Hose",
 	feet="Mpaca's Boots",
 	neck="Mnk. Nodowa +2",
-	waist=gear.mnk_tp_waist,
+	waist="Moonbow Belt +1",
 	left_ear="Sherida Earring",
 	right_ear="Telos Earring",
 	left_ring="Gere Ring",
@@ -195,14 +182,14 @@ sets.idle.Town = {
 
 -- Defense sets
 sets.defense.PDT = {
-	ammo=gear.dt_ammo,															-- 3
+	ammo="Staunch Tathlum +1",															-- 3
 	head="Nyame Helm",																	-- 7
 	body="Adamantite Armor",																-- 10
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",																
 	feet="Nyame Sollerets",
 	neck="Loricate Torque +1",
-	waist=gear.mnk_tp_waist,															-- 6
+	waist="Moonbow Belt +1",															-- 6
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
 	left_ring="Murky Ring",															-- 10
@@ -226,29 +213,29 @@ sets.engaged = {
 	head="Malignance Chapeau",
 	body="Mpaca's Doublet",
 	hands="Malignance Gloves",	
-	legs=gear.jse_empy_legs,
+	legs="Bhikku Hose +3",
 	feet="Malignance Boots",
 	neck="Mnk. Nodowa +2",
-	waist=gear.mnk_tp_waist,					-- 15 II
+	waist="Moonbow Belt +1",					-- 15 II
 	left_ear="Sherida Earring",					-- 5 II
 	right_ear=gear.empy_earring,
-	left_ring=gear.mnk_tp_ring,					-- 10
+	left_ring="Chirich Ring +1",					-- 10
 	right_ring="Niqmaddu Ring",					-- 5 II
 	back=gear.jse_da_back,
 }
 
 sets.engaged.DT = {
-	ammo=gear.dt_ammo,																	-- 3
+	ammo="Staunch Tathlum +1",																	-- 3
 	head="Malignance Chapeau",
 	body="Malignance Tabard",
 	hands="Malignance Gloves",															-- 5
 	legs="Malignance Tights",
 	feet="Malignance Boots",
 	neck="Mnk. Nodowa +2",
-	waist=gear.mnk_tp_waist,															-- 6
+	waist="Moonbow Belt +1",															-- 6
 	left_ear="Sherida Earring",
 	right_ear=gear.empy_earring,
-	left_ring=gear.mnk_tp_ring,															-- 10
+	left_ring="Chirich Ring +1",															-- 10
 	right_ring="Niqmaddu Ring",
 	back=gear.jse_da_back,																-- 10
 }
@@ -261,26 +248,26 @@ sets.engaged.SubtleBlow = {
 	legs="Mpaca's Hose",						-- 5
 	feet="Malignance Boots",
 	neck="Mnk. Nodowa +2",
-	waist=gear.mnk_tp_waist,					-- 15 II
+	waist="Moonbow Belt +1",					-- 15 II
 	left_ear="Sherida Earring",					-- 5 II
 	right_ear=gear.empy_earring,
-	left_ring=gear.mnk_tp_ring,					-- 10
+	left_ring="Chirich Ring +1",					-- 10
 	right_ring="Niqmaddu Ring",					-- 5 II
 	back=gear.jse_da_back,
 }
 
 sets.engaged.Tank = {
-	ammo=gear.dt_ammo,			
+	ammo="Staunch Tathlum +1",			
 	head="Malignance Chapeau",
 	body="Nyame Mail",
 	hands="Malignance Gloves",
 	legs="Nyame Flanchard",
 	feet="Malignance Boots",
 	neck="Mnk. Nodowa +2",
-	waist=gear.mnk_tp_waist,
+	waist="Moonbow Belt +1",
 	left_ear="Sherida Earring",
 	right_ear=gear.empy_earring,
-	left_ring=gear.mnk_tp_ring,
+	left_ring="Chirich Ring +1",
 	right_ring="Niqmaddu Ring",
 	back=gear.jse_da_back,
 }
@@ -288,11 +275,11 @@ sets.engaged.Tank = {
 sets.engaged.HF = set_combine(sets.engaged, {})
 
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
-sets.buff.Impetus = {body=gear.jse_empy_body, feet="Nyame Sollerets", ammo=gear.dt_ammo}
-sets.buff.Footwork = {legs=gear.jse_empy_legs, feet="Anch. Gaiters +3"}
+sets.buff.Impetus = {body="Bhikku Cyclas +3", feet="Nyame Sollerets", ammo="Staunch Tathlum +1"}
+sets.buff.Footwork = {legs="Bhikku Hose +3", feet="Anch. Gaiters +4"}
 sets.buff.Boost = {}
 
-sets.FootworkWS = {legs=gear.jse_empy_legs, feet="Anch. Gaiters +3"}
+sets.FootworkWS = {legs="Bhikku Hose +3", feet="Anch. Gaiters +4"}
 sets.buff.FootworkWS = sets.FootworkWS -- Sel reads sets.buff.FootworkWS
 sets.DayIdle = {}
 sets.NightIdle = {}
@@ -308,3 +295,48 @@ sets.Skillchain = {}
 -- Adjust freely; an empty set {} does nothing.
 --------------------------------------
 sets.precast.JA.Boost.OutOfCombat = {}
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.SubtleBlow.Hoxne = set_combine(sets.engaged.SubtleBlow, {})
+sets.engaged.Tank.Hoxne = set_combine(sets.engaged.Tank, {})
+sets.engaged.Hoxne.HF = set_combine(sets.engaged.HF, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Multi.Hoxne = set_combine(sets.precast.WS.Multi, {})
+sets.precast.WS.Enmity.Hoxne = set_combine(sets.precast.WS.Enmity, {})
+sets.precast.WS.Tank.Hoxne = set_combine(sets.precast.WS.Tank, {})
+sets.precast.WS["Victory Smite"].Hoxne = set_combine(sets.precast.WS["Victory Smite"], {})
+sets.precast.WS["Raging Fists"].Hoxne = set_combine(sets.precast.WS["Raging Fists"], {})
+sets.precast.WS["Howling Fist"].Hoxne = set_combine(sets.precast.WS["Howling Fist"], {})
+sets.precast.WS["Shijin Spiral"].Hoxne = set_combine(sets.precast.WS["Shijin Spiral"], {})
+sets.precast.WS["Asuran Fists"].Hoxne = set_combine(sets.precast.WS["Asuran Fists"], {})
+sets.precast.WS["Ascetic's Fury"].Hoxne = set_combine(sets.precast.WS["Ascetic's Fury"], {})
+sets.precast.WS["Dragon Kick"].Hoxne = set_combine(sets.precast.WS["Dragon Kick"], {})
+sets.precast.WS["Tornado Kick"].Hoxne = set_combine(sets.precast.WS["Tornado Kick"], {})
+sets.precast.WS["Spinning Attack"].Hoxne = set_combine(sets.precast.WS["Spinning Attack"], {})
+sets.precast.WS["Shell Crusher"].Hoxne = set_combine(sets.precast.WS["Shell Crusher"], {})
+sets.precast.WS["Raging Fists"].Enmity.Hoxne = set_combine(sets.precast.WS["Raging Fists"].Enmity, {})
+sets.precast.WS["Howling Fist"].Enmity.Hoxne = set_combine(sets.precast.WS["Howling Fist"].Enmity, {})
+sets.precast.WS["Asuran Fists"].Enmity.Hoxne = set_combine(sets.precast.WS["Asuran Fists"].Enmity, {})
+sets.precast.WS["Ascetic's Fury"].Enmity.Hoxne = set_combine(sets.precast.WS["Ascetic's Fury"].Enmity, {})
+sets.precast.WS["Victory Smite"].Enmity.Hoxne = set_combine(sets.precast.WS["Victory Smite"].Enmity, {})
+sets.precast.WS["Shijin Spiral"].Enmity.Hoxne = set_combine(sets.precast.WS["Shijin Spiral"].Enmity, {})
+sets.precast.WS["Dragon Kick"].Enmity.Hoxne = set_combine(sets.precast.WS["Dragon Kick"].Enmity, {})
+sets.precast.WS["Tornado Kick"].Enmity.Hoxne = set_combine(sets.precast.WS["Tornado Kick"].Enmity, {})
+sets.precast.WS["Shell Crusher"].Enmity.Hoxne = set_combine(sets.precast.WS["Shell Crusher"].Enmity, {})
+sets.precast.WS["Raging Fists"].Tank.Hoxne = set_combine(sets.precast.WS["Raging Fists"].Tank, {})
+sets.precast.WS["Howling Fist"].Tank.Hoxne = set_combine(sets.precast.WS["Howling Fist"].Tank, {})
+sets.precast.WS["Asuran Fists"].Tank.Hoxne = set_combine(sets.precast.WS["Asuran Fists"].Tank, {})
+sets.precast.WS["Ascetic's Fury"].Tank.Hoxne = set_combine(sets.precast.WS["Ascetic's Fury"].Tank, {})
+sets.precast.WS["Victory Smite"].Tank.Hoxne = set_combine(sets.precast.WS["Victory Smite"].Tank, {})
+sets.precast.WS["Shijin Spiral"].Tank.Hoxne = set_combine(sets.precast.WS["Shijin Spiral"].Tank, {})
+sets.precast.WS["Dragon Kick"].Tank.Hoxne = set_combine(sets.precast.WS["Dragon Kick"].Tank, {})
+sets.precast.WS["Tornado Kick"].Tank.Hoxne = set_combine(sets.precast.WS["Tornado Kick"].Tank, {})
+sets.precast.WS["Shell Crusher"].Tank.Hoxne = set_combine(sets.precast.WS["Shell Crusher"].Tank, {})

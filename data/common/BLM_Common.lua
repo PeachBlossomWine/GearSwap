@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available('Crepuscular Cloak') then
 	gear.impact_body = "Crepuscular Cloak"
 else
@@ -26,7 +29,7 @@ sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 
 ---- Precast Sets ----
 sets.precast.JA['Mana Wall'] = {back=gear.jse_mab_back,feet="Wicce Sabots +3"}
-sets.precast.JA.Manafont = {body="Arch. Coat +1"}
+sets.precast.JA.Manafont = {body="Arch. Coat +4"}
 sets.precast.JA.Convert = {}
 
 
@@ -81,7 +84,7 @@ sets.precast.WS = {
     right_ear="Moonshade Earring",
     left_ring="Vertigo Ring",
     right_ring="Rufescent Ring",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 -- ~575MP at 1k TP?
@@ -108,7 +111,7 @@ sets.MaxTPMyrkr = {}
 ---- Midcast Sets ----
 
 -- Burst Sets --
-sets.RecoverMP = {body="Spaekona's Coat +3"}
+sets.RecoverMP = {body="Spae. Coat +4"}
 
 -- Gear for Magic Burst mode.
 sets.MagicBurst = {
@@ -120,7 +123,7 @@ sets.MagicBurst = {
 	hands="Agwu's Gages",				-- 8 / 5 II
 	legs="Wicce Chausses +3",			-- 15
 	feet="Indom. Sabots",
-	neck=gear.blm_jse_neck,				-- 10/8
+	neck="Src. Stole +2",				-- 10/8
     waist="Sacro Cord",
 	left_ear="Hoxne Earring",
 	right_ear=gear.empy_earring,
@@ -189,11 +192,11 @@ sets.midcast['Enfeebling Magic'] = {
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
 	head="C. Palug Crown",
-	body="Spaekona's Coat +3",
+	body="Spae. Coat +4",
 	hands="Spae. Gloves +3",
 	legs="Wicce Chausses +3",
 	feet="Wicce Sabots +3",
-	neck=gear.blm_jse_neck,
+	neck="Src. Stole +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
@@ -224,7 +227,7 @@ sets.midcast['Dark Magic'] = {
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
 	head="Pixie Hairpin +1",
-	body="Spaekona's Coat +3",
+	body="Spae. Coat +4",
 	hands="Agwu's Gages",
 	legs="Wicce Chausses +3",
 	feet="Wicce Sabots +3",
@@ -263,12 +266,12 @@ sets.midcast['Elemental Magic'] = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
-	head="Arch. Petasos +3",
+	head="Arch. Petasos +4",
 	body="Wicce Coat +3",
 	hands="Agwu's Gages",
 	legs="Wicce Chausses +3",
 	feet="Wicce Sabots +3",
-	neck=gear.blm_jse_neck,
+	neck="Src. Stole +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
@@ -284,7 +287,7 @@ sets.midcast['Elemental Magic'].Resistant = set_combine(sets.midcast['Elemental 
 sets.midcast['Elemental Magic'].HighTierNuke = set_combine(sets.midcast['Elemental Magic'], {})
 sets.midcast['Elemental Magic'].HighTierNuke.Resistant = set_combine(sets.midcast['Elemental Magic'].Resistant, {})
 
-sets.midcast.ElementalEnfeeble = set_combine(sets.midcast['Elemental Magic'], {hands="Spae. Gloves +3",legs="Agwu's Slops",feet="Arch. Sabots +3"})
+sets.midcast.ElementalEnfeeble = set_combine(sets.midcast['Elemental Magic'], {hands="Spae. Gloves +3",legs="Agwu's Slops",feet="Arch. Sabots +4"})
 sets.midcast.ElementalEnfeeble.Resistant = set_combine(sets.midcast.ElementalEnfeeble, {})
 sets.midcast.Helix = sets.midcast['Elemental Magic']
 sets.midcast.Helix.Resistant = sets.midcast['Elemental Magic'].Resistant
@@ -293,7 +296,7 @@ sets.midcast.Helix.Resistant = sets.midcast['Elemental Magic'].Resistant
 sets.midcast['Elemental Magic'].Proc = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Befouled Crown",
 	body="Shango Robe",
 	hands="Shrieker's Cuffs",
@@ -304,7 +307,7 @@ sets.midcast['Elemental Magic'].Proc = {
 	left_ear="Regal Earring",
 	right_ear="Malignance Earring",
 	left_ring="Metamor. Ring +1",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_mab_back,
 }
 	
@@ -313,7 +316,7 @@ sets.midcast['Elemental Magic'].Proc = {
 sets.idle = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Null Masque",
 	body="Wicce Coat +3",
 	hands="Nyame Gauntlets",
@@ -324,14 +327,14 @@ sets.idle = {
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_mab_back,
 }
 
 sets.idle.DT = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Null Masque",
 	body="Wicce Coat +3",
 	hands="Nyame Gauntlets",
@@ -342,7 +345,7 @@ sets.idle.DT = {
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_mab_back,
 }
 	
@@ -356,7 +359,7 @@ sets.idle.Town = set_combine(sets.idle.DT, {
 sets.defense.PDT = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
 	body="Adamantite Armor",
 	hands="Nyame Gauntlets",
@@ -368,7 +371,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -407,7 +410,7 @@ sets.engaged = {
     right_ear="Crepuscular Earring",
     left_ring="Chirich Ring +1",
     right_ring="Petrov Ring",
-    back=gear.dt_moon_back,
+    back="Moonlight Cape",
 }
 
 --Situational sets: Gear that is equipped on certain targets
@@ -423,3 +426,14 @@ sets.Self_Refresh = {waist="Gishdubar Sash",feet="Inspirited Boots"}
 -- Adjust freely; an empty set {} does nothing.
 --------------------------------------
 sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",neck="Orunmila's Torque",ear1="Malignance Earring",ear2="Loquac. Earring",ring1="Kishar Ring",ring2="Lebeche Ring",back="Perimede Cape",waist="Witful Belt"})  -- Sel uses: main=gear.grioavolr_fc_staff, head=gear.merlinic_fc_head, body="Volte Doublet", hands="Telchine Gloves", legs="Artsieq Hose", feet=gear.merlinic_fc_feet
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Myrkr.Hoxne = set_combine(sets.precast.WS.Myrkr, {})

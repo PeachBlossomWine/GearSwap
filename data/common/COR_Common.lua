@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 
 autows_list = {['DualSavage']='Savage Blade',['DualLeaden']='Leaden Salute',['DualLeadenRanged']='Leaden Salute',['DualWildfire']='Wildfire',['DualWildfireRanged']='Wildfire',['DualLastStand']='Last Stand',['DualLastStandRanged']='Last Stand',['DeathPenalty']='Leaden Salute',['Armageddon']='Wildfire',['Fomalhaut']='Last Stand',['Naegling']='Savage Blade',['Earp']="Terminus",['Aminon']='Savage Blade',['AeolianEdge']='Aeolian Edge',}
 
@@ -7,36 +10,6 @@ elseif item_available("Chas. Earring +1") then
 	gear.empy_earring = "Chas. Earring +1"
 else
 	gear.empy_earring = "Telos Earring"
-end
-
-if item_available("Chasseur's Frac +3") then
-	gear.jse_empy_body = "Chasseur's Frac +3"
-elseif item_available("Chasseur's Frac +2") then
-	gear.jse_empy_body = "Chasseur's Frac +2"
-end
-
-if item_available("Chasseur's Gants +3") then
-	gear.jse_empy_hands = "Chasseur's Gants +3"
-elseif item_available("Chasseur's Gants +2") then
-	gear.jse_empy_hands = "Chasseur's Gants +2"
-end
-
-if item_available("Chass. Bottes +3") then
-	gear.jse_empy_feet = "Chass. Bottes +3"
-elseif item_available("Chass. Bottes +2") then
-	gear.jse_empy_feet = "Chass. Bottes +2"
-end
-
-if item_available("Lanun Tricorne +4") then
-	gear.jse_relic_head = "Lanun Tricorne +4"
-elseif item_available("Lanun Tricorne +3") then
-	gear.jse_relic_head = "Lanun Tricorne +3"
-elseif item_available("Lanun Tricorne +2") then
-	gear.jse_relic_head = "Lanun Tricorne +2"
-elseif item_available("Lanun Tricorne +1") then
-	gear.jse_relic_head = "Lanun Tricorne +1"
-else
-	gear.jse_relic_head = "Lanun Tricorne"
 end
 
 if item_available("Nisroch Jerkin") then
@@ -72,20 +45,20 @@ sets.weapons.RostamComp = 				{main=gear.cor_roll_rostam,sub="Nusku Shield",rang
 
 -- Precast sets to enhance JAs
 
-sets.precast.JA['Triple Shot'] = {body=gear.jse_empy_body}
-sets.precast.JA['Snake Eye'] = {legs="Lanun Trews +1"}
+sets.precast.JA['Triple Shot'] = {body="Chasseur's Frac +3"}
+sets.precast.JA['Snake Eye'] = {legs="Lanun Trews +4"}
 sets.precast.JA['Wild Card'] = {feet="Lanun Bottes +4"}
 sets.precast.JA['Random Deal'] = {body="Lanun Frac +4"}
 sets.precast.FoldDoubleBust = {hands="Lanun Gants +4"}
 
-sets.precast.CorsairRoll = {head=gear.jse_relic_head,back="Camulus's Mantle",neck="Regal Necklace",hands=gear.jse_empy_hands}
+sets.precast.CorsairRoll = {head="Lanun Tricorne +4",back="Camulus's Mantle",neck="Regal Necklace",hands="Chasseur's Gants +3"}
 
 -- sets.precast.CorsairRoll["Caster's Roll"] = set_combine(sets.precast.CorsairRoll, {legs="Navarch's Culottes +2"})
-sets.precast.CorsairRoll["Courser's Roll"] = set_combine(sets.precast.CorsairRoll, {feet=gear.jse_empy_feet})
+sets.precast.CorsairRoll["Courser's Roll"] = set_combine(sets.precast.CorsairRoll, {feet="Chass. Bottes +3"})
 -- sets.precast.CorsairRoll["Blitzer's Roll"] = set_combine(sets.precast.CorsairRoll, {head="Navarch's Tricorne +2"})
 
-sets.precast.CorsairRoll["Tactician's Roll"] = set_combine(sets.precast.CorsairRoll, {body=gear.jse_empy_body})
-sets.precast.CorsairRoll["Allies' Roll"] = set_combine(sets.precast.CorsairRoll, {hands=gear.jse_empy_hands})
+sets.precast.CorsairRoll["Tactician's Roll"] = set_combine(sets.precast.CorsairRoll, {body="Chasseur's Frac +3"})
+sets.precast.CorsairRoll["Allies' Roll"] = set_combine(sets.precast.CorsairRoll, {hands="Chasseur's Gants +3"})
 
 sets.precast.LuzafRing = {ring2="Luzaf's Ring"}
  
@@ -98,8 +71,8 @@ sets.precast.CorsairShot = {
 	body={ name="Lanun Frac +4", augments={'Enhances "Loaded Deck" effect',}},
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet=gear.jse_empy_feet,
-	neck=gear.cor_jse_neck,
+	feet="Chass. Bottes +3",
+	neck="Comm. Charm +2",
 	waist="Eschan Stone",
 	left_ear="Friomisi Earring",
 	right_ear="Crep. Earring",
@@ -109,7 +82,7 @@ sets.precast.CorsairShot = {
 }
 	
 sets.precast.CorsairShot.Damage = sets.precast.CorsairShot
-sets.precast.CorsairShot.Resistant = set_combine(sets.precast.CorsairShot, {feet=gear.jse_empy_feet,})
+sets.precast.CorsairShot.Resistant = set_combine(sets.precast.CorsairShot, {feet="Chass. Bottes +3",})
 
 sets.precast.CorsairShot['Light Shot'] = {
 	ammo=gear.QDbullet,
@@ -146,7 +119,7 @@ sets.precast.FC = {
 	legs="Rawhide Trousers",								-- 5
 	feet="Carmine Greaves +1",								-- 8
 	neck="Voltsurge Torque",									-- 4
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",								-- 2
 	right_ear="Etiolation Earring",							-- 1
 	left_ring=gear.weather_ring,							-- 6
@@ -167,7 +140,7 @@ sets.precast.RA = {
 	hands="Carmine Finger Gauntlets +1",	-- 8
 	legs="Laksamana's Trews +4",			-- 15
 	feet="Meghanada Jambeaux +2",			-- 10
-	neck=gear.cor_jse_neck,					-- 4
+	neck="Comm. Charm +2",					-- 4
 	waist="Yemaya Belt",
 	left_ring="Crepuscular Ring",			-- 3
 	back=gear.jse_snapshot_back,			-- 10
@@ -181,7 +154,7 @@ sets.precast.RA.Flurry2 = set_combine(sets.precast.RA, {})
 sets.precast.WS = {
 	head="Nyame Helm",
 	body="Nyame Mail",
-	hands=gear.jse_empy_hands,
+	hands="Chasseur's Gants +3",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Fotia Gorget",
@@ -236,10 +209,10 @@ sets.precast.WS['Savage Blade'] = {
 	ammo="Bayeux Bullet",
 	head="Nyame Helm",
 	body="Nyame Mail",
-	hands=gear.jse_empy_hands,
+	hands="Chasseur's Gants +3",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.cor_sav_neck,
+	neck="Comm. Charm +2",
 	waist="Sailfi Belt +1",
 	left_ear="Ishvara Earring",
 	right_ear="Moonshade Earring",
@@ -260,7 +233,7 @@ sets.precast.WS['Last Stand'] = {
 	ammo=gear.WSbullet,
 	head="Nyame Helm",
 	body="Ikenga's Vest",
-	hands=gear.jse_empy_hands,
+	hands="Chasseur's Gants +3",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Fotia Gorget",
@@ -287,7 +260,7 @@ sets.precast.WS['Wildfire'] = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet={ name="Lanun Bottes +4", augments={'Enhances "Wild Card" effect',}},
-	neck=gear.cor_jse_neck,
+	neck="Comm. Charm +2",
 	waist="Eschan Stone",
 	left_ear="Friomisi Earring",
 	right_ear="Moonshade Earring",
@@ -307,7 +280,7 @@ sets.precast.WS['Leaden Salute'] = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet={ name="Lanun Bottes +4", augments={'Enhances "Wild Card" effect',}},
-	neck=gear.cor_jse_neck,
+	neck="Comm. Charm +2",
 	waist="Eschan Stone",
 	left_ear="Friomisi Earring",
 	right_ear="Moonshade Earring",
@@ -338,7 +311,7 @@ sets.midcast.Cure = {
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Loricate Torque +1",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Calamitous Earring",
 	right_ear="Mendi. Earring",																-- 5%
 	left_ring="Vertigo Ring",
@@ -349,15 +322,15 @@ sets.midcast.Cure = {
 sets.midcast['Enfeebling Magic'] = {
 	ammo=gear.MACCbullet,
 	head="Ikenga's Hat",
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
+	body="Chasseur's Frac +3",
+	hands="Chasseur's Gants +3",
 	legs="Ikenga's Trousers",
-	feet=gear.jse_empy_feet,
+	feet="Chass. Bottes +3",
 	neck="Null Loop",
 	waist="Null Belt",
 	left_ear="Crep. Earring",
 	right_ear=gear.empy_earring,
-	left_ring=gear.stikini_ring,
+	left_ring="Stikini Ring +1",
 	right_ring="Metamorph Ring +1",
 	back="Null Shawl",
 }
@@ -390,7 +363,7 @@ sets.midcast.RA.AM = {
 	ammo=gear.RAbullet,
 	head="Meghanada Visor +2",
 	body=gear.crit_body,
-	hands=gear.jse_empy_hands,
+	hands="Chasseur's Gants +3",
 	legs="Ikenga's Trousers",
 	feet="Osh. Leggings +1",
 	neck="Iskur Gorget",
@@ -402,7 +375,7 @@ sets.midcast.RA.AM = {
 	back=gear.jse_crit_back,
 }
 
-sets.buff['Triple Shot'] = {hands="Lanun Gants +4", body=gear.jse_empy_body, legs="Osh. Trousers +1", feet="Osh. Leggings +1", back=gear.jse_midshot_back}
+sets.buff['Triple Shot'] = {hands="Lanun Gants +4", body="Chasseur's Frac +3", legs="Osh. Trousers +1", feet="Osh. Leggings +1", back=gear.jse_midshot_back}
 
 -- Sets to return to when not performing an action.
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
@@ -432,7 +405,7 @@ sets.idle.Town = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.cor_jse_neck,
+	neck="Comm. Charm +2",
 	waist="Null Belt",
 	left_ear="Telos Earring",
 	right_ear="Crep. Earring",
@@ -463,7 +436,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -482,7 +455,7 @@ sets.engaged = {
 	legs="Malignance Tights",
 	feet="Malignance Boots",
 	neck="Null Loop",
-	waist=gear.tp_dw_waist,
+	waist="Reiki Yotai",
 	left_ear="Cessance Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Ilabrat Ring",
@@ -493,12 +466,12 @@ sets.engaged = {
 sets.engaged.Acc = {
 	ammo=gear.RAbullet,
 	head="Malignance Chapeau",	
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
+	body="Chasseur's Frac +3",
+	hands="Chasseur's Gants +3",
 	legs="Malignance Tights",
-	feet=gear.jse_empy_feet,
+	feet="Chass. Bottes +3",
 	neck="Null Loop",
-	waist=gear.tp_dw_waist,
+	waist="Reiki Yotai",
 	left_ear="Cessance Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Ilabrat Ring",
@@ -514,7 +487,7 @@ sets.engaged.DT = {
 	legs="Malignance Tights",
 	feet="Nyame Sollerets",
 	neck="Null Loop",
-	waist=gear.tp_dw_waist,
+	waist="Reiki Yotai",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Ilabrat Ring",
@@ -530,7 +503,7 @@ sets.engaged.Tank = {
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Null Loop",
-	waist=gear.tp_dw_waist,
+	waist="Reiki Yotai",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Murky Ring",
@@ -560,3 +533,35 @@ sets.NightIdle = {}
 sets.resting = set_combine(sets.idle, {})
 sets.precast.CorsairShot.Proc = set_combine(sets.precast.CorsairShot, {neck="Iskur Gorget",ear1="Crep. Earring",ear2="Telos Earring",body="Malignance Tabard",ring1="Chirich Ring +1",ring2="Chirich Ring +1",waist="Yemaya Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ammo=gear.RAbullet, head="Volte Cap", hands="Volte Bracers", back=gear.ranger_wsd_jse_back
 sets.precast.WS.Proc = set_combine(sets.engaged, {head="Malignance Chapeau",neck="Null Loop",ear1="Crep. Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear2="Chas. Earring +1", ring1="Cacoethic Ring +1"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.Acc.Hoxne = set_combine(sets.engaged.Acc, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.Tank.Hoxne = set_combine(sets.engaged.Tank, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+sets.engaged.Acc.DW.Hoxne = set_combine(sets.engaged.Acc.DW, {})
+sets.engaged.DW.DT.Hoxne = set_combine(sets.engaged.DW.DT, {})
+sets.engaged.DW.Tank.Hoxne = set_combine(sets.engaged.DW.Tank, {})
+sets.engaged.Acc.DW.DT.Hoxne = set_combine(sets.engaged.Acc.DW.DT, {})
+sets.engaged.Acc.DW.Tank.Hoxne = set_combine(sets.engaged.Acc.DW.Tank, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.STP.Hoxne = set_combine(sets.precast.WS.STP, {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})
+sets.precast.WS.Evisceration.Hoxne = set_combine(sets.precast.WS.Evisceration, {})
+sets.precast.WS.Exenterator.Hoxne = set_combine(sets.precast.WS.Exenterator, {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS["Last Stand"].Hoxne = set_combine(sets.precast.WS["Last Stand"], {})
+sets.precast.WS.Wildfire.Hoxne = set_combine(sets.precast.WS.Wildfire, {})
+sets.precast.WS["Leaden Salute"].Hoxne = set_combine(sets.precast.WS["Leaden Salute"], {})
+sets.precast.WS.Proc.Hoxne = set_combine(sets.precast.WS.Proc, {})
+sets.precast.WS["Savage Blade"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Savage Blade"].SubtleBlow, {})
+sets.precast.WS["Last Stand"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Last Stand"].SubtleBlow, {})
+sets.precast.WS.Wildfire.STP.Hoxne = set_combine(sets.precast.WS.Wildfire.STP, {})
+sets.precast.WS["Leaden Salute"].STP.Hoxne = set_combine(sets.precast.WS["Leaden Salute"].STP, {})

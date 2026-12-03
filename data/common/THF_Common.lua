@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available("Crepuscular Knife") then
 	gear.offhand_dagger = "Crepuscular Knife"	
 else
@@ -14,15 +17,7 @@ else
 	gear.empy_earring = "Telos Earring"
 end
 
-if item_available("Skulker's Poulaines +3") then
-	gear.jse_empy_feet = "Skulker's Poulaines +3"
-elseif item_available("Skulker's Poulaines +2") then
-	gear.jse_empy_feet = "Skulker's Poulaines +2"
-else
-	gear.jse_empy_feet = "Skulker's Poulaines +1"
-end
-
-sets.TreasureHunter = set_combine(sets.TreasureHunter, {hands="Plunderer's Armlets +3", waist="Chaac Belt", feet=gear.jse_empy_feet})
+sets.TreasureHunter = set_combine(sets.TreasureHunter, {hands="Plun. Armlets +4", waist="Chaac Belt", feet="Skulker's Poulaines +3"})
 sets.Kiting = {feet="Jute Boots +1"}
 
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
@@ -56,8 +51,8 @@ sets.precast.JA['Hide'] = {}
 sets.precast.JA['Conspirator'] = {}
 sets.precast.JA['Steal'] = {}
 sets.precast.JA['Mug'] = {}
-sets.precast.JA['Despoil'] = {feet=gear.jse_empy_feet}
-sets.precast.JA['Perfect Dodge'] = {hands="Plunderer's Armlets +3"}
+sets.precast.JA['Despoil'] = {feet="Skulker's Poulaines +3"}
+sets.precast.JA['Perfect Dodge'] = {hands="Plun. Armlets +4"}
 sets.precast.JA['Feint'] = {}
 
 sets.precast.JA['Sneak Attack'] = sets.buff['Sneak Attack']
@@ -151,14 +146,14 @@ sets.midcast.RA = {
 --------------------------------------
 
 sets.idle = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Null Masque",
 	body="Gleti's Cuirass",
 	hands="Gleti's Gauntlets",
 	legs="Malignance Tights",
-	feet="Pillager's Poulaines +3",
+	feet="Pill. Poulaines +4",
 	neck="Sanctity Necklace",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
@@ -169,7 +164,7 @@ sets.idle = {
 sets.idle.DT = set_combine(sets.idle, {
 	head="Null Masque",
 	legs="Nyame Flanchard",
-	feet="Pillager's Poulaines +3",
+	feet="Pill. Poulaines +4",
 	neck="Loricate Torque +1",
 })
 
@@ -178,7 +173,7 @@ sets.idle.Town = set_combine(sets.idle, {
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet="Pillager's Poulaines +3",
+	feet="Pill. Poulaines +4",
 })
 
 sets.DayIdle = {}
@@ -186,19 +181,19 @@ sets.NightIdle = {}
 
 -- Defense sets
 sets.defense.PDT = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
 	body="Adamantite Armor",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Loricate Torque +1",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -228,7 +223,7 @@ sets.engaged = {
 }
 	
 sets.engaged.DT ={
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
 	body="Malignance Tabard",
 	hands="Malignance Gloves",
@@ -252,3 +247,17 @@ sets.engaged.DT ={
 --------------------------------------
 sets.HPDown = {ammo="Staunch Tathlum +1",head="Pixie Hairpin +1",neck="Loricate Torque +1",ear1="Ethereal Earring",ear2="Genmei Earring",body=empty,hands=empty,ring1="Metamorph Ring +1",ring2="Mephitas's Ring +1",back="Null Shawl",legs=empty,feet=empty}  -- Sel uses: waist="Cornelia's Belt"
 sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Yamarang",head="Malignance Chapeau",neck="Null Loop",ear2="Sherida Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear1="Zennaroi Earring", ring1="Cacoethic Ring +1"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS["Aeolian Edge"].Hoxne = set_combine(sets.precast.WS["Aeolian Edge"], {})
+sets.precast.WS.Proc.Hoxne = set_combine(sets.precast.WS.Proc, {})
+sets.precast.WS["Aeolian Edge"].TH.Hoxne = set_combine(sets.precast.WS["Aeolian Edge"].TH, {})

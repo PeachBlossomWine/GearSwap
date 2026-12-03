@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 if item_available("Karagoz Earring +2") then
 	gear.empy_earring = "Karagoz Earring +2"
 elseif item_available("Karagoz Earring +1") then
@@ -239,7 +242,7 @@ sets.defense.PDT = {
 	right_ear="Odnowa Earring +1",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -259,7 +262,7 @@ sets.engaged = {
 	waist="Moonbow Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
-	left_ring=gear.tp_ring,
+	left_ring="Chirich Ring +1",
 	right_ring="Niqmaddu Ring",
 	back=gear.jse_da_back,
 }
@@ -308,3 +311,27 @@ sets.engaged.PetTank = {
 	right_ring="C. Palug Ring",
 	back=gear.jse_pet_tank_back,								-- 5
 }
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.HybridPET.Hoxne = set_combine(sets.engaged.HybridPET, {})
+sets.engaged.PetTank.Hoxne = set_combine(sets.engaged.PetTank, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS["Victory Smite"].Hoxne = set_combine(sets.precast.WS["Victory Smite"], {})
+sets.precast.WS["Stringing Pummel"].Hoxne = set_combine(sets.precast.WS["Stringing Pummel"], {})
+sets.precast.WS["Shijin Spiral"].Hoxne = set_combine(sets.precast.WS["Shijin Spiral"], {})
+sets.precast.WS["Asuran Fists"].Hoxne = set_combine(sets.precast.WS["Asuran Fists"], {})
+sets.precast.WS["Dragon Kick"].Hoxne = set_combine(sets.precast.WS["Dragon Kick"], {})
+sets.precast.WS["Tornado Kick"].Hoxne = set_combine(sets.precast.WS["Tornado Kick"], {})
+sets.precast.WS["Raging Fists"].Hoxne = set_combine(sets.precast.WS["Raging Fists"], {})
+sets.precast.WS["Howling Fist"].Hoxne = set_combine(sets.precast.WS["Howling Fist"], {})
+sets.precast.WS["Backhand Blow"].Hoxne = set_combine(sets.precast.WS["Backhand Blow"], {})
+sets.precast.WS["Spinning Attack"].Hoxne = set_combine(sets.precast.WS["Spinning Attack"], {})
+sets.precast.WS["Shoulder Tackle"].Hoxne = set_combine(sets.precast.WS["Shoulder Tackle"], {})

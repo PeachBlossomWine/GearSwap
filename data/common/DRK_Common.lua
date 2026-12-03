@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 --------------------------------------
 -- Start defining the sets
 --------------------------------------
@@ -13,30 +16,6 @@ elseif item_available("Heath. Earring +1") then
 	gear.empy_earring = "Heath. Earring +1"
 else
 	gear.empy_earring = "Thrud Earring"
-end
-
-if item_available("Ratri Sollerets +1") then
-	gear.drk_darkmagic_feet = "Ratri Sollerets +1"
-else
-	gear.drk_darkmagic_feet = "Ratri Sollerets"
-end
-
-if item_available("Heath. Cuirass +3") then
-	gear.jse_empy_body = "Heath. Cuirass +3"
-else
-	gear.jse_empy_body = "Heath. Cuirass +2"
-end
-
-if item_available("Heath. Gauntlets +3") then
-	gear.jse_empy_hands = "Heath. Gauntlets +3"
-else
-	gear.jse_empy_hands = "Heath. Gauntlets +2"
-end
-
-if item_available("Heath. Flanchard +3") then
-	gear.jse_empy_legs = "Heath. Flanchard +3"
-else
-	gear.jse_empy_legs = "Heath. Flanchard +2"
 end
 
 autows_list = {['Caladbolg']='Torcleaver',['Liberator']='Insurgency',['Apocalypse']='Cross Reaper',['Anguta']='Shadow of Death',['Foenaria']='Origin',['Helheim']='Torcleaver',['Loxotic']='Judgment',['Lycurgos']='Armor Break',['Naegling']='Savage Blade'}
@@ -58,7 +37,7 @@ sets.precast.JA['Diabolic Eye'] = {}
 sets.precast.JA['Arcane Circle'] = {}
 sets.precast.JA['Souleater'] = {}
 sets.precast.JA['Weapon Bash'] = {}
-sets.precast.JA['Nether Void'] = {legs=gear.jse_empy_legs}
+sets.precast.JA['Nether Void'] = {legs="Heath. Flanchard +3"}
 sets.precast.JA['Blood Weapon'] = {}
 sets.precast.JA['Dark Seal'] = {}
 sets.precast.JA['Last Resort'] = {back="Ankou's Mantle"}
@@ -78,7 +57,7 @@ sets.precast.Flourish1 = {}
 sets.precast.FC = {
 	ammo="Sapience Orb",																			-- 2
 	head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},		-- 14
-	body="Fall. Cuirass +3",																		-- 10
+	body="Fall. Cuirass +4",																		-- 10
 	hands="Leyline Gloves",																			-- 7
 	legs=gear.odyssean_fc_legs,																		-- 6
 	feet=gear.odyssean_fc_feet,																		-- 11
@@ -104,7 +83,7 @@ sets.precast.WS = {
 	hands="Nyame Gauntlets",															-- 5
 	legs="Nyame Flanchard",																-- 9
 	feet="Nyame Sollerets",																-- 7
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Sailfi Belt +1",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear=gear.empy_earring,														-- 3 to 4
@@ -129,8 +108,8 @@ sets.precast.WS.MaxHP = {
 	body="Ratri Plate +1",      															-- 10
 	hands="Raetic Bangles +1",															-- 5
 	legs="Ratri Cuisses",																-- 9
-	feet=gear.drk_darkmagic_feet,																-- 7
-	neck=gear.drk_jse_neck,
+	feet="Ratri Sollerets +1",																-- 7
+	neck="Abyssal Beads +2",
 	waist="Sailfi Belt +1",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear=gear.empy_earring,														-- 3 to 4
@@ -147,7 +126,7 @@ sets.precast.WS['Torcleaver'] = set_combine(sets.precast.WS, {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",																-- 9
 	feet="Nyame Sollerets",																-- 7
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Fotia Belt",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear=gear.empy_earring,														-- 3 to 4
@@ -176,7 +155,7 @@ sets.precast.WS['Insurgency'] = {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Sailfi Belt +1",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear=gear.empy_earring,														-- 3 to 4
@@ -188,11 +167,11 @@ sets.precast.WS['Insurgency'] = {
 sets.precast.WS['Shadow of Death'] = {
 	ammo="Knobkierrie",																		
 	head="Pixie Hairpin +1",
-	body="Fall. Cuirass +3",																
-	hands={ name="Fall. Fin. Gaunt. +3", augments={'Enhances "Diabolic Eye" effect',}},
+	body="Fall. Cuirass +4",																
+	hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Hachirin-no-Obi",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear="Malignance Earring",
@@ -224,7 +203,7 @@ sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",																-- 9
 	feet="Nyame Sollerets",																-- 7
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Sailfi Belt +1",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	right_ear=gear.empy_earring,														-- 3 to 4
@@ -248,10 +227,10 @@ sets.midcast.FastRecast = sets.precast.FC
 
 sets.midcast['Dark Magic'] = {
 	ammo="Pemphredo Tathlum",
-	head={ name="Fall. Burgeonet +3", augments={'Enhances "Dark Seal" effect',}},
-	body=gear.jse_empy_body,
-	hands={ name="Fall. Fin. Gaunt. +3", augments={'Enhances "Diabolic Eye" effect',}},
-	legs=gear.jse_empy_legs,
+	head={ name="Fall. Burgeonet +4", augments={'Enhances "Dark Seal" effect',}},
+	body="Heath. Cuirass +3",
+	hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
+	legs="Heath. Flanchard +3",
 	feet="Nyame Sollerets",
 	neck="Erra Pendant",
 	waist="Eschan Stone",
@@ -265,9 +244,9 @@ sets.midcast['Dark Magic'] = {
 sets.midcast['Enfeebling Magic'] = {
 	ammo="Pemphredo Tathlum",
 	head="Hjarrandi Helm",
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
+	body="Heath. Cuirass +3",
+	hands="Heath. Gauntlets +3",
+	legs="Heath. Flanchard +3",
 	feet="Nyame Sollerets",
 	neck="Erra Pendant",
 	waist="Eschan Stone",
@@ -281,8 +260,8 @@ sets.midcast['Enfeebling Magic'] = {
 sets.midcast['Elemental Magic'] = {
 	ammo="Pemphredo Tathlum",
 	head="Nyame Helm",
-	body="Fall. Cuirass +3",
-	hands="Fall. Fin. Gaunt. +3",
+	body="Fall. Cuirass +4",
+	hands="Fall. Fin. Gaunt. +4",
 	legs="Nyame Flanchard",
 	feet="Bale Sollerets +1", --Heath. +3
 	neck="Sibyl Scarf",
@@ -294,8 +273,8 @@ sets.midcast['Elemental Magic'] = {
 	back=gear.jse_FC_Back,
 }
 	   
-sets.midcast['Dread Spikes'] = set_combine(sets.midcast['Dark Magic'], {body=gear.jse_empy_body})
-sets.midcast.Absorb = set_combine(sets.midcast['Dark Magic'], {hands=gear.jse_empy_hands, feet=gear.drk_darkmagic_feet, back="Ankou's Mantle"})
+sets.midcast['Dread Spikes'] = set_combine(sets.midcast['Dark Magic'], {body="Heath. Cuirass +3"})
+sets.midcast.Absorb = set_combine(sets.midcast['Dark Magic'], {hands="Heath. Gauntlets +3", feet="Ratri Sollerets +1", back="Ankou's Mantle"})
 sets.midcast.Drain = set_combine(sets.midcast['Dark Magic'], {ring1="Evanescence Ring",ring2="Archon Ring", back=gear.Drain_back})
 sets.midcast.Aspir = sets.midcast.Drain
 sets.midcast.Impact = set_combine(sets.midcast['Dark Magic'], {head=empty,body=gear.impact_body})
@@ -341,8 +320,8 @@ sets.idle.MaxHP = {
 	body="Ratri Plate +1",
 	hands="Raetic Bangles +1",	 -- Ratri	
 	legs="Ratri Cuisses",
-	feet=gear.drk_darkmagic_feet,
-	neck=gear.drk_jse_neck,
+	feet="Ratri Sollerets +1",
+	neck="Abyssal Beads +2",
 	waist="Windbuffet Belt +1",
 	left_ear="Alabaster Earring",
 	right_ear="Schere Earring",
@@ -369,7 +348,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -380,8 +359,8 @@ sets.resting = sets.defense.PDT
 sets.Kiting = {legs="Carmine Cuisses +1"}
 sets.passive.Reraise = {}
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
-sets.buff['Dark Seal'] = {head="Fall. Burgeonet +3"}
-sets.buff['Nether Void'] = {legs=gear.jse_empy_legs}
+sets.buff['Dark Seal'] = {head="Fall. Burgeonet +4"}
+sets.buff['Nether Void'] = {legs="Heath. Flanchard +3"}
 
 --Extra Special Sets
 sets.buff.Souleater = {}
@@ -389,10 +368,10 @@ sets.buff.ScarletDelirium = {
     ammo="Coiste Bodhar",
     head="Carmine Mask +1",
     body="Dagon Breast.",
-    hands="Fall. Fin. Gaunt. +3",
+    hands="Fall. Fin. Gaunt. +4",
     legs="Carmine Cuisses +1",
     feet="Ostro Greaves",
-    neck=gear.drk_jse_neck,
+    neck="Abyssal Beads +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Crep. Earring",
 	right_ear="Telos Earring",
@@ -407,7 +386,7 @@ sets.buff.ScarletDelirium.Mboze = {
     hands=empty,
     legs=empty,
     feet="Sakpata's Leggings",      -- 13
-    neck=gear.drk_jse_neck,
+    neck="Abyssal Beads +2",
     waist="Sarissapho. Belt",		-- 5
 	left_ear="Digni. Earring",		-- 5
 	right_ear="Telos Earring",
@@ -426,7 +405,7 @@ sets.engaged = {
 	hands="Sakpata's Gauntlets",		-- 5
 	legs="Sakpata's Cuisses",
 	feet="Sakpata's Leggings",
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Crep. Earring",
 	right_ear="Telos Earring",
@@ -442,7 +421,7 @@ sets.engaged.DT ={
 	hands="Sakpata's Gauntlets",		-- 5
 	legs="Sakpata's Cuisses",
 	feet="Sakpata's Leggings",
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Crep. Earring",
 	right_ear="Telos Earring",
@@ -460,7 +439,7 @@ sets.engaged.SubtleBlow ={
 	hands="Sakpata's Gauntlets",										-- 8
 	legs="Sakpata's Cuisses",
 	feet="Sakpata's Leggings",											-- 13
-	neck=gear.drk_jse_neck,
+	neck="Abyssal Beads +2",
 	waist="Sarissapho. Belt",											-- 5
 	left_ear="Digni. Earring",											-- 5
 	right_ear="Schere Earring", 										
@@ -478,3 +457,39 @@ sets.engaged.MaxHP = sets.idle.MaxHP
 
 sets.idle.Town = sets.engaged.DT
 sets.idle.Town.MaxHP = sets.engaged.MaxHP
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.SubtleBlow.Hoxne = set_combine(sets.engaged.SubtleBlow, {})
+sets.engaged.MaxHP.Hoxne = set_combine(sets.engaged.MaxHP, {})
+sets.engaged.SubtleBlow.Hoxne.Auspice = set_combine(sets.engaged.SubtleBlow.Auspice, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})
+sets.precast.WS.Enmity.Hoxne = set_combine(sets.precast.WS.Enmity, {})
+sets.precast.WS.KI.Hoxne = set_combine(sets.precast.WS.KI, {})
+sets.precast.WS.MaxHP.Hoxne = set_combine(sets.precast.WS.MaxHP, {})
+sets.precast.WS.Torcleaver.Hoxne = set_combine(sets.precast.WS.Torcleaver, {})
+sets.precast.WS.Resolution.Hoxne = set_combine(sets.precast.WS.Resolution, {})
+sets.precast.WS.Catastrophe.Hoxne = set_combine(sets.precast.WS.Catastrophe, {})
+sets.precast.WS["Cross Reaper"].Hoxne = set_combine(sets.precast.WS["Cross Reaper"], {})
+sets.precast.WS.Entropy.Hoxne = set_combine(sets.precast.WS.Entropy, {})
+sets.precast.WS.Insurgency.Hoxne = set_combine(sets.precast.WS.Insurgency, {})
+sets.precast.WS["Shadow of Death"].Hoxne = set_combine(sets.precast.WS["Shadow of Death"], {})
+sets.precast.WS["Armor Break"].Hoxne = set_combine(sets.precast.WS["Armor Break"], {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS.KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS.KI.SubtleBlow, {})
+sets.precast.WS.Torcleaver.Enmity.Hoxne = set_combine(sets.precast.WS.Torcleaver.Enmity, {})
+sets.precast.WS.Torcleaver.SubtleBlow.Hoxne = set_combine(sets.precast.WS.Torcleaver.SubtleBlow, {})
+sets.precast.WS.Torcleaver.KI.Hoxne = set_combine(sets.precast.WS.Torcleaver.KI, {})
+sets.precast.WS["Savage Blade"].Enmity.Hoxne = set_combine(sets.precast.WS["Savage Blade"].Enmity, {})
+sets.precast.WS["Savage Blade"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Savage Blade"].SubtleBlow, {})
+sets.precast.WS["Savage Blade"].KI.Hoxne = set_combine(sets.precast.WS["Savage Blade"].KI, {})
+sets.precast.WS.Torcleaver.KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS.Torcleaver.KI.SubtleBlow, {})
+sets.precast.WS["Savage Blade"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Savage Blade"].KI.SubtleBlow, {})

@@ -127,8 +127,22 @@ data.equipment.mythic_weapons = S{'Conqueror','Glanzfaust','Yagrush','Laevateinn
 data.equipment.rema_ranged_weapons = S{'Fomalhaut','Gastraphetes','Death Penalty','Armageddon','Fail-Not','Gandiva','Yoichinoyumi','Annihilator','Anarchy +2'}
 
 sets.buff.Doom = {neck="Nicander's Necklace",waist="Gishdubar Sash",right_ring="Purity Ring"}
-sets.precast.Item['Hallowed Water'] = {neck="Nicander's Necklace",waist="Gishdubar Sash",left_ring="Blenmot's Ring +1",right_ring="Purity Ring"}
-sets.precast.Item['Holy Water'] = {neck="Nicander's Necklace",waist="Gishdubar Sash",left_ring="Blenmot's Ring +1",right_ring="Purity Ring"}
+-- Holy/Hallowed Water sets: applied for macros, typed /item commands and AutoItem; not applied when used from the inventory menu.
+sets.precast.Item['Hallowed Water'] = {neck="Nicander's Necklace",waist="Gishdubar Sash",left_ring="Blenmot's Ring +1",right_ring="Blenmot's Ring +1"}
+sets.precast.Item['Holy Water'] = {neck="Nicander's Necklace",waist="Gishdubar Sash",left_ring="Blenmot's Ring +1",right_ring="Blenmot's Ring +1"}
+
+-- Phalanx head/legs defaults (Sworn, R30 = +4). <Char>-Items overrides these with +5 Chironic/Herculean rolls where owned.
+gear.taeon_phalanx_head = "Sworn Crown"
+gear.taeon_phalanx_legs = "Sworn Brais"
+
+-- Hoxne Earring: All stats scale with Mastery Rank (rank 4 = +0, 5 = +5, 6 = +10, 7 = +15, 8 = +20, 10 = +30).
+-- Set mastery_rank in <Char>-Items.lua. Returns Hoxne Earring at rank 7+, otherwise the job's fallback earring.
+function hoxne_earring(fallback)
+	if (mastery_rank or 0) >= 7 then
+		return "Hoxne Earring"
+	end
+	return fallback
+end
 
 data.spells.geo_buffs = S{'Regen','Refresh','Haste','STR','DEX','VIT','AGI','INT','MND','CHR','Str','Dex','Vit','Agi','Int','Mnd','Chr','Fury','Barrier','Acumen','Fend','Precision','Voidance','Focus','Attunement'}
 data.spells.reraise = S{'Reraise II','Reraise III','Reraise'}
@@ -435,5 +449,166 @@ function default_zone_change(new_id,old_id)
 	if state.DisplayMode.value then update_job_states()	end
 end
 
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla (ammo). Enchantment: "Double Attack"+100% for 30 min; costs 1,000 gil per DA proc.
+-- The effect ends if the ammo is unequipped or you zone, so the mode locks ammo (and empties range).
+-- Toggle: //gs c toggle HoxneAmpulla
+-- While the effect is up:
+--   engaged sets use a .Hoxne subset when one exists (e.g. sets.engaged.DT.Hoxne, sets.engaged.Hoxne)
+--   WS sets use a .Hoxne subset when one exists (e.g. sets.precast.WS['Savage Blade'].Hoxne, or .Acc.Hoxne)
+-- There is no buff for it, so activation is read from the item-use action packet and timed (30 min).
+--------------------------------------------------------------------------------------------------
+state.HoxneAmpulla = M(false, 'Hoxne Ampulla')
+hoxne_ampulla = {id = 22310, name = 'Hoxne Ampulla', duration = 1800, active_until = 0, refresh = false}
+
+-- The lock needs a slot in Sel's disable priority list: above Doom/UseItem/Weapons, below Showset/User.
+if disable_priority and not disable_priority:contains('Hoxne') then
+	for i, priority in ipairs(disable_priority) do
+		if priority == 'Showset' then
+			table.insert(disable_priority, i, 'Hoxne')
+			break
+		end
+	end
+end
+
+function hoxne_ampulla_active()
+	return state.HoxneAmpulla.value and hoxne_ampulla.active_until > os.time()
+		and player.equipment.ammo == hoxne_ampulla.name
+end
+
+function hoxne_ampulla_start()
+	hoxne_ampulla.active_until = os.time() + hoxne_ampulla.duration
+	hoxne_ampulla.refresh = true
+end
+
+function hoxne_ampulla_stop()
+	if hoxne_ampulla.active_until > 0 then
+		hoxne_ampulla.active_until = 0
+		hoxne_ampulla.refresh = true
+	end
+end
+
+function user_state_change(stateField, newValue, oldValue)
+	if stateField ~= 'Hoxne Ampulla' then return end
+	if newValue then
+		if player.main_job == 'BRD' then
+			add_to_chat(123, 'Hoxne Ampulla: not used on BRD (it would remove the instrument). Mode left off.')
+			state.HoxneAmpulla:reset()
+			return
+		elseif player.main_job == 'COR' or player.main_job == 'RNG' then
+			add_to_chat(167, 'Hoxne Ampulla: '..player.main_job..' range slot is locked empty, so no ranged attacks or ranged WS until you turn this off.')
+		end
+		internal_disable_set({ammo=hoxne_ampulla.name, range=empty}, 'Hoxne')
+	else
+		internal_enable_set('Hoxne')
+		hoxne_ampulla_stop()
+	end
+	hoxne_ampulla_label()
+	send_command('gs c update')
+end
+
+-- Engaged subsets: put 'Hoxne' first so sets.engaged.X.Hoxne.AM falls back to sets.engaged.X.Hoxne.
+hoxne_base_update_melee_groups = hoxne_base_update_melee_groups or update_melee_groups
+function update_melee_groups()
+	hoxne_base_update_melee_groups()
+	if hoxne_ampulla_active() then
+		local groups = {}
+		for _, group in ipairs(classes.CustomMeleeGroups) do groups[#groups+1] = group end
+		classes.CustomMeleeGroups:clear()
+		classes.CustomMeleeGroups:append('Hoxne')
+		for _, group in ipairs(groups) do classes.CustomMeleeGroups:append(group) end
+	end
+end
+
+-- WS subsets: runs after the WS set is chosen and before job/default post-precast (obi, TH, Capacity).
+-- Follows Sel's breadcrumbs to the exact set it picked and uses that set's .Hoxne; if the job equipped
+-- its own WS set (no breadcrumbs), falls back to sets.precast.WS[ws][mode].Hoxne or [ws].Hoxne.
+function user_post_precast(spell, spellMap, eventArgs)
+	if spell.type ~= 'WeaponSkill' or not hoxne_ampulla_active() then return end
+	local hoxneSet
+	local crumbs = mote_vars and mote_vars.set_breadcrumbs
+	if crumbs and crumbs[1] == 'sets' then
+		local node = sets
+		for i, key in ipairs(crumbs) do
+			if i > 1 then node = node and node[key] end
+		end
+		hoxneSet = node and node.Hoxne
+	end
+	if not hoxneSet then
+		local wsSet = sets.precast.WS[spell.english] or sets.precast.WS
+		local mode = state.WeaponskillMode.value
+		hoxneSet = (wsSet[mode] and wsSet[mode].Hoxne) or wsSet.Hoxne
+	end
+	if hoxneSet then equip(hoxneSet) end
+end
+
+-- Effect start: item-use packet (also catches use from the inventory menu), plus aftercast as a backup.
+windower.raw_register_event('action', function(act)
+	if act.category == 5 and player and act.actor_id == player.id and act.param == hoxne_ampulla.id then
+		hoxne_ampulla_start()
+	end
+end)
+
+function user_post_aftercast(spell, spellMap, eventArgs)
+	if spell.english == hoxne_ampulla.name and not spell.interrupted then
+		hoxne_ampulla_start()
+	end
+end
+
+function user_zone_change(new_id, old_id)
+	hoxne_ampulla_stop()
+end
+
+-- Keeps the effect up while engaged out of town; same approach Sel uses for capacity rings.
+function user_tick()
+	if not state.HoxneAmpulla.value then return false end
+
+	if hoxne_ampulla.active_until > 0 and (os.time() >= hoxne_ampulla.active_until or player.equipment.ammo ~= hoxne_ampulla.name) then
+		hoxne_ampulla_stop()
+	end
+
+	if hoxne_ampulla.refresh then
+		hoxne_ampulla.refresh = false
+		update_melee_groups()
+		hoxne_ampulla_label()
+		if state.DisplayMode.value then update_job_states() end
+		send_command('gs c update')
+		add_tick_delay(1)
+		return true
+	end
+
+	if hoxne_ampulla.active_until > 0 or player.status ~= 'Engaged' or data.areas.cities:contains(world.area) then
+		return false
+	end
+
+	if player.equipment.ammo == hoxne_ampulla.name then
+		local item = get_usable_item(hoxne_ampulla.name)
+		if item and item.usable then
+			windower.chat.input('/item "'..hoxne_ampulla.name..'" <me>')
+			add_tick_delay(3)
+			return true
+		end
+	end
+	return false
+end
+
 -- New Display functions, needs to come after globals for user settings.
 include('Sel-Display.lua')
+
+-- Hoxne Ampulla on the display bar (every job): "Hoxne" while the mode is on, "Hoxne: Active" while the effect is up.
+function hoxne_ampulla_label()
+	display.labels = display.labels or {}
+	display.labels.HoxneAmpulla = hoxne_ampulla.active_until > os.time() and 'Hoxne: Active' or 'Hoxne'
+end
+
+-- Runs after job_setup/user_setup, i.e. after each job's init_job_states() has built the display list.
+-- (Sel-Include loads Sel-Display again after this file, so init_job_states itself can't be wrapped here.)
+function extra_user_setup()
+	if type(stateBool) ~= 'table' then return end
+	for _, name in ipairs(stateBool) do
+		if name == 'HoxneAmpulla' then return end
+	end
+	table.insert(stateBool, 'HoxneAmpulla')
+	hoxne_ampulla_label()
+	if state.DisplayMode.value then update_job_states() end
+end

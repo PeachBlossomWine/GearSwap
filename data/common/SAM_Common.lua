@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 autows_list = {['Masamune']='Tachi: Fudo',['Dojikiri']='Tachi: Jinpu',['Kusanagi']='Tachi: Mumei'}
 
 if item_available("Kasuga Earring +2") then
@@ -20,46 +23,6 @@ else
 	gear.idle_body = "Nyame Mail"
 end
 
-if item_available("Kasuga Kabuto +3") then
-	gear.jse_empy_head = "Kasuga Kabuto +3"
-elseif item_available("Kasuga Kabuto +2") then
-	gear.jse_empy_head = "Kasuga Kabuto +2"
-else
-	gear.jse_empy_head = "Kasuga Kabuto +1"
-end
-
-if item_available("Kasuga Domaru +3") then
-	gear.jse_empy_body = "Kasuga Domaru +3"
-elseif item_available("Kasuga Domaru +2") then
-	gear.jse_empy_body = "Kasuga Domaru +2"
-else
-	gear.jse_empy_body = "Kasuga Domaru +1"
-end
-
-if item_available("Kasuga Haidate +3") then
-	gear.jse_empy_legs = "Kasuga Haidate +3"
-elseif item_available("Kasuga Haidate +2") then
-	gear.jse_empy_legs = "Kasuga Haidate +2"
-else
-	gear.jse_empy_legs = "Kasuga Haidate +1"
-end
-
-if item_available("Kasuga Kote +3") then
-	gear.jse_empy_hands = "Kasuga Kote +3"
-elseif item_available("Kasuga Kote +2") then
-	gear.jse_empy_hands = "Kasuga Kote +2"
-else
-	gear.jse_empy_hands = "Kasuga Kote +1"
-end
-
-if item_available("Kasuga Sune-Ate +3") then
-	gear.jse_empy_feet = "Kasuga Sune-Ate +3"
-elseif item_available("Kasuga Sune-Ate +2") then
-	gear.jse_empy_feet = "Kasuga Sune-Ate +2"
-else
-	gear.jse_empy_feet = "Kasuga Sune-Ate +1"
-end
-
 -- Weapons sets
 sets.weapons.Kusanagi = {main="Kusanagi",sub="Utu Grip"}
 sets.weapons.Masamune = {main="Masamune",sub="Utu Grip"}
@@ -69,11 +32,11 @@ sets.weapons.Norifusa = {main="Norifusa +1",sub="Utu Grip"}
 sets.weapons.Yoichinoyumi = {main="Kustawi +1",sub=empty, range="Yoichinoyumi", ammo="Yoichi's Arrow"}
 
 -- Precast Sets
-sets.precast.JA.Meditate = {head="Wakido Kabuto +4", hands="Sakonji Kote +3", back=gear.da_jse_back}
+sets.precast.JA.Meditate = {head="Wakido Kabuto +4", hands="Sakonji Kote +4", back=gear.da_jse_back}
 sets.precast.JA['Warding Circle'] = {head="Wakido Kabuto +4"}
-sets.precast.JA['Blade Bash'] = {hands="Sakonji Kote +3"}
-sets.precast.JA['Sekkanoki'] = {hands=gear.jse_empy_hands}
-sets.precast.JA['Sengikori'] = {feet=gear.jse_empy_feet}
+sets.precast.JA['Blade Bash'] = {hands="Sakonji Kote +4"}
+sets.precast.JA['Sekkanoki'] = {hands="Kasuga Kote +3"}
+sets.precast.JA['Sengikori'] = {feet="Kasuga Sune-Ate +3"}
 
 -- Fast cast sets for spells
 sets.precast.FC = {
@@ -84,7 +47,7 @@ sets.precast.FC = {
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Baetyl Pendant",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
@@ -98,9 +61,9 @@ sets.precast.RA = {}
 sets.precast.Jump = {
 	ammo="Coiste Bodhar",
 	head="Mpaca's Cap",														
-	body=gear.jse_empy_body,																
+	body="Kasuga Domaru +3",																
 	hands="Nyame Gauntlets",
-	legs=gear.jse_empy_legs,															
+	legs="Kasuga Haidate +3",															
 	feet="Nyame Sollerets",
 	neck="Sam. Nodowa +2",
 	waist="Sailfi Belt +1",
@@ -118,9 +81,9 @@ sets.precast.WS = {
 	ammo="Knobkierrie",																		-- 6
 	head="Mpaca's Cap",														
 	body="Nyame Mail",																		-- 10
-	hands=gear.jse_empy_hands,
+	hands="Kasuga Kote +3",
 	legs="Nyame Flanchard",																	-- 10
-	feet=gear.jse_empy_feet,
+	feet="Kasuga Sune-Ate +3",
 	neck="Sam. Nodowa +2",
 	waist="Sailfi Belt +1",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -145,9 +108,9 @@ sets.precast.WS['Tachi: Shoha'] = {
 	ammo="Knobkierrie",
 	head="Mpaca's Cap",
 	body="Nyame Mail",																
-	hands=gear.jse_empy_hands,
+	hands="Kasuga Kote +3",
 	legs="Nyame Flanchard",																
-	feet=gear.jse_empy_feet,
+	feet="Kasuga Sune-Ate +3",
 	neck="Sam. Nodowa +2",
 	waist="Fotia Belt",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -169,9 +132,9 @@ sets.precast.WS['Tachi: Jinpu'] = {
 	ammo="Knobkierrie",																		
 	head="Nyame Helm",
 	body="Nyame Mail",																
-	hands=gear.jse_empy_hands,
+	hands="Kasuga Kote +3",
 	legs="Nyame Flanchard",																
-	feet=gear.jse_empy_feet,
+	feet="Kasuga Sune-Ate +3",
 	neck="Sam. Nodowa +2",
 	waist="Fotia Belt",
 	left_ear="Friomisi Earring",
@@ -190,9 +153,9 @@ sets.precast.WS['Tachi: Kagero'] = {
 	ammo="Knobkierrie",																		
 	head="Nyame Helm",
 	body="Nyame Mail",																
-	hands=gear.jse_empy_hands,
+	hands="Kasuga Kote +3",
 	legs="Nyame Flanchard",																
-	feet=gear.jse_empy_feet,
+	feet="Kasuga Sune-Ate +3",
 	neck="Sam. Nodowa +2",
 	waist="Fotia Belt",
 	left_ear="Friomisi Earring",
@@ -220,11 +183,11 @@ sets.precast.WS['Tachi: Koki'].KI.SubtleBlow = set_combine(sets.precast.WS['Tach
 
 sets.precast.WS['Tachi: Ageha'] = {
 	ammo="Pemphredo Tathlum",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head="Kasuga Kabuto +3",
+	body="Kasuga Domaru +3",
+	hands="Kasuga Kote +3",
+	legs="Kasuga Haidate +3",
+	feet="Kasuga Sune-Ate +3",
 	neck="Null Loop",
 	waist="Null Belt",
 	left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -286,34 +249,34 @@ sets.Kiting = {feet="Danzo Sune-ate"}
 sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 
 sets.idle = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Wakido Kabuto +4",
 	body=gear.idle_body,
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Sanctity Necklace",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
-	right_ring=gear.tp_ring,
+	right_ring="Chirich Ring +1",
 	back=gear.da_jse_back,
 }
 
 sets.idle.Town = {
 	ammo="Coiste Bodhar",
 	head="Nyame Helm",
-	body=gear.jse_empy_body,
+	body="Kasuga Domaru +3",
 	hands="Nyame Gauntlets",
-	legs=gear.jse_empy_legs,
+	legs="Kasuga Haidate +3",
 	feet="Nyame Sollerets",
 	neck="Sam. Nodowa +2",
 	waist="Sailfi Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Niqmaddu Ring",
-	right_ring=gear.tp_ring,
+	right_ring="Chirich Ring +1",
 	back=gear.da_jse_back,
 }
 	
@@ -324,19 +287,19 @@ sets.NightIdle = {}
 
 -- Defense sets
 sets.defense.PDT = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
 	body="Adamantite Armor",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Loricate Torque +1",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Etiolation Earring",
 	right_ear="Odnowa Earring +1",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -345,17 +308,17 @@ sets.defense.MEVA = sets.defense.PDT
 -- Engaged sets
 sets.engaged = {
 	ammo="Coiste Bodhar",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
+	head="Kasuga Kabuto +3",
+	body="Kasuga Domaru +3",
 	hands="Mpaca's Gloves",
-	legs=gear.jse_empy_legs,
+	legs="Kasuga Haidate +3",
 	feet="Mpaca's Boots",
 	neck="Sam. Nodowa +2",
     waist="Ioskeha Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Niqmaddu Ring",
-	right_ring=gear.tp_ring,
+	right_ring="Chirich Ring +1",
 	back=gear.da_jse_back,
 }
 
@@ -363,17 +326,17 @@ sets.engaged = {
 -- 501 MEVA
 sets.engaged.DT = {
 	Ammo="Coiste Bodhar",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
+	head="Kasuga Kabuto +3",
+	body="Kasuga Domaru +3",
 	hands="Nyame Gauntlets",
-	legs=gear.jse_empy_legs,
+	legs="Kasuga Haidate +3",
 	feet="Nyame Sollerets",
 	neck="Sam. Nodowa +2",
 	waist="Ioskeha Belt +1",
 	left_ear="Telos Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Niqmaddu Ring",
-	right_ring=gear.tp_ring,
+	right_ring="Chirich Ring +1",
 	back=gear.da_jse_back,
 }
 
@@ -400,8 +363,8 @@ sets.buff.Doom = set_combine(sets.buff.Doom, {})
 sets.buff.Hasso = {}
 sets.buff.LastResort = {hands="Mpaca's Gloves"}
 sets.buff['Third Eye'] = {}
-sets.buff.Sekkanoki = {hands=gear.jse_empy_hands}
-sets.buff.Sengikori = {feet=gear.jse_empy_feet}
+sets.buff.Sekkanoki = {hands="Kasuga Kote +3"}
+sets.buff.Sengikori = {feet="Kasuga Sune-Ate +3"}
 sets.buff['Meikyo Shisui'] = {}
 
 sets.buff.Sleep = {neck="Vim Torque +1"}
@@ -418,3 +381,59 @@ sets.Skillchain = {}
 sets.buff.Seigan = {}
 sets.precast.Waltz = {head="Flam. Zucchetto +2",neck="Unmoving Collar +1",ear1="Handler's Earring +1",ring1="Asklepian Ring",back="Moonlight Cape",waist="Chaac Belt"}  -- Sel uses: ear2="Handler's Earring", body="Tartarus Platemail", hands="Flam. Manopolas +2", ring2="Valseur's Ring", legs="Wakido Haidate +3", feet="Sak. Sune-Ate +1"
 sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Hasty Pinion +1",head="Flam. Zucchetto +2",ear2="Telos Earring"})  -- Sel uses: neck="Moonbeam Nodowa", ear1="Mache Earring +1", body="Tartarus Platemail", hands="Flam. Manopolas +2", ring1="Ramuh Ring +1", ring2="Ramuh Ring +1", back=gear.stp_jse_back, waist="Olseni Belt", legs="Wakido Haidate +3", feet="Flam. Gambieras +2"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.SubtleBlow.Hoxne = set_combine(sets.engaged.SubtleBlow, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Enmity.Hoxne = set_combine(sets.precast.WS.Enmity, {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})
+sets.precast.WS.KI.Hoxne = set_combine(sets.precast.WS.KI, {})
+sets.precast.WS["Tachi: Fudo"].Hoxne = set_combine(sets.precast.WS["Tachi: Fudo"], {})
+sets.precast.WS["Tachi: Shoha"].Hoxne = set_combine(sets.precast.WS["Tachi: Shoha"], {})
+sets.precast.WS["Tachi: Rana"].Hoxne = set_combine(sets.precast.WS["Tachi: Rana"], {})
+sets.precast.WS["Tachi: Kasha"].Hoxne = set_combine(sets.precast.WS["Tachi: Kasha"], {})
+sets.precast.WS["Tachi: Jinpu"].Hoxne = set_combine(sets.precast.WS["Tachi: Jinpu"], {})
+sets.precast.WS["Tachi: Kagero"].Hoxne = set_combine(sets.precast.WS["Tachi: Kagero"], {})
+sets.precast.WS["Tachi: Goten"].Hoxne = set_combine(sets.precast.WS["Tachi: Goten"], {})
+sets.precast.WS["Tachi: Koki"].Hoxne = set_combine(sets.precast.WS["Tachi: Koki"], {})
+sets.precast.WS["Tachi: Ageha"].Hoxne = set_combine(sets.precast.WS["Tachi: Ageha"], {})
+sets.precast.WS["Tachi: Hobaku"].Hoxne = set_combine(sets.precast.WS["Tachi: Hobaku"], {})
+sets.precast.WS["Impulse Drive"].Hoxne = set_combine(sets.precast.WS["Impulse Drive"], {})
+sets.precast.WS.Proc.Hoxne = set_combine(sets.precast.WS.Proc, {})
+sets.precast.WS.KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS.KI.SubtleBlow, {})
+sets.precast.WS["Tachi: Fudo"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Fudo"].Enmity, {})
+sets.precast.WS["Tachi: Fudo"].KI.Hoxne = set_combine(sets.precast.WS["Tachi: Fudo"].KI, {})
+sets.precast.WS["Tachi: Shoha"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Shoha"].Enmity, {})
+sets.precast.WS["Tachi: Rana"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Rana"].Enmity, {})
+sets.precast.WS["Tachi: Kasha"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Kasha"].Enmity, {})
+sets.precast.WS["Tachi: Jinpu"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Jinpu"].Enmity, {})
+sets.precast.WS["Tachi: Jinpu"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Jinpu"].SubtleBlow, {})
+sets.precast.WS["Tachi: Jinpu"].KI.Hoxne = set_combine(sets.precast.WS["Tachi: Jinpu"].KI, {})
+sets.precast.WS["Tachi: Kagero"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Kagero"].Enmity, {})
+sets.precast.WS["Tachi: Kagero"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Kagero"].SubtleBlow, {})
+sets.precast.WS["Tachi: Kagero"].KI.Hoxne = set_combine(sets.precast.WS["Tachi: Kagero"].KI, {})
+sets.precast.WS["Tachi: Goten"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Goten"].Enmity, {})
+sets.precast.WS["Tachi: Goten"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Goten"].SubtleBlow, {})
+sets.precast.WS["Tachi: Goten"].KI.Hoxne = set_combine(sets.precast.WS["Tachi: Goten"].KI, {})
+sets.precast.WS["Tachi: Koki"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Koki"].Enmity, {})
+sets.precast.WS["Tachi: Koki"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Koki"].SubtleBlow, {})
+sets.precast.WS["Tachi: Koki"].KI.Hoxne = set_combine(sets.precast.WS["Tachi: Koki"].KI, {})
+sets.precast.WS["Tachi: Ageha"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Ageha"].Enmity, {})
+sets.precast.WS["Tachi: Hobaku"].Enmity.Hoxne = set_combine(sets.precast.WS["Tachi: Hobaku"].Enmity, {})
+sets.precast.WS["Impulse Drive"].Enmity.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].Enmity, {})
+sets.precast.WS["Impulse Drive"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].SubtleBlow, {})
+sets.precast.WS["Impulse Drive"].KI.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].KI, {})
+sets.precast.WS["Tachi: Fudo"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Fudo"].KI.SubtleBlow, {})
+sets.precast.WS["Tachi: Jinpu"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Jinpu"].KI.SubtleBlow, {})
+sets.precast.WS["Tachi: Kagero"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Kagero"].KI.SubtleBlow, {})
+sets.precast.WS["Tachi: Goten"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Goten"].KI.SubtleBlow, {})
+sets.precast.WS["Tachi: Koki"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Tachi: Koki"].KI.SubtleBlow, {})
+sets.precast.WS["Impulse Drive"].KI.SubtleBlow.Hoxne = set_combine(sets.precast.WS["Impulse Drive"].KI.SubtleBlow, {})

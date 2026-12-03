@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 --------------------------------------
 -- Gear selection
 --------------------------------------
@@ -22,37 +25,6 @@ else
 end
 
 --Empy
-if item_available("Azimuth Hood +3") then
-	gear.jse_empy_head = "Azimuth Hood +3"
-elseif item_available("Azimuth Hood +2") then
-	gear.jse_empy_head = "Azimuth Hood +2"
-else
-	gear.jse_empy_head = "Azimuth Hood +1"
-end
-
-if item_available("Azimuth Coat +3") then
-	gear.jse_empy_body = "Azimuth Coat +3"
-elseif item_available("Azimuth Coat +2") then
-	gear.jse_empy_body = "Azimuth Coat +2"
-else
-	gear.jse_empy_body = "Azimuth Coat +1"
-end
-
-if item_available("Azimuth Tights +3") then
-	gear.jse_empy_legs = "Azimuth Tights +3"
-elseif item_available("Azimuth Tights +2") then
-	gear.jse_empy_legs = "Azimuth Tights +2"
-else
-	gear.jse_empy_legs = "Azimuth Tights +1"
-end
-
-if item_available("Azimuth Gaiters +3") then
-	gear.jse_empy_feet = "Azimuth Gaiters +3"
-elseif item_available("Azimuth Gaiters +2") then
-	gear.jse_empy_feet = "Azimuth Gaiters +2"
-else
-	gear.jse_empy_feet = "Azimuth Gaiters +1"
-end
 
 if item_available("Azimuth Earring +2") then
 	gear.empy_earring = "Azimuth Earring +2"
@@ -60,28 +32,16 @@ else
 	gear.empy_earring = "Azimuth Earring +1"
 end
 
-if item_available("Bagua Tunic +4") then
-	gear.jse_relic_body = "Bagua Tunic +4"
-elseif item_available("Bagua Tunic +3") then
-	gear.jse_relic_body = "Bagua Tunic +3"
-elseif item_available("Bagua Tunic +2") then
-	gear.jse_relic_body = "Bagua Tunic +2"
-elseif item_available("Bagua Tunic +1") then
-	gear.jse_relic_body = "Bagua Tunic +1"
-else
-	gear.jse_relic_body = "Bagua Tunic"
-end
-
 --------------------------------------
 -- Precast sets
 --------------------------------------
 
 -- Precast sets to enhance JAs
-sets.precast.JA.Bolster = {body=gear.jse_relic_body}
+sets.precast.JA.Bolster = {body="Bagua Tunic +4"}
 sets.precast.JA['Life Cycle'] = {body="Geomancy Tunic +4", back=gear.jse_pet_back}
 sets.precast.JA['Radial Arcana'] = {feet="Bagua Sandals +4"}
 sets.precast.JA['Mending Halation'] = {legs="Bagua Pants +4"}
-sets.precast.JA['Full Circle'] = {head=gear.jse_empy_head,hands="Bagua Mitaines +4"}
+sets.precast.JA['Full Circle'] = {head="Azimuth Hood +3",hands="Bagua Mitaines +4"}
 
 sets.weapons.Idris = {main="Idris",sub="Genmei Shield"}
 sets.weapons.LorgMor = {main="Lorg Mor",sub="Genmei Shield"}
@@ -118,12 +78,12 @@ sets.precast.FC = {
 
 sets.precast.FC.DT = set_combine(sets.precast.FC, {back="Solemnity Cape",left_ear={name="Odnowa Earring +1",priority=500},})
 
-sets.precast.FC.Geomancy = set_combine(sets.precast.FC, { neck=gear.geo_jse_neck })
+sets.precast.FC.Geomancy = set_combine(sets.precast.FC, { neck="Bagua Charm +2" })
 sets.precast.FC.Geomancy.Indi = sets.precast.FC.Geomancy		
 sets.precast.FC.Cure = set_combine(sets.precast.FC, {})
 sets.precast.FC.Curaga = sets.precast.FC.Cure
 
-sets.precast.FC.Geomancy.DT = set_combine(sets.precast.FC.DT, { neck=gear.geo_jse_neck })
+sets.precast.FC.Geomancy.DT = set_combine(sets.precast.FC.DT, { neck="Bagua Charm +2" })
 sets.precast.FC.Geomancy.Indi.DT = sets.precast.FC.Geomancy.DT
 sets.precast.FC.Cure.DT = set_combine(sets.precast.FC.DT, {})
 sets.precast.FC.Curaga.DT = sets.precast.FC.Cure.DT
@@ -201,11 +161,11 @@ sets.midcast.Geomancy = {
 	main="Idris",			
 	sub="Genmei Shield",
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-	head=gear.jse_empy_head,
+	head="Azimuth Hood +3",
 	body="Vedic Coat",																-- CMP 10
 	hands="Shrieker's Cuffs",														-- CMP 7
 	legs="Vanya Slops",																-- CMP 12
-	feet=gear.jse_empy_feet,
+	feet="Azimuth Gaiters +3",
 	neck="Loricate Torque +1",
 	waist="Shinjutsu-no-Obi +1",													-- CMP 15
 	left_ear="Magnetic Earring",													-- CMP 5
@@ -223,11 +183,11 @@ sets.midcast.Geomancy.Indi = {
 	main="Idris",
 	sub="Genmei Shield",
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-	head=gear.jse_empy_head,
+	head="Azimuth Hood +3",
 	body="Vedic Coat",
 	hands="Nyame Gauntlets",													
 	legs="Bagua Pants +4", 																-- 15s
-	feet=gear.jse_empy_feet,															-- 30s
+	feet="Azimuth Gaiters +3",															-- 30s
 	neck="Incanter's Torque",
 	waist="Shinjutsu-no-Obi +1",														
 	left_ear="Magnetic Earring",
@@ -265,7 +225,7 @@ sets.midcast.Cure.DT = set_combine(sets.midcast.Cure, {
 	body="Nyame Mail", 
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard", 
-	feet=gear.jse_empy_feet,
+	feet="Azimuth Gaiters +3",
 	left_ring="Murky Ring", 
 	back="Solemnity Cape",
 })
@@ -296,10 +256,10 @@ sets.MagicBurst = {
 	main="Bunzi's Rod",																				-- 10
 	sub="Ammurapi Shield",
 	head=gear.BurstHead,																			-- 7/	7II
-	body=gear.jse_empy_body,																		-- 		5II
+	body="Azimuth Coat +3",																		-- 		5II
 	hands="Agwu's Gages",																			-- 8/	5II
-	legs=gear.jse_empy_legs,																		-- 15
-	feet=gear.jse_empy_feet,
+	legs="Azimuth Tights +3",																		-- 15
+	feet="Azimuth Gaiters +3",
 	neck="Sanctity Necklace",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
@@ -316,9 +276,9 @@ sets.midcast['Elemental Magic'] = {
 	sub="Ammurapi Shield",
 	ammo="Ghastly Tathlum +1",
 	head="Agwu's Cap",
-	body=gear.jse_empy_body,
+	body="Azimuth Coat +3",
 	hands="Agwu's Gages",
-	legs=gear.jse_empy_legs,
+	legs="Azimuth Tights +3",
 	feet="Agwu's Pigaches",
 	neck="Sibyl Scarf",
 	waist="Acuity Belt +1",
@@ -332,7 +292,7 @@ sets.midcast['Elemental Magic'] = {
 sets.midcast['Elemental Magic'].Proc = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Befouled Crown",
 	body="Shango Robe",
 	hands="Shrieker's Cuffs",
@@ -343,7 +303,7 @@ sets.midcast['Elemental Magic'].Proc = {
 	left_ear="Regal Earring",
 	right_ear="Malignance Earring",
 	left_ring="Metamor. Ring +1",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_mab_back,
 }
 
@@ -359,8 +319,8 @@ sets.midcast['Dark Magic'] = {
 	head="Pixie Hairpin +1",
 	body="Geomancy Tunic +4",
 	hands="Geomancy Mitaines +4",
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	legs="Azimuth Tights +3",
+	feet="Azimuth Gaiters +3",
 	neck="Erra Pendant",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
@@ -379,7 +339,7 @@ sets.midcast.Drain = {
 	head="Bagua Galero +4",			-- 35
 	body="Geomancy Tunic +4",		-- Dark
 	hands="Agwu's Gages",
-	legs=gear.jse_empy_legs,		-- Dark
+	legs="Azimuth Tights +3",		-- Dark
 	feet="Agwu's Pigaches",			-- 15 R30
 	neck="Null Loop",
 	waist="Null Belt",
@@ -396,16 +356,16 @@ sets.midcast.Aspir.DT = sets.midcast.Drain.DT
 
 sets.midcast['Absorb-TP'] = set_combine(sets.midcast['Dark Magic'], {
 	range="Dunna",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
+	head="Azimuth Hood +3",
+	body="Azimuth Coat +3",
 	hands="Agwu's Gages",
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	legs="Azimuth Tights +3",
+	feet="Azimuth Gaiters +3",
 	neck="Null Loop",
 	waist="Null Belt",
 	left_ear="Crep. Earring",
 	right_ear=gear.empy_earring,
-	left_ring=gear.stikini_ring,
+	left_ring="Stikini Ring +1",
 	right_ring="Metamorph Ring +1",
 	back="Null Shawl",
 })
@@ -414,12 +374,12 @@ sets.midcast['Enfeebling Magic'] = {
 	main="Daybreak",
 	sub="Ammurapi Shield",
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
+	head="Azimuth Hood +3",
+	body="Azimuth Coat +3",
 	hands="Geomancy Mitaines +4",
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
-	neck=gear.geo_jse_neck,
+	legs="Azimuth Tights +3",
+	feet="Azimuth Gaiters +3",
+	neck="Bagua Charm +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
@@ -429,7 +389,7 @@ sets.midcast['Enfeebling Magic'] = {
 }
 
 sets.midcast['Enfeebling Magic'].DT = set_combine(sets.midcast['Enfeebling Magic'], {})
-sets.midcast['Enfeebling Magic'].Resistant = set_combine(sets.midcast['Enfeebling Magic'], {left_ring=gear.stikini_ring})
+sets.midcast['Enfeebling Magic'].Resistant = set_combine(sets.midcast['Enfeebling Magic'], {left_ring="Stikini Ring +1"})
 	
 sets.midcast.ElementalEnfeeble = set_combine(sets.midcast['Enfeebling Magic'], {main="Bunzi's Rod", waist="Sacro Cord",})
 sets.midcast.ElementalEnfeeble.Resistant = set_combine(sets.midcast['Enfeebling Magic'].Resistant, {main="Bunzi's Rod", waist="Sacro Cord",})
@@ -453,12 +413,12 @@ sets.midcast['Dispelga'].DT = {
 	main="Daybreak",			
 	sub="Ammurapi Shield",
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-	head=gear.jse_empy_head,
+	head="Azimuth Hood +3",
 	body="Vedic Coat",																-- CMP 10
 	hands="Shrieker's Cuffs",														-- CMP 7
 	legs="Vanya Slops",																-- CMP 12
-	feet=gear.jse_empy_feet,
-	neck=gear.geo_jse_neck,
+	feet="Azimuth Gaiters +3",
+	neck="Bagua Charm +2",
 	waist="Shinjutsu-no-Obi +1",													-- CMP 15
 	left_ear="Magnetic Earring",													-- CMP 5
 	right_ear="Calamitous Earring",													-- CMP 4
@@ -565,7 +525,7 @@ sets.idle = {
 	sub="Genmei Shield",																-- 10%
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 	head="Null Masque",
-	body=gear.jse_empy_body,
+	body="Azimuth Coat +3",
 	hands="Bagua Mitaines +4",
 	legs="Assid. Pants +1",
 	feet="Geomancy Sandals +4",
@@ -574,7 +534,7 @@ sets.idle = {
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",															-- 10%
-	right_ring=gear.stikini_ring,													
+	right_ring="Stikini Ring +1",													
 	back=gear.jse_pet_back,
 }
 	
@@ -583,7 +543,7 @@ sets.idle.DT = {
 	sub="Genmei Shield",																-- 10
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},	
 	head="Null Masque",
-	body=gear.jse_empy_body,
+	body="Azimuth Coat +3",
 	hands="Bagua Mitaines +4",															
 	legs="Agwu's Slops",																-- 9
 	feet="Geomancy Sandals +4",
@@ -592,7 +552,7 @@ sets.idle.DT = {
 	left_ear={name="Odnowa Earring +1",priority=500},									-- 3
 	right_ear={name="Etiolation Earring",priority=500},														
 	left_ring="Murky Ring",															-- 10
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_pet_back,																
 }
 
@@ -611,17 +571,17 @@ sets.idle.Pet = {																										--Regen / Pet DT
 	main="Idris",																										-- 0 / 25
 	sub="Genmei Shield",
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},											-- 0 / 5
-	head=gear.jse_empy_head,																							-- 5
-	body=gear.jse_empy_body,
+	head="Azimuth Hood +3",																							-- 5
+	body="Azimuth Coat +3",
 	hands="Geomancy Mitaines +4",																						-- 0 / 13
 	legs="Agwu's Slops",																								-- 3
 	feet="Bagua Sandals +4",																							-- 5
-	neck=gear.geo_jse_neck,
+	neck="Bagua Charm +2",
 	waist="Isa Belt",																									-- 1 / 3
 	left_ear="Odnowa Earring +1",																						
 	right_ear="Etiolation Earring",																						
 	left_ring="Murky Ring",															-- 10%
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_pet_back,																								-- 15 / 0
 }
 
@@ -630,17 +590,17 @@ sets.idle.DT.Pet = {
 	main="Idris",
 	sub="Genmei Shield",																-- 10
 	range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},	
-	head=gear.jse_empy_head,															-- 12							-- 5
-	body=gear.jse_empy_body,
+	head="Azimuth Hood +3",															-- 12							-- 5
+	body="Azimuth Coat +3",
 	hands="Geomancy Mitaines +4",														-- 3							-- 0 / 13
 	legs="Agwu's Slops",																-- 9/7		
 	feet="Bagua Sandals +4",																							-- 5
-	neck=gear.geo_jse_neck,
+	neck="Bagua Charm +2",
 	waist="Isa Belt",																									-- 1 / 0
 	left_ear={name="Odnowa Earring +1",priority=500},									-- 3
 	right_ear="Genmei Earring",
 	left_ring="Murky Ring",															-- 10
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_pet_back,																								-- 15 / 0
 }
 
@@ -675,7 +635,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -743,3 +703,16 @@ sets.ResistantMagicBurst = set_combine(sets.MagicBurst, {sub="Enki Strap",head="
 sets.TPEat = {neck="Chrys. Torque"}
 sets.latent_refresh_grip = {sub="Oneiros Grip"}
 sets.engaged.DW = set_combine(sets.engaged, {ammo="Hasty Pinion +1",head="Befouled Crown",hands="Regal Cuffs",back="Moonlight Cape",waist="Witful Belt",legs="Assid. Pants +1"})  -- Sel uses: neck="Asperity Necklace", ear1="Dudgeon Earring", ear2="Heartseeker Earring", body="Jhakri Robe +2", ring1="Ramuh Ring +1", ring2="Ramuh Ring +1", feet="Battlecast Gaiters"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS["Flash Nova"].Hoxne = set_combine(sets.precast.WS["Flash Nova"], {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})

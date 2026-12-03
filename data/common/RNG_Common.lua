@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 --autows_list = {['Gastraphetes']='Trueflight',['Armageddon']='Wildfire',['Fomalhaut']='Last Stand',['Annihilator']='Last Stand',['Yoichinoyumi']='Namas Arrow',['FailNot']='Apex Arrow',['Naegling']='Savage Blade',['DualGastra']='Trueflight',['DualArma']='Wildfire',['DualFoma']='Last Stand',['DualAnni']='Last Stand',['DualYoichi']='Namas Arrow',['DualFailNot']='Apex Arrow',['DualSavage']='Savage Blade',}
 
 if item_available("Amini Earring +2") then
@@ -8,24 +11,6 @@ elseif item_available("Amini Earring") then
 	gear.empy_earring = "Amini Earring"
 else
 	gear.empy_earring = "Telos Earring"
-end
-
-if item_available("Amini Caban +3") then
-	gear.jse_empy_body = "Amini Caban +3"
-else
-	gear.jse_empy_body = "Amini Caban +2"
-end
-
-if item_available("Amini Glove. +3") then
-	gear.jse_empy_hands = "Amini Glove. +3"
-else
-	gear.jse_empy_hands = "Amini Glove. +2"
-end
-
-if item_available("Amini Bragues +3") then
-	gear.jse_empy_legs = "Amini Bragues +3"
-else
-	gear.jse_empy_legs = "Amini Bragues +2"
 end
 
 -- Weapons sets
@@ -59,10 +44,10 @@ sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 sets.precast.JA['Bounty Shot'] = set_combine(sets.TreasureHunter, {})	--{hands="Amini Glove. +1"}
 sets.precast.JA['Camouflage'] = {}	--{body="Orion Jerkin +1"}
 sets.precast.JA['Scavenge'] = {}	--{feet="Orion Socks +1"}
-sets.precast.JA['Shadowbind'] = {hands="Orion Bracers +3"}
-sets.precast.JA['Sharpshot'] = {legs="Orion Braccae +3"}
-sets.precast.JA['Double Shot'] = {body="Arc. Jerkin +3", back=gear.jse_midshot_back}
-sets.precast.JA['Velocity Shot'] = {body=gear.jse_empy_body}
+sets.precast.JA['Shadowbind'] = {hands="Orion Bracers +4"}
+sets.precast.JA['Sharpshot'] = {legs="Orion Braccae +4"}
+sets.precast.JA['Double Shot'] = {body="Arc. Jerkin +4", back=gear.jse_midshot_back}
+sets.precast.JA['Velocity Shot'] = {body="Amini Caban +3"}
 
 -- Fast cast sets for spells
 sets.precast.FC = {
@@ -96,9 +81,9 @@ sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {body="Passion Jacket"})
 -- 60% + 10% = 70%
 sets.precast.RA = {
 	head={ name="Taeon Chapeau", augments={'"Snapshot"+5','"Snapshot"+5',}},							-- 10
-	body=gear.jse_empy_body,
+	body="Amini Caban +3",
 	hands={ name="Carmine Fin. Ga. +1", augments={'Rng.Atk.+20','"Mag.Atk.Bns."+12','"Store TP"+6',}},	-- 8
-	legs="Orion Braccae +3",																			-- 15
+	legs="Orion Braccae +4",																			-- 15
 	feet="Meg. Jam. +2",																				-- 10
 	neck="Scout's Gorget +2",																			-- 4
 	waist="Yemaya Belt",
@@ -112,15 +97,15 @@ sets.precast.RA = {
 -- Flurry = 15%
 -- 45 Snapshot + 15 -> 60
 sets.precast.RA.Flurry = set_combine(sets.precast.RA, {
-	head="Orion Beret +3",					-- "Rapid Shot"+18
+	head="Orion Beret +4",					-- "Rapid Shot"+18
 	legs="Adhemar Kecks +1",				-- "Snapshot"+10, "Rapid Shot"+13
 })
 
 -- Flurry II = 30%
 sets.precast.RA.Flurry2 = set_combine(sets.precast.RA, {
-	head="Orion Beret +3",				-- "Rapid Shot"+18
+	head="Orion Beret +4",				-- "Rapid Shot"+18
 	legs="Adhemar Kecks +1",			-- "Snapshot"+10, "Rapid Shot"+13
-	feet="Arcadian Socks +3"  			-- "Rapid Shot"+10
+	feet="Arc. Socks +4"  			-- "Rapid Shot"+10
 })
 
 -- Weaponskill sets
@@ -145,7 +130,7 @@ sets.precast.WS = {
 
 sets.precast.WS['Last Stand'] = {
 	head="Nyame Helm",
-	body=gear.jse_empy_body,
+	body="Amini Caban +3",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",						
 	feet="Nyame Sollerets",
@@ -160,7 +145,7 @@ sets.precast.WS['Last Stand'] = {
 
 sets.precast.WS['Coronach'] = {
 	head="Nyame Helm",
-	body=gear.jse_empy_body,
+	body="Amini Caban +3",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",						
 	feet="Nyame Sollerets",
@@ -193,8 +178,8 @@ sets.precast.WS['Trueflight'] = set_combine(sets.precast.WS['Wildfire'], {left_r
 
 sets.precast.WS['Jishnu\'s Radiance'] = {
 	head="Nyame Helm",
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
+	body="Amini Caban +3",
+	hands="Amini Glove. +3",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Fotia Gorget",
@@ -269,10 +254,10 @@ sets.midcast.FastRecast = sets.precast.FC
 	
 -- Ranged sets
 sets.midcast.RA = {
-	head={ name="Arcadian Beret +3", augments={'Enhances "Recycle" effect',}},
+	head={ name="Arcadian Beret +4", augments={'Enhances "Recycle" effect',}},
 	body="Ikenga's Vest",
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
+	hands="Amini Glove. +3",
+	legs="Amini Bragues +3",
 	feet="Ikenga's Clogs",
 	neck="Scout's Gorget +2",
 	waist="Yemaya Belt",
@@ -286,8 +271,8 @@ sets.midcast.RA = {
 sets.midcast.RA.AM = {
 	head="Meghanada Visor +2",
 	body="Nisroch Jerkin",
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
+	hands="Amini Glove. +3",
+	legs="Amini Bragues +3",
 	feet="Osh. Leggings +1",
 	neck="Scout's Gorget +2",
 	waist="K. Kachina Belt +1",
@@ -300,8 +285,8 @@ sets.midcast.RA.AM = {
 
 --These sets will overlay based on accuracy level, regardless of other options.
 sets.buff.Camouflage = {}
-sets.buff['Double Shot'] = {head="Arcadian Beret +3", body="Arc. Jerkin +3", hands="Oshosi Gloves +1", legs="Osh. Trousers +1", feet="Osh. Leggings +1", back=gear.jse_midshot_back,}
-sets.buff.Barrage = {head="Ikenga's Hat", body="Ikenga's Vest",hands="Orion Bracers +3", legs="Ikenga's Trousers", feet="Ikenga's Clogs", waist="K. Kachina Belt +1", right_ear=gear.empy_earring}
+sets.buff['Double Shot'] = {head="Arcadian Beret +4", body="Arc. Jerkin +4", hands="Oshosi Gloves +1", legs="Osh. Trousers +1", feet="Osh. Leggings +1", back=gear.jse_midshot_back,}
+sets.buff.Barrage = {head="Ikenga's Hat", body="Ikenga's Vest",hands="Orion Bracers +4", legs="Ikenga's Trousers", feet="Ikenga's Clogs", waist="K. Kachina Belt +1", right_ear=gear.empy_earring}
 
 sets.Self_Healing = {waist="Gishdubar Sash"}
 sets.Cure_Received = {waist="Gishdubar Sash"}
@@ -358,7 +343,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -417,3 +402,27 @@ sets.buff.Doom = set_combine(sets.buff.Doom, {})
 sets.DayIdle = {}
 sets.NightIdle = {}
 sets.buff['Velocity Shot'] = {}
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+sets.engaged.DW.DT.Hoxne = set_combine(sets.engaged.DW.DT, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS["Last Stand"].Hoxne = set_combine(sets.precast.WS["Last Stand"], {})
+sets.precast.WS.Coronach.Hoxne = set_combine(sets.precast.WS.Coronach, {})
+sets.precast.WS.Wildfire.Hoxne = set_combine(sets.precast.WS.Wildfire, {})
+sets.precast.WS.Hotshot.Hoxne = set_combine(sets.precast.WS.Hotshot, {})
+sets.precast.WS.Trueflight.Hoxne = set_combine(sets.precast.WS.Trueflight, {})
+sets.precast.WS["Jishnu's Radiance"].Hoxne = set_combine(sets.precast.WS["Jishnu's Radiance"], {})
+sets.precast.WS["Namas Arrow"].Hoxne = set_combine(sets.precast.WS["Namas Arrow"], {})
+sets.precast.WS["Apex Arrow"].Hoxne = set_combine(sets.precast.WS["Apex Arrow"], {})
+sets.precast.WS["Flaming Arrow"].Hoxne = set_combine(sets.precast.WS["Flaming Arrow"], {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS["Aeolian Edge"].Hoxne = set_combine(sets.precast.WS["Aeolian Edge"], {})

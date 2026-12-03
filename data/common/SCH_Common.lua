@@ -1,55 +1,11 @@
-if item_available("Arbatel Gown +3") then
-	gear.sch_body_idle = "Arbatel Gown +3"
-elseif item_available("Arbatel Gown +2") then
-	gear.sch_body_idle = "Arbatel Gown +2"
-else
-	gear.sch_body_idle = "Agwu's Robe"
-end
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 
 if item_available("Crepuscular Cloak") then
 	gear.impact_body = "Crepuscular Cloak"
 else
 	gear.impact_body = "Twilight Cloak"
-end
-
-if item_available("Arbatel Bonnet +3") then
-	gear.jse_empy_head = "Arbatel Bonnet +3"
-elseif item_available("Arbatel Bonnet +2") then
-	gear.jse_empy_head = "Arbatel Bonnet +2"
-else
-	gear.jse_empy_head = "Arbatel Bonnet +1"
-end
-
-if item_available("Arbatel Gown +3") then
-	gear.jse_empy_body = "Arbatel Gown +3"
-elseif item_available("Arbatel Gown +2") then
-	gear.jse_empy_body = "Arbatel Gown +2"
-else
-	gear.jse_empy_body = "Arbatel Gown +1"
-end
-
-if item_available("Arbatel Bracers +3") then
-	gear.jse_empy_hands = "Arbatel Bracers +3"
-elseif item_available("Arbatel Bracers +2") then
-	gear.jse_empy_hands = "Arbatel Bracers +2"
-else
-	gear.jse_empy_hands = "Arbatel Bracers +1"
-end
-
-if item_available("Arbatel Pants +3") then
-	gear.jse_empy_legs = "Arbatel Pants +3"
-elseif item_available("Arbatel Pants +2") then
-	gear.jse_empy_legs = "Arbatel Pants +2"
-else
-	gear.jse_empy_legs = "Arbatel Pants +1"
-end
-
-if item_available("Arbatel Loafers +3") then
-	gear.jse_empy_feet = "Arbatel Loafers +3"
-elseif item_available("Arbatel Loafers +2") then
-	gear.jse_empy_feet = "Arbatel Loafers +2"
-else
-	gear.jse_empy_feet = "Arbatel Loafers +1"
 end
 
 if item_available("Arbatel Earring +2") then
@@ -65,8 +21,8 @@ sets.weapons.Opashoro = {main="Opashoro",sub="Enki Strap"}
 
 -- Precast sets to enhance JAs
 
-sets.precast.JA['Tabula Rasa'] = {legs="Peda. Pants +3"}
-sets.precast.JA['Enlightenment'] = {body="Peda. Gown +3"}
+sets.precast.JA['Tabula Rasa'] = {legs="Peda. Pants +4"}
+sets.precast.JA['Enlightenment'] = {body="Peda. Gown +4"}
 
 -- Fast cast sets for spells
 -- RDM Sub: 15%
@@ -158,7 +114,7 @@ sets.midcast.Cure = {
 	ammo="Hydrocera",
 	head={name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},											-- 10
 	body={name="Vedic Coat",priority=500},
-	hands={name="Peda. Bracers +3",priority=500},																		-- 4 II?
+	hands={name="Peda. Bracers +4",priority=500},																		-- 4 II?
 	legs={name="Vanya Slops",priority=500},
 	feet="Vanya Clogs",																									-- 10
 	neck="Incanter's Torque",
@@ -171,13 +127,13 @@ sets.midcast.Cure = {
 }
 	
 sets.midcast.Cure.DT = set_combine(sets.midcast.Cure, {
-	ammo=gear.dt_ammo,
-	head=gear.jse_empy_head,
+	ammo="Staunch Tathlum +1",
+	head="Arbatel Bonnet +3",
 	body={name="Nyame Mail",priority=500},
 	legs="Nyame Flanchard",
 	neck="Loricate Torque +1",
 	left_ring="Murky Ring", 
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 })
 
 sets.midcast.LightWeatherCure = set_combine(sets.midcast.Cure, {main="Chatoyant Staff", sub="Khonsu", neck="Nodens Gorget", waist="Korin Obi",})
@@ -204,9 +160,9 @@ sets.midcast.StatusRemoval.DT = set_combine(sets.midcast.FastRecast.DT, {})
 sets.midcast['Enhancing Magic'] = {
 	main=gear.sch_enhancing_weapon,	 												-- 20%
 	sub=gear.sch_regen_sub,
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head=gear.telchine_enhancing_head,												-- 8%
-	body="Peda. Gown +3",															-- 12%
+	body="Peda. Gown +4",															-- 12%
 	hands=gear.telchine_enhancing_hands,											-- 10%
 	legs=gear.telchine_enhancing_legs,												-- 8%
 	feet=gear.telchine_enhancing_feet,												-- 10%
@@ -230,7 +186,7 @@ sets.midcast['Enhancing Magic'].DT = set_combine(sets.midcast['Enhancing Magic']
 sets.midcast.Regen = set_combine(sets.midcast['Enhancing Magic'], {
 	main=gear.sch_regen_weapon,
 	sub=gear.sch_regen_sub,
-	head=gear.jse_empy_head,		-- 15%
+	head="Arbatel Bonnet +3",		-- 15%
 	body=gear.telchine_enhancing_body,
 	back=gear.regen_jse_back,		-- +10
 })
@@ -238,7 +194,7 @@ sets.midcast.Regen = set_combine(sets.midcast['Enhancing Magic'], {
 sets.midcast.Regen.DT = set_combine(sets.midcast['Enhancing Magic'].DT, {
 	main=gear.sch_regen_weapon,
 	sub=gear.sch_regen_sub,
-	head=gear.jse_empy_head,		-- 15%
+	head="Arbatel Bonnet +3",		-- 15%
 	body=gear.telchine_enhancing_body,
 	back=gear.regen_jse_back,		-- +10
 })
@@ -268,12 +224,12 @@ sets.midcast['Enfeebling Magic'] = {
 	main="Daybreak",
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	hands="Peda. Bracers +3",
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
-	neck=gear.sch_jse_neck,
+	head="Arbatel Bonnet +3",
+	body="Arbatel Gown +3",
+	hands="Peda. Bracers +4",
+	legs="Arbatel Pants +3",
+	feet="Arbatel Loafers +3",
+	neck="Argute Stole +2",
 	waist="Obstin. Sash",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
@@ -304,11 +260,11 @@ sets.midcast['Dark Magic'] = {
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
 	head="Pixie Hairpin +1",
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs="Peda. Pants +3",
-	feet=gear.jse_empy_feet,
-	neck=gear.sch_jse_neck,
+	body="Arbatel Gown +3",
+	hands="Arbatel Bracers +3",
+	legs="Peda. Pants +4",
+	feet="Arbatel Loafers +3",
+	neck="Argute Stole +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
@@ -322,11 +278,11 @@ sets.midcast.Kaustra = {
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
 	head="Pixie Hairpin +1",
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs="Peda. Pants +3",
-	feet=gear.jse_empy_feet,
-	neck=gear.sch_jse_neck,
+	body="Arbatel Gown +3",
+	hands="Arbatel Bracers +3",
+	legs="Peda. Pants +4",
+	feet="Arbatel Loafers +3",
+	neck="Argute Stole +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,
@@ -359,12 +315,12 @@ sets.MagicBurst = {
 	main="Bunzi's Rod",										-- 10
 	sub="Ammurapi Shield",
 	ammo="Ghastly Tathlum +1",	
-	head="Peda. M.Board +3",								-- 		4 II
+	head="Peda. Mortar. +4",								-- 		4 II
 	body="Agwu's Robe",										-- 10
 	hands="Agwu's Gages",									-- 8  	5 II 
 	legs="Agwu's Slops",									-- 9
-	feet=gear.jse_empy_feet,								-- 		5 II																																		
-	neck=gear.sch_jse_neck,									-- 10/7 
+	feet="Arbatel Loafers +3",								-- 		5 II																																		
+	neck="Argute Stole +2",									-- 10/7 
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,	
@@ -377,12 +333,12 @@ sets.midcast['Elemental Magic'] = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
 	ammo="Ghastly Tathlum +1",	
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
-	neck=gear.sch_jse_neck,
+	head="Arbatel Bonnet +3",
+	body="Arbatel Gown +3",
+	hands="Arbatel Bracers +3",
+	legs="Arbatel Pants +3",
+	feet="Arbatel Loafers +3",
+	neck="Argute Stole +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,	
@@ -397,7 +353,7 @@ sets.midcast['Elemental Magic']['9k'] = set_combine(sets.midcast['Elemental Magi
 sets.midcast['Elemental Magic'].Proc = {
 	main="Chatoyant Staff",
 	sub="Khonsu",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Befouled Crown",
 	body="Shamash Robe",
 	hands="Shrieker's Cuffs",
@@ -424,12 +380,12 @@ sets.midcast.Helix = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
 	ammo="Ghastly Tathlum +1",	
-	head="Peda. M.Board +3",
+	head="Peda. Mortar. +4",
 	body="Agwu's Robe",
 	hands="Agwu's Gages",
 	legs="Agwu's Slops",
-	feet=gear.jse_empy_feet,
-	neck=gear.sch_jse_neck,
+	feet="Arbatel Loafers +3",
+	neck="Argute Stole +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear=gear.empy_earring,	
@@ -455,7 +411,7 @@ sets.idle = {
 	sub="Genmei Shield",
 	ammo="Homiliary",
 	head="Null Masque",
-	body=gear.sch_body_idle,
+	body="Arbatel Gown +3",
 	hands={name="Nyame Gauntlets",priority=500},
 	legs="Assid. Pants +1",
 	feet=gear.chironic_refresh_feet,
@@ -464,7 +420,7 @@ sets.idle = {
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_mab_back,
 }
 
@@ -472,7 +428,7 @@ sets.idle.Town = set_combine(sets.idle, {
 	main="Musa",
 	sub="Khonsu",
 	body="Shamash Robe",
-	neck=gear.sch_jse_neck,
+	neck="Argute Stole +2",
 })
 	
 sets.idle.Weak = sets.idle
@@ -482,7 +438,7 @@ sets.idle.DT = {
 	sub="Genmei Shield",
 	ammo="Homiliary",
 	head="Null Masque",
-	body=gear.sch_body_idle,
+	body="Arbatel Gown +3",
 	hands="Nyame Gauntlets",
 	legs="Assid. Pants +1",
 	feet=gear.chironic_refresh_feet,
@@ -491,7 +447,7 @@ sets.idle.DT = {
 	left_ear="Lugalbanda Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_mab_back,
 }
 -- Defense sets
@@ -499,7 +455,7 @@ sets.idle.DT = {
 sets.defense.PDT = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
 	body="Adamantite Armor",
 	hands="Nyame Gauntlets",
@@ -511,7 +467,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back="Moonbeam Cape",
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -538,23 +494,23 @@ sets.engaged = {
     right_ear="Crepuscular Earring",
     left_ring="Chirich Ring +1",
     right_ring="Petrov Ring",
-    back="Moonbeam Cape",
+    back="Moonlight Cape",
 }
 
 
 -- Buff sets: Gear that needs to be worn to actively enhance a current player buff.
-sets.buff['Ebullience'] = {head=gear.jse_empy_head}
-sets.buff['Rapture'] = {head=gear.jse_empy_head}
-sets.buff['Perpetuance'] = {hands=gear.jse_empy_hands}
-sets.buff['Immanence'] = {hands=gear.jse_empy_hands}
-sets.buff['Penury'] = {legs=gear.jse_empy_legs}
-sets.buff['Parsimony'] = {legs=gear.jse_empy_legs}
+sets.buff['Ebullience'] = {head="Arbatel Bonnet +3"}
+sets.buff['Rapture'] = {head="Arbatel Bonnet +3"}
+sets.buff['Perpetuance'] = {hands="Arbatel Bracers +3"}
+sets.buff['Immanence'] = {hands="Arbatel Bracers +3"}
+sets.buff['Penury'] = {legs="Arbatel Pants +3"}
+sets.buff['Parsimony'] = {legs="Arbatel Pants +3"}
 sets.buff['Celerity'] = {} -- feet="Pedagogy Loafers"
 sets.buff['Alacrity'] = {} -- feet="Pedagogy Loafers"
 
-sets.buff['Klimaform'] = {feet=gear.jse_empy_feet}
+sets.buff['Klimaform'] = {feet="Arbatel Loafers +3"}
 
-sets.buff.Sublimation = {head="Acad. Mortar. +3", body="Peda. Gown +3", waist="Embla Sash"}
+sets.buff.Sublimation = {head="Acad. Mortar. +4", body="Peda. Gown +4", waist="Embla Sash"}
 sets.buff.DTSublimation = {waist="Embla Sash"}
 
 
@@ -574,3 +530,14 @@ sets.buff['Light Arts'] = {}
 local pbw_myrkr = sets.precast.WS.Myrkr
 sets.precast.WS = {ammo="Oshasha's Treatise",head="Nyame Helm",neck="Fotia Gorget",ear2="Moonshade Earring",body="Nyame Mail",hands="Nyame Gauntlets",back="Null Shawl",waist="Fotia Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"}  -- Sel uses: ear1="Brutal Earring", ring1="Epaminondas's Ring", ring2="Cornelia's Ring"
 sets.precast.WS.Myrkr = pbw_myrkr
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Myrkr.Hoxne = set_combine(sets.precast.WS.Myrkr, {})

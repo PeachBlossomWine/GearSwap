@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 --------------------------------------
 -- Gear selection
 --------------------------------------
@@ -39,49 +42,6 @@ end
 
 -- Empy JSE
 
-if item_available("Ebers Pant. +3") then
-	gear.whm_empy_legs = "Ebers Pant. +3"
-elseif item_available("Ebers Pant. +2") then
-	gear.whm_empy_legs = "Ebers Pant. +2"
-else
-	gear.whm_empy_legs = "Ebers Pant. +1"
-end
-
-if item_available("Ebers Cap +3") then
-	gear.whm_empy_head = "Ebers Cap +3"
-	gear.fc_head = "Ebers Cap +3"
-elseif item_available("Ebers Cap +2") then
-	gear.whm_empy_head = "Ebers Cap +2"
-	gear.fc_head = "Ebers Cap +2"
-else
-	gear.whm_empy_head = "Ebers Cap +1"
-	gear.fc_head = "Vanya Hood"
-end
-
-if item_available("Ebers Duckbills +3") then
-	gear.whm_empy_feet = "Ebers Duckbills +3"
-elseif item_available("Ebers Duckbills +2") then
-	gear.whm_empy_feet = "Ebers Duckbills +2"
-else
-	gear.whm_empy_feet = "Ebers Duckbills +1"
-end
-
-if item_available("Ebers Mitts +3") then
-	gear.whm_empy_hands = "Ebers Mitts +3"
-elseif item_available("Ebers Mitts +2") then
-	gear.whm_empy_hands = "Ebers Mitts +2"
-else
-	gear.whm_empy_hands = "Ebers Mitts +1"
-end
-
-if item_available("Ebers Bliaut +3") then
-	gear.whm_empy_body = "Ebers Bliaut +3"
-elseif item_available("Ebers Bliaut +2") then
-	gear.whm_empy_body = "Ebers Bliaut +2"
-else
-	gear.whm_empy_body = "Ebers Bliaut +1"
-end
-
 if item_available("Ebers Earring +2") then
 	gear.empy_earring = "Ebers Earring +2"
 elseif item_available("Ebers Earring +1") then
@@ -117,11 +77,7 @@ else
 	gear.whm_idle_feet = 'Inyanga Crackows +2'
 end
 
-if item_available("Moonlight Cape") then
-	gear.whm_dt_back = {name="Moonlight Cape",priority=500}
-else
-	gear.whm_dt_back = {name="Moonbeam Cape",priority=500}
-end
+gear.whm_dt_back = {name="Moonlight Cape",priority=500}
 
 if item_available('Crepuscular Cloak') then
 	gear.impact_body = "Crepuscular Cloak"
@@ -174,7 +130,7 @@ sets.precast.FC.Dispelga = set_combine(sets.precast.FC, {main="Daybreak",sub="Ge
 
 -- Precast sets to enhance JAs
 sets.precast.JA.Benediction = {body="Piety Bliaut +4"}
-sets.precast.JA.Devotion = {head="Piety Cap +1"}
+sets.precast.JA.Devotion = {head="Piety Cap +4"}
 sets.precast.JA.Sublimation = {waist="Embla Sash"}
 
 --------------------------------
@@ -232,11 +188,11 @@ sets.Self_Refresh = {back="Grapevine Cape",waist="Gishdubar Sash",feet="Inspirit
 sets.ConserveMP = {						-- CMP     /    PDT/DT    /    SIRD
 	main="Queller Rod",					--  
 	sub="Genmei Shield",				--            /     10
-	ammo=gear.dt_ammo,					--            /    3            11
+	ammo="Staunch Tathlum +1",					--            /    3            11
 	head=gear.vanya_cmp_head,			-- 6		/				/	(15)	
 	body="Theo. Bliaut +4",
 	hands=gear.chironic_sird_hands,		--	 						31 (20+11)
-	legs=gear.whm_empy_legs,			--            /     12
+	legs="Ebers Pant. +3",			--            /     12
 	feet="Theo. Duckbills +4",			--                            29
 	neck="Loricate Torque +1",			--            /    6            5
 	waist="Korin Obi",
@@ -303,11 +259,11 @@ sets.midcast['Sacrifice'] = sets.midcast.FastRecast
 	main="Queller Rod",					-- Enmity -15, 15% CP, 2% CP II
 	--main="Raetic Rod +1",				-- 23% CP, 10% CP II
 	sub="Genmei Shield",                                            --            /     10
-	ammo=gear.dt_ammo,                                                --            /    3            11
-	head=gear.whm_empy_head,                                        -- 22%
+	ammo="Staunch Tathlum +1",                                                --            /    3            11
+	head="Ebers Cap +3",                                        -- 22%
 	body="Theo. Bliaut +4",
 	hands=gear.chironic_sird_hands,									--	 						31
-	legs=gear.whm_empy_legs,                                        --            /     12
+	legs="Ebers Pant. +3",                                        --            /     12
 	feet="Theo. Duckbills +4",                                        --                            29
 	neck="Loricate Torque +1",                                        --            /    6            5
 	waist="Korin Obi",
@@ -375,11 +331,11 @@ sets.midcast.Cure.DT = {
 sets.midcast.Cure.SIRD = {                                            -- Cure     /    PDT/DT    /    SIRD
 	main="Queller Rod",                                                -- 10% / 2% 
 	sub="Genmei Shield",                                            --            /     10
-	ammo=gear.dt_ammo,                                                --            /    3            11
-	head=gear.whm_empy_head,                                        -- 22%
+	ammo="Staunch Tathlum +1",                                                --            /    3            11
+	head="Ebers Cap +3",                                        -- 22%
 	body="Theo. Bliaut +4",
 	hands=gear.chironic_sird_hands,									--	 						31
-	legs=gear.whm_empy_legs,                                        --            /     12
+	legs="Ebers Pant. +3",                                        --            /     12
 	feet="Theo. Duckbills +4",                                        --                            29
 	neck="Loricate Torque +1",                                        --            /    6            5
 	waist="Korin Obi",
@@ -866,3 +822,15 @@ sets.buff.Sleep = set_combine(sets.buff.Sleep, {main="Lorg Mor"})
 --------------------------------------
 sets.Refresh_Received = {back="Grapevine Cape",waist="Gishdubar Sash",feet="Inspirited Boots"}
 sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",head="Bunzi's Hat",ear1="Loquac. Earring",ear2="Malignance Earring",body="Inyanga Jubbah +2",hands="Fanatic Gloves",ring1="Kishar Ring",ring2="Lebeche Ring",back="Perimede Cape",waist="Witful Belt",legs="Aya. Cosciales +2",feet="Regal Pumps +1"})  -- Sel uses: main=gear.grioavolr_fc_staff, neck="Clr. Torque +1"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Dagan.Hoxne = set_combine(sets.precast.WS.Dagan, {})

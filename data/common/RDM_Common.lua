@@ -1,12 +1,13 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 autows_list = {['DualMurCea']='Savage Blade',['DualMurgleis']='Savage Blade',['DualCrocea']='Seraph Blade',['DualCroDay']='Seraph Blade',['DualSequence']='Savage Blade',['DualSavage']='Savage Blade',['DualEvis']='Evisceration',['DualClubs']='Black Halo',['Murgleis']='Savage Blade',['Crocea']='Seraph Blade',['Sequence']='Savage Blade',['Naegling']='Savage Blade',['Maxentius']='Black Halo',}
 
 --Burst
 if item_available("Ea Hat +1") then
 	gear.BurstHead = 'Ea Hat +1'
-elseif item_available("Leth. Chappel +3") then
-	gear.BurstHead = "Leth. Chappel +3"
 else
-	gear.BurstHead = "Leth. Chappel +2"
+	gear.BurstHead = "Leth. Chappel +3"
 end
 
 if item_available("Crepuscular Cloak") then
@@ -15,103 +16,7 @@ else
 	gear.impact_body = "Twilight Cloak"
 end
 
--- JSE AF
-if item_available("Atrophy Tights +4") then
-	gear.jse_af_legs = "Atrophy Tights +4"
-elseif item_available("Atrophy Tights +3") then
-	gear.jse_af_legs = "Atrophy Tights +3"
-else
-	gear.jse_af_legs = "Atrophy Tights +2"
-end
-
-if item_available("Atrophy Tabard +4") then
-	gear.jse_af_body = "Atrophy Tabard +4"
-elseif item_available("Atrophy Tabard +3") then
-	gear.jse_af_body = "Atrophy Tabard +3"
-else
-	gear.jse_af_body = "Atrophy Tabard +2"
-end
-
-if item_available("Atrophy Gloves +4") then
-	gear.jse_af_hands = "Atrophy Gloves +4"
-elseif item_available("Atrophy Gloves +3") then
-	gear.jse_af_hands = "Atrophy Gloves +3"
-else
-	gear.jse_af_hands = "Atrophy Gloves +2"
-end
-
--- JSE Relic
-
-if item_available("Viti. Chapeau +4") then
-	gear.jse_relic_head = "Viti. Chapeau +4"
-elseif item_available("Viti. Chapeau +3") then
-	gear.jse_relic_head = "Viti. Chapeau +3"
-else
-	gear.jse_relic_head = "Viti. Chapeau +2"
-end
-
-if item_available("Viti. Tights +4") then
-	gear.jse_relic_legs = "Viti. Tights +4"
-elseif item_available("Viti. Tights +3") then
-	gear.jse_relic_legs = "Viti. Tights +3"
-else
-	gear.jse_relic_legs = "Viti. Tights +2"
-end
-
-if item_available("Viti. Tabard +4") then
-	gear.jse_relic_body = "Viti. Tabard +4"
-elseif item_available("Viti. Tabard +3") then
-	gear.jse_relic_body = "Viti. Tabard +3"
-else
-	gear.jse_relic_body = "Viti. Tabard +2"
-end
-
-if item_available("Viti. Gloves +4") then
-	gear.jse_relic_hands = "Viti. Gloves +4"
-elseif item_available("Viti. Gloves +3") then
-	gear.jse_relic_hands = "Viti. Gloves +3"
-else
-	gear.jse_relic_hands = "Viti. Gloves +2"
-end
-
-if item_available("Viti. Boots +4") then
-	gear.jse_relic_feet = "Viti. Boots +4"
-elseif item_available("Vitiation Boots +3") then
-	gear.jse_relic_feet = "Vitiation Boots +3"
-else
-	gear.jse_relic_feet = "Vitiation Boots +2"
-end
-
 -- JSE Empy
-if item_available("Lethargy Sayon +3") then
-	gear.jse_empy_body = "Lethargy Sayon +3"
-else
-	gear.jse_empy_body = "Lethargy Sayon +2"
-end
-
-if item_available("Leth. Ganth. +3") then
-	gear.jse_empy_hands = "Leth. Ganth. +3"
-else
-	gear.jse_empy_hands = "Leth. Ganth. +2"
-end
-
-if item_available("Leth. Houseaux +3") then
-	gear.jse_empy_feet = "Leth. Houseaux +3"
-else
-	gear.jse_empy_feet = "Leth. Houseaux +2"
-end
-
-if item_available("Leth. Fuseau +3") then
-	gear.jse_empy_legs = "Leth. Fuseau +3"
-else
-	gear.jse_empy_legs = "Leth. Fuseau +2"
-end
-
-if item_available("Leth. Chappel +3") then
-	gear.jse_empy_head = "Leth. Chappel +3"
-else
-	gear.jse_empy_head = "Leth. Chappel +2"
-end
 
 if item_available("Leth. Earring +2") then
 	gear.empy_earring = "Leth. Earring +2"
@@ -125,13 +30,6 @@ else
 end
 
 --Idle
-if item_available("Lethargy Sayon +3") then
-	gear.idle_body = "Lethargy Sayon +3"
-elseif item_available("Shamash Robe") then
-	gear.idle_body = "Shamash Robe"
-else
-	gear.idle_body = "Atrophy Tabard +3"
-end
 
 -- Weapons sets
 sets.weapons.Murgleis = {main="Murgleis",sub="Ammurapi Shield"}
@@ -152,7 +50,7 @@ sets.weapons.DualClubs = {main="Maxentius",sub="Bunzi's Rod"}
 
 
 -- Precast Sets
-sets.precast.JA['Chainspell'] = {body=gear.jse_relic_body}
+sets.precast.JA['Chainspell'] = {body="Viti. Tabard +4"}
 sets.precast.JA['Convert'] = {main="Murgleis"}
 
 -- Waltz set (chr and vit)
@@ -169,7 +67,7 @@ sets.precast.FC = {
 	ammo={name="Impatiens", priority=1},													-- QC 2
 	ranged=empty,
 	head="Nyame Helm",
-	body=gear.jse_relic_body,																	-- 15
+	body="Viti. Tabard +4",																	-- 15
 	hands="Leyline Gloves",																	-- 8
 	legs="Psycloth Lappas",																	-- 7
 	feet="Nyame Sollerets",
@@ -195,7 +93,7 @@ sets.precast.WS = {
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet=gear.jse_empy_feet,
+	feet="Leth. Houseaux +3",
 	neck="Fotia Gorget",
 	waist="Fotia Belt",
 	left_ear="Ishvara Earring",
@@ -229,7 +127,7 @@ sets.precast.WS['Savage Blade'] = {
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet=gear.jse_empy_feet,
+	feet="Leth. Houseaux +3",
 	neck="Fotia Gorget",
 	waist="Grunfeld Rope",
 	left_ear="Ishvara Earring",
@@ -246,7 +144,7 @@ sets.precast.WS['Seraph Blade'] = {
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet=gear.jse_empy_feet,
+	feet="Leth. Houseaux +3",
 	neck="Baetyl Pendant",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
@@ -263,8 +161,8 @@ sets.precast.WS['Black Halo'] = {
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
-	feet=gear.jse_empy_feet,
-	neck=gear.rdm_jse_neck,
+	feet="Leth. Houseaux +3",
+	neck="Dls. Torque +2",
 	waist="Sailfi Belt +1",
 	left_ear="Regal Earring",
 	right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -299,10 +197,10 @@ sets.MagicBurst = {
 	range=empty,
 	ammo="Ghastly Tathlum +1",
 	head=gear.BurstHead,																		-- 7 / 7II
-	body=gear.jse_empy_body,
+	body="Lethargy Sayon +3",
 	hands="Bunzi's Gloves",																		-- 8 / 5 II
-	legs=gear.jse_empy_legs,																	-- 15
-	feet=gear.jse_empy_feet,
+	legs="Leth. Fuseau +3",																	-- 15
+	feet="Leth. Houseaux +3",
 	neck="Mizu. Kubikazari",																	-- 10
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
@@ -317,29 +215,29 @@ sets.midcast.FastRecast = sets.precast.FC
 sets.midcast.Cure = {
     main="Bunzi's Rod",
     sub="Ammurapi Shield",
-    ammo=gear.dt_ammo,
-    head=gear.jse_empy_head,
-    body=gear.jse_empy_body,
-    hands=gear.jse_empy_hands,
-    legs=gear.jse_af_legs,
+    ammo="Staunch Tathlum +1",
+    head="Leth. Chappel +3",
+    body="Lethargy Sayon +3",
+    hands="Leth. Ganth. +3",
+    legs="Atrophy Tights +4",
     feet={ name="Nyame Sollerets", augments={'Path: B',}},
     neck="Incanter's Torque",
     waist="Luminary Sash",
     left_ear="Regal Earring",
     right_ear="Mendi. Earring",
     left_ring="Murky Ring",
-    right_ring=gear.stikini_ring,
+    right_ring="Stikini Ring +1",
     back="Solemnity Cape",
 }
 	
 sets.midcast.LightWeatherCure = {
     main="Chatoyant Staff",
     sub="Enki Strap",
-    ammo=gear.dt_ammo,
+    ammo="Staunch Tathlum +1",
     head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
-    body=gear.jse_empy_body,
-    hands=gear.jse_empy_hands,
-    legs=gear.jse_af_legs,
+    body="Lethargy Sayon +3",
+    hands="Leth. Ganth. +3",
+    legs="Atrophy Tights +4",
     feet={ name="Nyame Sollerets", augments={'Path: B',}},
     neck="Nodens Gorget",
     waist="Korin Obi",
@@ -367,11 +265,11 @@ sets.midcast['Enhancing Magic'] = {
 	main=gear.colada_enhancing_sword,												-- 4% 	
 	sub="Ammurapi Shield",															-- 10%
 	head=gear.telchine_enhancing_head,												-- 9%
-	body=gear.jse_relic_body,															-- 15%
-	hands=gear.jse_af_hands,														-- 20%
+	body="Viti. Tabard +4",															-- 15%
+	hands="Atrophy Gloves +4",														-- 20%
 	legs=gear.telchine_enhancing_legs,												-- 9%
-	feet=gear.jse_empy_feet,														-- 30%
-	neck=gear.rdm_jse_neck,															-- ?
+	feet="Leth. Houseaux +3",														-- 30%
+	neck="Dls. Torque +2",															-- ?
 	waist="Embla Sash",																-- 10%
 	left_ear="Etiolation Earring",
 	right_ear=gear.empy_earring,
@@ -383,12 +281,12 @@ sets.midcast['Enhancing Magic'] = {
 --Atrophy Gloves are better than Lethargy for me despite the set bonus for duration on others.		
 sets.buff.ComposureOther = --set_combine(sets.midcast['Enhancing Magic'], {
 {		
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	--hands=gear.jse_empy_hands,
-	hands=gear.jse_af_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head="Leth. Chappel +3",
+	body="Lethargy Sayon +3",
+	--hands="Leth. Ganth. +3",
+	hands="Atrophy Gloves +4",
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
 }
 
 --Red Mage enhancing sets are handled in a different way from most, layered on due to the way Composure works
@@ -396,29 +294,29 @@ sets.buff.ComposureOther = --set_combine(sets.midcast['Enhancing Magic'], {
 sets.EnhancingSkill = {
 	sub="Ammurapi Shield",
 	range=empty,
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Befouled Crown",
-	body=gear.jse_relic_body,
-	hands=gear.jse_relic_hands,
-	legs=gear.jse_af_legs,
-	feet=gear.jse_empy_feet,
+	body="Viti. Tabard +4",
+	hands="Viti. Gloves +4",
+	legs="Atrophy Tights +4",
+	feet="Leth. Houseaux +3",
 	neck="Incanter's Torque",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Andoaa Earring",			-- 5
 	right_ear="Mimir Earring",			-- 10
 	left_ring="Murky Ring",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_skill_back,
 }
 
-sets.midcast.Refresh = {head="Amalric Coif +1",body=gear.jse_af_body,hands=gear.jse_af_hands,legs=gear.jse_empy_legs}
+sets.midcast.Refresh = {head="Amalric Coif +1",body="Atrophy Tabard +4",hands="Atrophy Gloves +4",legs="Leth. Fuseau +3"}
 sets.midcast.Aquaveil = {head="Amalric Coif +1",hands=gear.rdm_regal_hands}
 sets.midcast.BarElement = {}
 sets.midcast.Temper = sets.EnhancingSkill
 sets.midcast.Temper.DW = set_combine(sets.midcast.Temper, {})
-sets.midcast.Enspell = set_combine(sets.EnhancingSkill, {legs=gear.jse_relic_legs})
+sets.midcast.Enspell = set_combine(sets.EnhancingSkill, {legs="Viti. Tights +4"})
 sets.midcast.Enspell.DW = set_combine(sets.midcast.Enspell, {})
-sets.midcast.BoostStat = {hands=gear.jse_relic_hands}
+sets.midcast.BoostStat = {hands="Viti. Gloves +4"}
 sets.midcast.Stoneskin = {neck="Nodens Gorget",waist="Siegel Sash"}
 sets.midcast.Protect = {}
 sets.midcast.Shell = {}
@@ -426,18 +324,18 @@ sets.midcast.Shell = {}
 sets.midcast['Phalanx'] = {
 	sub="Ammurapi Shield",
 	range=empty,
-	ammo=gear.dt_ammo,
-	head=gear.taeon_phalanx_head,		-- Phalanx +3
-	body=gear.taeon_phalanx_body,		-- Phalanx +3
-	hands=gear.taeon_phalanx_hands,		-- Phalanx +3
-	legs=gear.taeon_phalanx_legs,		-- Phalanx +3
-	feet=gear.taeon_phalanx_feet,		-- Phalanx +3
+	ammo="Staunch Tathlum +1",
+	head="Sworn Crown",				-- Phalanx +4 (R30)
+	body="Sworn Platemail",			-- Phalanx +6 (R30)
+	hands="Sworn Gauntlets",		-- Phalanx +5 (R30)
+	legs=gear.taeon_phalanx_legs,		-- Phalanx +5 alias (beats Sworn Brais +4)
+	feet="Sworn Sabatons",			-- Phalanx +5 (R30)
 	neck="Incanter's Torque",			-- 10
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Andoaa Earring",			-- 5
 	right_ear="Mimir Earring",			-- 10
 	left_ring="Murky Ring",
-	right_ring=gear.stikini_ring,		-- 8
+	right_ring="Stikini Ring +1",		-- 8
 	back=gear.jse_macc_back,
 }
 
@@ -452,12 +350,12 @@ sets.midcast['Enfeebling Magic'] = {
 	sub="Ammurapi Shield",
 	range=empty,
 	ammo={name="Regal Gem", priority=500},	-- E
-	head=gear.jse_relic_head,
-	body=gear.jse_empy_body,				-- E
+	head="Viti. Chapeau +4",
+	body="Lethargy Sayon +3",				-- E
 	hands=gear.rdm_regal_hands,
 	legs=gear.chironic_enfeeble_legs,
-	feet=gear.jse_relic_feet,				-- E
-	neck=gear.rdm_jse_neck,					-- E
+	feet="Viti. Boots +4",				-- E
+	neck="Dls. Torque +2",					-- E
 	waist="Obstin. Sash",
 	left_ear="Snotra Earring",
 	right_ear=gear.empy_debuff_earring,
@@ -472,10 +370,10 @@ sets.midcast['Enfeebling Magic'] = {
 sets.midcast['Enfeebling Magic'].Resistant = set_combine(sets.midcast['Enfeebling Magic'], {
 	range={name="Ullr", priority=500},
 	ammo=empty,
-	body=gear.jse_af_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	left_ring=gear.stikini_ring,
+	body="Atrophy Tabard +4",
+	hands="Leth. Ganth. +3",
+	legs="Leth. Fuseau +3",
+	left_ring="Stikini Ring +1",
 	right_ring={name="Metamorph Ring +1", priority=500},
 })
 
@@ -486,24 +384,24 @@ sets.midcast['Enfeebling Magic'].Resistant.INT = set_combine(sets.midcast['Enfee
 sets.midcast.DurationOnlyEnfeebling = set_combine(sets.midcast['Enfeebling Magic'], {
 	range={name="Ullr", priority=500},
 	ammo=empty,
-	head=gear.jse_empy_head,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head="Leth. Chappel +3",
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
 })
 
 sets.midcast.DurationOnlyEnfeebling.INT = set_combine(sets.midcast['Enfeebling Magic'], {
 	main="Bunzi's Rod",
 	range={name="Ullr", priority=500},
 	ammo=empty,
-	head=gear.jse_empy_head,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head="Leth. Chappel +3",
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
 })	
 
 sets.midcast.DurationOnlyEnfeebling.Melee = set_combine(sets.midcast['Enfeebling Magic'], {
-	head=gear.jse_empy_head,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head="Leth. Chappel +3",
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
 })
 	
 sets.midcast.Silence = sets.midcast.DurationOnlyEnfeebling
@@ -540,12 +438,12 @@ sets.midcast.SkillBasedEnfeebling = set_combine(sets.midcast['Enfeebling Magic']
 
 sets.midcast['Frazzle II'] = sets.midcast['Enfeebling Magic'].Resistant
 sets.midcast['Frazzle II'].Melee = sets.midcast['Enfeebling Magic']
-sets.midcast['Frazzle III'] = set_combine(sets.midcast.SkillBasedEnfeebling,{hands=gear.jse_empy_hands})
+sets.midcast['Frazzle III'] = set_combine(sets.midcast.SkillBasedEnfeebling,{hands="Leth. Ganth. +3"})
 sets.midcast['Frazzle III'].Resistant = sets.midcast['Enfeebling Magic'].Resistant
 
 sets.midcast['Distract II'] = sets.midcast['Enfeebling Magic'].Resistant
 sets.midcast['Distract II'].Melee = sets.midcast['Enfeebling Magic']
-sets.midcast['Distract III'] = set_combine(sets.midcast.SkillBasedEnfeebling,{hands=gear.jse_empy_hands,legs=gear.jse_empy_legs})
+sets.midcast['Distract III'] = set_combine(sets.midcast.SkillBasedEnfeebling,{hands="Leth. Ganth. +3",legs="Leth. Fuseau +3"})
 sets.midcast['Distract III'].Resistant = sets.midcast['Enfeebling Magic'].Resistant
 
 sets.midcast['Gravity II'] = set_combine(sets.midcast['Enfeebling Magic'], {
@@ -562,11 +460,11 @@ sets.midcast.Dia = set_combine(sets.midcast['Enfeebling Magic'], sets.TreasureHu
 sets.midcast.Diaga = set_combine(sets.midcast['Enfeebling Magic'], sets.TreasureHunter)
 sets.midcast['Dia II'] = set_combine(sets.midcast['Enfeebling Magic'], sets.TreasureHunter)
 sets.midcast['Dia III'] = set_combine(sets.midcast['Enfeebling Magic'])
-sets.midcast['Dia III'].Resistant = set_combine(sets.midcast['Enfeebling Magic'], {ammo="Staunch Tathlum +1",neck="Loricate Torque +1",body="Shamash Robe",back="Null Shawl",feet=gear.jse_empy_feet})
+sets.midcast['Dia III'].Resistant = set_combine(sets.midcast['Enfeebling Magic'], {ammo="Staunch Tathlum +1",neck="Loricate Torque +1",body="Shamash Robe",back="Null Shawl",feet="Leth. Houseaux +3"})
 
 sets.midcast.Bio = set_combine(sets.midcast['Enfeebling Magic'], sets.TreasureHunter)
 sets.midcast['Bio II'] = set_combine(sets.midcast['Enfeebling Magic'], sets.TreasureHunter)
-sets.midcast['Bio III'] = set_combine(sets.midcast['Enfeebling Magic'], {head=gear.jse_relic_head,waist="Chaac Belt",feet=gear.chironic_treasure_feet})
+sets.midcast['Bio III'] = set_combine(sets.midcast['Enfeebling Magic'], {head="Viti. Chapeau +4",waist="Chaac Belt",feet=gear.chironic_treasure_feet})
 
 -- Store TP + Occult Acumen
 sets.midcast.Impact = {
@@ -575,7 +473,7 @@ sets.midcast.Impact = {
 	ammo="Ginsen",
 	head=empty,
 	body=gear.impact_body,
-	hands=gear.jse_empy_hands,
+	hands="Leth. Ganth. +3",
 	legs="Perdition Slops",				--30
 	feet=gear.merlinic_occult_feet,		--11
 	neck="Null Loop",
@@ -592,12 +490,12 @@ sets.midcast['Elemental Magic'] = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
 	ammo="Ghastly Tathlum +1",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
-	neck=gear.rdm_jse_neck,
+	head="Leth. Chappel +3",
+	body="Lethargy Sayon +3",
+	hands="Leth. Ganth. +3",
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
+	neck="Dls. Torque +2",
 	waist="Sacro Cord",
 	left_ear="Regal Earring",
 	right_ear="Malignance Earring",
@@ -615,7 +513,7 @@ sets.midcast['Elemental Magic'].HighTierNuke.Resistant = set_combine(sets.midcas
 sets.midcast['Elemental Magic'].Proc = {
 	main="Daybreak",
 	sub="Genmei Shield",
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Befouled Crown",
 	body="Shango Robe",
 	hands="Shrieker's Cuffs",
@@ -626,7 +524,7 @@ sets.midcast['Elemental Magic'].Proc = {
 	left_ear="Regal Earring",
 	right_ear="Malignance Earring",
 	left_ring="Metamor. Ring +1",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_mab_back,
 }
 
@@ -635,10 +533,10 @@ sets.midcast['Dark Magic'] = {
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
 	head="Pixie Hairpin +1",
-	body=gear.jse_af_body,
+	body="Atrophy Tabard +4",
 	hands=gear.rdm_regal_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
 	neck="Erra Pendant",
 	waist="Fucho-no-obi",
 	left_ear="Regal Earring",
@@ -652,11 +550,11 @@ sets.midcast.Drain = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head="Leth. Chappel +3",
+	body="Lethargy Sayon +3",
+	hands="Leth. Ganth. +3",
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
 	neck="Null Loop",
 	waist="Null Belt",
 	left_ear="Regal Earring",
@@ -674,23 +572,23 @@ sets.midcast['Absorb-TP'] = {
 	main="Bunzi's Rod",
 	sub="Ammurapi Shield",
 	ammo="Pemphredo Tathlum",
-	head=gear.jse_empy_head,
-	body=gear.jse_empy_body,
-	hands=gear.jse_empy_hands,
-	legs=gear.jse_empy_legs,
-	feet=gear.jse_empy_feet,
+	head="Leth. Chappel +3",
+	body="Lethargy Sayon +3",
+	hands="Leth. Ganth. +3",
+	legs="Leth. Fuseau +3",
+	feet="Leth. Houseaux +3",
 	neck="Null Loop",
 	waist="Null Belt",
 	left_ear="Crep. Earring",
 	right_ear=gear.empy_earring,
-	left_ring=gear.stikini_ring,
+	left_ring="Stikini Ring +1",
 	right_ring="Metamor. Ring +1",
 	back="Null Shawl",
 }
 
 -- Sets for special buff conditions on spells.
-sets.buff.Saboteur = {hands=gear.jse_empy_hands}
-sets.buff.Stymie = {legs=gear.jse_empy_legs}
+sets.buff.Saboteur = {hands="Leth. Ganth. +3"}
+sets.buff.Stymie = {legs="Leth. Fuseau +3"}
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
 
 -- Idle sets
@@ -698,8 +596,8 @@ sets.idle = {
 	main="Daybreak",
 	sub="Archduke's Shield",
 	ammo="Homiliary",
-	head=gear.jse_relic_head,
-	body=gear.idle_body,
+	head="Viti. Chapeau +4",
+	body="Lethargy Sayon +3",
 	hands=gear.chironic_refresh_hands,
 	legs="Nyame Flanchard",
 	feet=gear.chironic_refresh_feet,
@@ -708,7 +606,7 @@ sets.idle = {
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring={name="Murky Ring",priority=50},
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_macc_back,
 }
 
@@ -716,8 +614,8 @@ sets.idle.DT = {
 	main="Daybreak",
 	sub="Genmei Shield",																		-- 10
 	ammo="Homiliary",
-	head=gear.jse_relic_head,
-	body=gear.idle_body,																		-- 14
+	head="Viti. Chapeau +4",
+	body="Lethargy Sayon +3",																		-- 14
 	hands=gear.chironic_refresh_hands,
 	legs="Nyame Flanchard",
 	feet=gear.chironic_refresh_feet,
@@ -726,7 +624,7 @@ sets.idle.DT = {
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring={name="Murky Ring",priority=50},												-- 10
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_macc_back,																	-- 10
 }
 
@@ -734,35 +632,35 @@ sets.idle.Town = {
 	main="Murgleis",
 	sub="Crocea Mors",
 	ammo="Homiliary",
-	head=gear.jse_relic_head,
+	head="Viti. Chapeau +4",
 	body="Shamash Robe",
 	hands="Nyame Gauntlets",
 	legs="Carmine Cuisses +1",
 	feet="Nyame Sollerets",
-	neck=gear.rdm_jse_neck,
+	neck="Dls. Torque +2",
 	waist="Obstin. Sash",
 	left_ear="Telos Earring",
 	right_ear="Crepuscular Earring",
 	left_ring="Metamor. Ring +1",
-	right_ring=gear.stikini_ring,
+	right_ring="Stikini Ring +1",
 	back=gear.jse_macc_back,
 }
 
 -- Defense sets
 sets.defense.PDT = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Nyame Helm",
 	body="Adamantite Armor",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
 	feet="Nyame Sollerets",
 	neck="Loricate Torque +1",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear="Infused Earring",
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -810,9 +708,32 @@ sets.HPCure = set_combine(sets.midcast.Cure, {main="Daybreak",sub="Ammurapi Shie
 sets.HPDown = {sub="Oneiros Grip",ammo="Homiliary",head="Pixie Hairpin +1",neck="Loricate Torque +1",ear2="Ethereal Earring",ring1="Mephitas's Ring +1",ring2="Metamor. Ring +1",back="Null Shawl",waist="Luminary Sash"}  -- Sel uses: main="Mpaca's Staff", ear1="Hirudinea Earring", body="Jhakri Robe +2", hands="Jhakri Cuffs +2", legs="Jhakri Slops +2", feet="Jhakri Pigaches +2"
 sets.MagicalMaxTP = {ear2="Friomisi Earring"}
 sets.MaxTP = {}  -- Sel uses: ear2="Brutal Earring"
-sets.Self_Phalanx = {main="Sakpata's Sword",head="Taeon Chapeau",ammo="Staunch Tathlum +1"}  -- Sel uses: body="Taeon Tabard", hands="Taeon Gloves", back=gear.mnd_enfeebling_jse_back, legs="Taeon Tights", feet="Taeon Boots"
+sets.Self_Phalanx = {main="Sakpata's Sword",head="Sworn Crown",ammo="Staunch Tathlum +1"}  -- Sel uses: body="Taeon Tabard", hands="Taeon Gloves", back=gear.mnd_enfeebling_jse_back, legs="Taeon Tights", feet="Taeon Boots"
 sets.resting = set_combine(sets.idle, {main="Chatoyant Staff",sub="Oneiros Grip",range=empty,ammo="Impatiens",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Ethereal Earring",ring1="Murky Ring",back="Null Shawl",waist="Null Belt"})  -- Sel uses: head="Viti. Chapeau +3", body="Lethargy Sayon +3", hands=gear.merlinic_refresh_hands, ring2="Sheltered Ring", legs=gear.merlinic_refresh_legs, feet=gear.merlinic_refresh_feet
 sets.Self_Phalanx.DW = {main="Sakpata's Sword"}  -- Sel uses: sub="Egeking"
 sets.midcast.Regen = set_combine(sets.midcast['Enhancing Magic'], {main="Bolelabunga",sub="Ammurapi Shield"})
 sets.precast.FC.DT = set_combine(sets.precast.FC, {main="Sakpata's Sword",sub="Sacro Bulwark",ammo="Impatiens",neck="Loricate Torque +1",ear1="Malignance Earring",hands="Nyame Gauntlets",ring1="Murky Ring",ring2="Lebeche Ring",back="Perimede Cape",waist="Witful Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"})  -- Sel uses: head="Atrophy Chapeau +3", ear2="Leth. Earring +1", body="Viti. Tabard +3"
 sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Hasty Pinion +1",head="Malignance Chapeau",neck="Null Loop",ear2="Crepuscular Earring",body="Malignance Tabard",hands="Malignance Gloves",ring2="Chirich Ring +1",back="Null Shawl",waist="Null Belt",legs="Malignance Tights",feet="Malignance Boots"})  -- Sel uses: ear1="Zennaroi Earring", ring1="Cacoethic Ring +1"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})
+sets.precast.WS["Death Blossom"].Hoxne = set_combine(sets.precast.WS["Death Blossom"], {})
+sets.precast.WS.Requiescat.Hoxne = set_combine(sets.precast.WS.Requiescat, {})
+sets.precast.WS["Chant Du Cygne"].Hoxne = set_combine(sets.precast.WS["Chant Du Cygne"], {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS["Seraph Blade"].Hoxne = set_combine(sets.precast.WS["Seraph Blade"], {})
+sets.precast.WS["Black Halo"].Hoxne = set_combine(sets.precast.WS["Black Halo"], {})
+sets.precast.WS["Sanguine Blade"].Hoxne = set_combine(sets.precast.WS["Sanguine Blade"], {})
+sets.precast.WS.Evisceration.Hoxne = set_combine(sets.precast.WS.Evisceration, {})
+sets.precast.WS["Aeolian Edge"].Hoxne = set_combine(sets.precast.WS["Aeolian Edge"], {})
+sets.precast.WS.Proc.Hoxne = set_combine(sets.precast.WS.Proc, {})
+sets.precast.WS["Black Halo"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Black Halo"].SubtleBlow, {})

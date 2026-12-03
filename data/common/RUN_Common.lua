@@ -1,36 +1,7 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 autows_list = {['Epeolatry']='Dimidiation',['Lionheart']='Resolution',['Lycurgos']='Upheaval',['Helheim']='Fimbulvetr',}
-
-if item_available("Eri. Leg Guards +3") then
-	gear.jse_empy_legs = "Eri. Leg Guards +3"
-elseif item_available("Eri. Leg Guards +2") then
-	gear.jse_empy_legs = "Eri. Leg Guards +2"
-else
-	gear.jse_empy_legs = "Eri. Leg Guards +1"
-end
-
-if item_available("Erilaz Galea +3") then
-	gear.jse_empy_head = "Erilaz Galea +3"
-elseif item_available("Erilaz Galea +2") then
-	gear.jse_empy_head = "Erilaz Galea +2"
-else
-	gear.jse_empy_head = "Erilaz Galea +1"
-end
-
-if item_available("Erilaz Surcoat +3") then
-	gear.jse_empy_body = "Erilaz Surcoat +3"
-elseif item_available("Erilaz Surcoat +2") then
-	gear.jse_empy_body = "Erilaz Surcoat +2"
-else
-	gear.jse_empy_body = "Erilaz Surcoat +1"
-end
-
-if item_available("Erilaz Greaves +3") then
-	gear.jse_empy_feet = "Erilaz Greaves +3"
-elseif item_available("Erilaz Greaves +2") then
-	gear.jse_empy_feet = "Erilaz Greaves +2"
-else
-	gear.jse_empy_feet = "Erilaz Greaves +1"
-end
 
 if item_available("Erilaz Earring +2") then
 	gear.empy_earring = "Erilaz Earring +2"
@@ -50,12 +21,12 @@ sets.weapons.Helheim = {main="Helheim", sub="Utu Grip"}
 -- 68 + 23 Weapon = 85
 
 sets.Enmity = {
-	ammo=gear.dt_ammo,													        -- 3
+	ammo="Staunch Tathlum +1",													        -- 3
 	head={name="Halitus Helm",priority=88},										-- 			8
 	body={name="Nyame Mail",priority=136},										-- 10
 	hands={name="Kurys Gloves",priority=25},									-- 2	/	9
-	legs={name=gear.jse_empy_legs,priority=100},								-- 13	/	11
-	feet={name=gear.jse_empy_feet ,priority=48},								-- 11	/	13
+	legs={name="Eri. Leg Guards +3",priority=100},								-- 13	/	11
+	feet={name="Erilaz Greaves +3" ,priority=48},								-- 11	/	13
 	neck={name="Unmoving Collar +1",priority=500},								--		/	10
 	waist={name="Plat. Mog. Belt",priority=500},
 	left_ear={name="Odnowa Earring +1",priority=500},							-- 3
@@ -75,17 +46,17 @@ sets.Enmity.DT = sets.Enmity
 -- Enmity: 	25 + 23 Weapon = 48
 
 sets.Enmity.SIRD = {															--SIRD	/	DT-PDT	/	Enmity
-	ammo=gear.sird_ammo,										        		-- 11	/	3
+	ammo="Staunch Tathlum +1",										        		-- 11	/	3
 	head={name="Erilaz Galea +3",priority=111},									-- 20				/	
 	body={name="Nyame Mail",priority=136},										--		/	9
 	hands={name="Regal Gauntlets",priority=500},								-- 10
 	legs={name="Carmine Cuisses +1",priority=50},								-- 20
 	feet={name="Erilaz Greaves +3",priority=48},				    			--		/	11
-	neck=gear.sird_neck,    													-- 15				/	15
+	neck="Moonlight Necklace",    													-- 15				/	15
 	waist="Audumbla Sash",														-- 10	/	4
 	left_ear={name="Odnowa Earring +1",priority=500},							-- 			3
 	right_ear="Magnetic Earring",												-- 8
-	left_ring={name=gear.moon_ring,priority=500},								--		/	5
+	left_ring={name="Moonlight Ring",priority=500},								--		/	5
 	right_ring={name="Gelatinous Ring +1",priority=500},						--			7
 	--back=gear.sird_back,	
 	back=gear.tank_back,
@@ -103,13 +74,13 @@ sets.precast.JA['Valiance'] = set_combine(sets.Enmity,{body={name="Runeist Coat 
 sets.precast.JA['Pflug'] = set_combine(sets.Enmity,{feet={name="Runeist Boots +4",priority=74},})
 sets.precast.JA['Battuta'] = set_combine(sets.Enmity,{
 	head={name="Futhark Bandeau +4",priority=56}, 
-	legs=gear.jse_empy_legs,
-	feet={name=gear.run_tank_feet,priority=76}, 
+	legs="Eri. Leg Guards +3",
+	feet={name="Turms Leggings +1",priority=76}, 
 	back=gear.tank_back
 })
-sets.precast.JA['Liement'] = set_combine(sets.Enmity,{body="Futhark Coat +4",back={name=gear.dt_moon_back,priority=500},})
+sets.precast.JA['Liement'] = set_combine(sets.Enmity,{body="Futhark Coat +4",back={name="Moonlight Cape",priority=500},})
 sets.precast.JA['Gambit'] = set_combine(sets.Enmity,{hands={name="Runeist Mitons +4",priority=85},})
-sets.precast.JA['Rayke'] = set_combine(sets.Enmity,{feet="Futhark Boots +1"})
+sets.precast.JA['Rayke'] = set_combine(sets.Enmity,{feet="Futh. Boots +4"})
 sets.precast.JA['Elemental Sforzo'] = set_combine(sets.Enmity,{body={name="Futhark Coat +4",priority=119},})
 sets.precast.JA['Swordplay'] = set_combine(sets.Enmity,{hands={name="Futhark Mitons +4",priority=45},})
 sets.precast.JA['Embolden'] = set_combine(sets.Enmity,{})
@@ -127,14 +98,14 @@ sets.precast.JA['Lunge'] = {
 	waist={name="Plat. Mog. Belt",priority=500},
 	left_ear={name="Odnowa Earring +1",priority=500},
 	right_ear="Telos Earring",
-	left_ring={name=gear.moon_ring,priority=500},
+	left_ring={name="Moonlight Ring",priority=500},
 	right_ring={name="Gelatinous Ring +1",priority=500},
 	back=gear.tank_back,
 }
 sets.precast.JA['Swipe'] = sets.precast.JA['Lunge']
 
 -- Pulse sets, different stats for different rune modes, stat aligned.
-sets.precast.JA['Vivacious Pulse'] = {head={name=gear.jse_empy_head,priority=91}, neck="Incanter's Torque", legs={name="Rune. Trousers +4",priority=80},}
+sets.precast.JA['Vivacious Pulse'] = {head={name="Erilaz Galea +3",priority=91}, neck="Incanter's Torque", legs={name="Rune. Trousers +4",priority=80},}
 sets.precast.JA['Vivacious Pulse']['Ignis'] = set_combine(sets.precast.JA['Vivacious Pulse'], {})
 sets.precast.JA['Vivacious Pulse']['Gelus'] = set_combine(sets.precast.JA['Vivacious Pulse'], {})
 sets.precast.JA['Vivacious Pulse']['Flabra'] = set_combine(sets.precast.JA['Vivacious Pulse'], {})
@@ -163,7 +134,7 @@ sets.precast.JA['Tenebrae'] = set_combine(sets.Enmity, {})
 sets.precast.FC = {
 	ammo="Sapience Orb",																							-- 2
 	head={name="Runeist Bandeau +4",priority=109},																	-- 14
-	body=gear.jse_empy_body,																						-- 13
+	body="Erilaz Surcoat +3",																						-- 13
 	hands={name="Leyline Gloves",priority=25},																		-- 6-8
 	legs={name="Agwu's Slops",priority=45},																			-- 7
 	--legs="Sworn Brais"																								-- 8
@@ -242,11 +213,11 @@ sets.precast.WS.Tank = {
 	hands={name="Regal Gauntlets",priority=205},
 	legs={name="Nyame Flanchard",priority=114},
 	feet={name="Nyame Sollerets",priority=68},
-	neck={name=gear.run_jse_neck,priority=60},
-	waist=gear.dt_waist,
+	neck={name="Futhark Torque +2",priority=60},
+	waist="Flume Belt +1",
 	left_ear={name="Odnowa Earring +1",priority=500},
 	right_ear="Sherida Earring",
-	left_ring={name=gear.moon_ring,priority=500},
+	left_ring={name="Moonlight Ring",priority=500},
 	right_ring={name="Gelatinous Ring +1",priority=500},
 	back=gear.jse_wsd_back,
 }
@@ -270,14 +241,14 @@ sets.midcast.FastRecast.DT = sets.precast.FC
 
 -- Enhancing duration
 sets.midcast['Enhancing Magic'] = {
-	ammo=gear.dt_ammo,
-	head=gear.jse_empy_head,														-- 20%
+	ammo="Staunch Tathlum +1",
+	head="Erilaz Galea +3",														-- 20%
 	body={name="Runeist Coat +4",priority=218},
 	hands={name="Regal Gauntlets",priority=205},									-- 20%
 	legs={ name="Futhark Trousers +4",priority=107},								-- 30%
 	feet={name="Nyame Sollerets",priority=500},
 	neck="Incanter's Torque",
-	waist=gear.dt_waist,
+	waist="Flume Belt +1",
 	left_ear={name="Odnowa Earring +1",priority=500},
 	right_ear="Andoaa Earring",
 	left_ring="Murky Ring",
@@ -290,26 +261,26 @@ sets.midcast['Enhancing Magic'].DT = set_combine(sets.midcast['Enhancing Magic']
 -- 455 Enhancing
 -- 39% PDT/DT
 sets.midcast['Phalanx'] = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Futhark Bandeau +4",														-- Phalanx +7
-	body=gear.taeon_phalanx_body,													-- Phalanx +3
+	body="Sworn Platemail",													-- Phalanx +6 (R30)
 	hands={name="Regal Gauntlets",priority=205},									-- 20%
-	legs=gear.taeon_phalanx_legs,													-- Phalanx +3
-	feet=gear.taeon_phalanx_feet,													-- Phalanx +3
-	neck=gear.run_jse_neck,
-	waist=gear.dt_waist,
+	legs=gear.taeon_phalanx_legs,													-- Phalanx +5 alias (beats Sworn Brais +4)
+	feet=gear.taeon_phalanx_feet,													-- Phalanx +4 alias (Sworn Sabatons +5 if owned)
+	neck="Futhark Torque +2",
+	waist="Flume Belt +1",
 	left_ear={name="Odnowa Earring +1",priority=500},
 	right_ear="Andoaa Earring",
-	left_ring={name=gear.moon_ring,priority=500},
+	left_ring={name="Moonlight Ring",priority=500},
 	right_ring={name="Gelatinous Ring +1",priority=500},
-	back={name=gear.dt_moon_back,priority=500},
+	back={name="Moonlight Cape",priority=500},
 }
 
 sets.midcast['Phalanx'].DT = set_combine(sets.midcast['Phalanx'], {})
 
 -- 503 Skill
 sets.midcast['Temper'] = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head="Carmine Mask +1",																			-- 11
 	body={name="Nyame Mail",priority=136},
 	hands="Runeist Mitons +4",																		-- 19
@@ -321,7 +292,7 @@ sets.midcast['Temper'] = {
 	right_ear="Andoaa Earring",																		-- 5
 	left_ring="Murky Ring",
 	right_ring={name="Stikini Ring +1",priority=10},
-	back={name=gear.dt_moon_back,priority=500},
+	back={name="Moonlight Cape",priority=500},
 }
 sets.midcast['Temper'].SIRD = set_combine(sets.midcast['Temper'], {})
 sets.midcast['Temper'].DT = set_combine(sets.midcast['Temper'], {})
@@ -424,9 +395,9 @@ sets.idle = {
 	body={name="Runeist Coat +4",priority=218},																
 	hands={name="Regal Gauntlets",priority=205},																
 	legs={name="Nyame Flanchard",priority=114},												-- 		 	/ 9 DT	/
-	feet={name=gear.jse_empy_feet,priority=500},										--			/ 10 DT /													
-	neck={name=gear.run_jse_neck,priority=60},												-- 			/ 6 DT	/
-	waist=gear.dt_waist,																	-- 4 PDT 	/		/
+	feet={name="Erilaz Greaves +3",priority=500},										--			/ 10 DT /													
+	neck={name="Futhark Torque +2",priority=60},												-- 			/ 6 DT	/
+	waist="Flume Belt +1",																	-- 4 PDT 	/		/
 	left_ear={name="Odnowa Earring +1",priority=500},										--			/		/	2 MDT
 	right_ear={name="Etiolation Earring",priority=50},
 	left_ring="Murky Ring",
@@ -437,7 +408,7 @@ sets.idle = {
 sets.idle.Refresh = set_combine(sets.idle, {head="Rawhide Mask", legs="Rawhide Trousers", feet="Nyame Sollerets"})
 sets.idle.Weak = sets.idle
 
-sets.Kiting = {ammo=gear.dt_ammo, legs="Carmine Cuisses +1"}
+sets.Kiting = {ammo="Staunch Tathlum +1", legs="Carmine Cuisses +1"}
 
 sets.latent_refresh = {waist="Fucho-no-obi"}
 sets.DayIdle = {}
@@ -453,19 +424,19 @@ sets.TreasureHunter = set_combine(sets.TreasureHunter, {hands=gear.herculean_tre
 
 -- Set for Sleep/Stun/Petrify
 sets.defense.PDT = {
-	ammo=gear.dt_ammo,
+	ammo="Staunch Tathlum +1",
 	head={name="Nyame Helm",priority=91},
 	body="Nyame Mail",																	
 	hands={name="Nyame Gauntlets",priority=91},																
 	legs={name="Nyame Flanchard",priority=114},
 	feet="Nyame Sollerets",
-	neck={name=gear.run_jse_neck,priority=60},
-	waist=gear.dt_waist,
+	neck={name="Futhark Torque +2",priority=60},
+	waist="Flume Belt +1",
 	left_ear={name="Odnowa Earring +1",priority=500},
 	right_ear={name="Etiolation Earring",priority=50},
-	left_ring={name=gear.moon_ring,priority=500},
+	left_ring={name="Moonlight Ring",priority=500},
 	right_ring={name="Gelatinous Ring +1",priority=500},
-	back={name=gear.dt_moon_back,priority=500},
+	back={name="Moonlight Cape",priority=500},
 }
 	
 sets.defense.MEVA = sets.defense.PDT
@@ -510,7 +481,7 @@ sets.engaged.DTLite = {
 	waist="Ioskeha Belt +1",
 	left_ear={name="Odnowa Earring +1",priority=500},
 	right_ear="Sherida Earring",
-	left_ring={name=gear.moon_ring,priority=500},
+	left_ring={name="Moonlight Ring",priority=500},
 	right_ring={name="Gelatinous Ring +1",priority=500},
 	back=gear.jse_da_back,
 }
@@ -518,7 +489,7 @@ sets.engaged.DTLite = {
 -- Special ONGO set
 sets.engaged.Ongo = set_combine(sets.engaged.DTLite ,{
 	hands={name="Nyame Gauntlets",priority=500},
-	neck={name=gear.run_jse_neck,priority=60},
+	neck={name="Futhark Torque +2",priority=60},
 })
 
 --	PDT:	36
@@ -530,49 +501,49 @@ sets.engaged.Ongo = set_combine(sets.engaged.DTLite ,{
 --  3452 HP
 
 sets.engaged.Tank = {
-	ammo=gear.dt_ammo,																		-- 			/ 3 DT	/			
+	ammo="Staunch Tathlum +1",																		-- 			/ 3 DT	/			
 	head={name="Nyame Helm",priority=91},													-- 			/ 7 DT	/
 	body={name="Runeist Coat +4",priority=218},												--					
 	hands={name="Turms Mittens +1",priority=74},											--					
-	legs=gear.jse_empy_legs,																--   		/ 13 DT	/
-	feet={name=gear.jse_empy_feet,priority=76},												--			/ 11 DT /	
-	neck={name=gear.run_jse_neck,priority=60},												-- 			/ 6 DT	/
-	waist=gear.dt_waist,																	-- 4 PDT 	/		/
+	legs="Eri. Leg Guards +3",																--   		/ 13 DT	/
+	feet={name="Erilaz Greaves +3",priority=76},												--			/ 11 DT /	
+	neck={name="Futhark Torque +2",priority=60},												-- 			/ 6 DT	/
+	waist="Flume Belt +1",																	-- 4 PDT 	/		/
 	left_ear={name="Odnowa Earring +1",priority=500},										--			/ 3 DT	/	2 MDT
 	right_ear={name="Etiolation Earring",priority=50},
-	left_ring={name=gear.moon_ring,priority=500},											--			/ 5 DT  /
+	left_ring={name="Moonlight Ring",priority=500},											--			/ 5 DT  /
 	right_ring={name="Gelatinous Ring +1",priority=500},									-- 7  PDT	/		/	-1 MDT
 	back=gear.tank_back,																	-- 10 PDT	/		/
 }
 
 sets.engaged.MEVA = {
-	ammo=gear.dt_ammo,																		-- 			/ 3 DT	/			
+	ammo="Staunch Tathlum +1",																		-- 			/ 3 DT	/			
 	head={name="Nyame Helm",priority=91},													-- 			/ 7 DT	/
-	body=gear.jse_empy_body,
+	body="Erilaz Surcoat +3",
 	hands={name="Nyame Gauntlets",priority=91},												--			/ 7 DT  /		
-	legs=gear.jse_empy_legs,																--   		/ 13 DT	/
-	feet={name=gear.jse_empy_feet,priority=68},												--			/ 11 DT /		
-	neck={name=gear.run_jse_neck,priority=60},												-- 			/ 6 DT	/
+	legs="Eri. Leg Guards +3",																--   		/ 13 DT	/
+	feet={name="Erilaz Greaves +3",priority=68},												--			/ 11 DT /		
+	neck={name="Futhark Torque +2",priority=60},												-- 			/ 6 DT	/
 	waist="Carrier's Sash",																	-- 			/		/
 	left_ear={name="Odnowa Earring +1",priority=500},										--			/ 3 DT	/	2 MDT
 	right_ear={name="Etiolation Earring",priority=50},
-	left_ring={name=gear.moon_ring,priority=500},											--			/ 5 DT  /
+	left_ring={name="Moonlight Ring",priority=500},											--			/ 5 DT  /
 	right_ring={name="Gelatinous Ring +1",priority=500},									-- 7  PDT	/		/	-1 MDT
 	back=gear.tank_back,																	-- 10 PDT	/		/
 }
 
 sets.engaged.Parry = {
-	ammo=gear.dt_ammo,																		-- 			/ 3 DT	/			
+	ammo="Staunch Tathlum +1",																		-- 			/ 3 DT	/			
 	head={name="Nyame Helm",priority=91},													-- 			/ 7 DT	/
-	body=gear.jse_empy_body,
+	body="Erilaz Surcoat +3",
 	hands={name="Nyame Gauntlets",priority=91},												--			/ 7 DT  /		
-	legs=gear.jse_empy_legs,																--   		/ 13 DT	/
+	legs="Eri. Leg Guards +3",																--   		/ 13 DT	/
 	feet={name="Turms Leggings +1",priority=76},											--					
-	neck={name=gear.run_jse_neck,priority=60},												-- 			/ 6 DT	/
+	neck={name="Futhark Torque +2",priority=60},												-- 			/ 6 DT	/
 	waist="Carrier's Sash",																	-- 			/		/
 	left_ear={name="Odnowa Earring +1",priority=500},										--			/ 3 DT	/	2 MDT
 	right_ear={name="Etiolation Earring",priority=50},
-	left_ring={name=gear.moon_ring,priority=500},											--			/ 5 DT  /
+	left_ring={name="Moonlight Ring",priority=500},											--			/ 5 DT  /
 	right_ring={name="Gelatinous Ring +1",priority=500},									-- 7  PDT	/		/	-1 MDT
 	back=gear.tank_back,																	-- 10 PDT	/		/
 }
@@ -596,3 +567,23 @@ sets.latent_refresh_grip = {sub="Oneiros Grip"}
 sets.precast.Waltz = {ammo="Yamarang",head="Carmine Mask +1",neck="Unmoving Collar +1",ear2="Handler's Earring +1",ring1="Murky Ring",back="Moonlight Cape",waist="Chaac Belt",legs="Dashing Subligar"}  -- Sel uses: ear1="Enchntr. Earring +1", body=gear.herculean_waltz_body, hands=gear.herculean_waltz_hands, ring2="Valseur's Ring", feet=gear.herculean_waltz_feet
 sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Chanter's Shield",ammo="Impatiens",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Leyline Gloves",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Carmine Greaves +1"})  -- Sel uses: main="Malignance Sword", head="Rune. Bandeau +3", body="Runeist's Coat +3"
 sets.precast.JA.Warcry = set_combine(sets.Enmity, {})
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DTLite.Hoxne = set_combine(sets.engaged.DTLite, {})
+sets.engaged.Ongo.Hoxne = set_combine(sets.engaged.Ongo, {})
+sets.engaged.Tank.Hoxne = set_combine(sets.engaged.Tank, {})
+sets.engaged.MEVA.Hoxne = set_combine(sets.engaged.MEVA, {})
+sets.engaged.Parry.Hoxne = set_combine(sets.engaged.Parry, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Resolution.Hoxne = set_combine(sets.precast.WS.Resolution, {})
+sets.precast.WS.Dimidiation.Hoxne = set_combine(sets.precast.WS.Dimidiation, {})
+sets.precast.WS.Tank.Hoxne = set_combine(sets.precast.WS.Tank, {})
+sets.precast.WS.Resolution.Tank.Hoxne = set_combine(sets.precast.WS.Resolution.Tank, {})
+sets.precast.WS.Dimidiation.Tank.Hoxne = set_combine(sets.precast.WS.Dimidiation.Tank, {})

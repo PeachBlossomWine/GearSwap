@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 
 autows_list = {['Aegis']='Atonement',['Duban']='Atonement',['Srivatsa']='Atonement',['Excalibur']='Knights of Round',['Sakpata']='Savage Blade',['Naegling']='Savage Blade',}
 
@@ -101,7 +104,7 @@ sets.precast.JA['Chivalry'] = {
 	right_ear={name="Odnowa Earring +1", priority=110},
 	left_ring={name="Moonlight Ring", priority=110},
 	right_ring={name="Gelatinous Ring +1",priority=125},
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.precast.JA['Provoke'] = set_combine(sets.Enmity, {})
@@ -331,7 +334,7 @@ sets.midcast['Enhancing Magic'] = {
 	right_ear={name="Odnowa Earring +1",priority=500},														--		/	3
 	left_ring={name="Murky Ring",priority=5},															--		/	5
 	right_ring={name="Gelatinous Ring +1",priority=500},													-- 		/	7	/	
-	back=gear.dt_moon_back,	
+	back="Moonlight Cape",	
 }
 	
 sets.midcast['Enhancing Magic'].SIRD = set_combine(sets.midcast['Enhancing Magic'], {})
@@ -457,7 +460,7 @@ sets.defense.PDT = {
 	right_ear={name="Odnowa Earring +1", priority=110},
 	left_ring={name="Moonlight Ring", priority=110},
 	right_ring={name="Gelatinous Ring +1", priority=125},
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MEVA = sets.defense.PDT
@@ -559,3 +562,39 @@ sets.Self_Healing.DT = set_combine(sets.midcast.Cure, {sub="Sacro Bulwark",ammo=
 sets.midcast.FastRecast.DT = set_combine(sets.midcast.FastRecast, {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
 sets.precast.FC.DT = set_combine(sets.precast.FC, {main="Sakpata's Sword",ammo="Impatiens",neck="Voltsurge Torque",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
 sets.precast.WS.DT = set_combine(sets.precast.WS, {ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.Acc.Hoxne = set_combine(sets.engaged.Acc, {})
+sets.engaged.DW.Hoxne = set_combine(sets.engaged.DW, {})
+sets.engaged.Tank.Hoxne = set_combine(sets.engaged.Tank, {})
+sets.engaged.MDB.Hoxne = set_combine(sets.engaged.MDB, {})
+sets.engaged.DTLite.Hoxne = set_combine(sets.engaged.DTLite, {})
+sets.engaged.Reraise.Hoxne = set_combine(sets.engaged.Reraise, {})
+sets.engaged.DW.Acc.Hoxne = set_combine(sets.engaged.DW.Acc, {})
+sets.engaged.Acc.Reraise.Hoxne = set_combine(sets.engaged.Acc.Reraise, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS.Tank.Hoxne = set_combine(sets.precast.WS.Tank, {})
+sets.precast.WS.Requiescat.Hoxne = set_combine(sets.precast.WS.Requiescat, {})
+sets.precast.WS["Chant du Cygne"].Hoxne = set_combine(sets.precast.WS["Chant du Cygne"], {})
+sets.precast.WS["Savage Blade"].Hoxne = set_combine(sets.precast.WS["Savage Blade"], {})
+sets.precast.WS["Flat Blade"].Hoxne = set_combine(sets.precast.WS["Flat Blade"], {})
+sets.precast.WS["Sanguine Blade"].Hoxne = set_combine(sets.precast.WS["Sanguine Blade"], {})
+sets.precast.WS.Atonement.Hoxne = set_combine(sets.precast.WS.Atonement, {})
+sets.precast.WS["Knights of Round"].Hoxne = set_combine(sets.precast.WS["Knights of Round"], {})
+sets.precast.WS["Spirits Within"].Hoxne = set_combine(sets.precast.WS["Spirits Within"], {})
+sets.precast.WS.DT.Hoxne = set_combine(sets.precast.WS.DT, {})
+sets.precast.WS.Requiescat.Tank.Hoxne = set_combine(sets.precast.WS.Requiescat.Tank, {})
+sets.precast.WS["Chant du Cygne"].Tank.Hoxne = set_combine(sets.precast.WS["Chant du Cygne"].Tank, {})
+sets.precast.WS["Savage Blade"].Tank.Hoxne = set_combine(sets.precast.WS["Savage Blade"].Tank, {})
+sets.precast.WS["Flat Blade"].Tank.Hoxne = set_combine(sets.precast.WS["Flat Blade"].Tank, {})
+sets.precast.WS["Sanguine Blade"].Tank.Hoxne = set_combine(sets.precast.WS["Sanguine Blade"].Tank, {})
+sets.precast.WS["Knights of Round"].Tank.Hoxne = set_combine(sets.precast.WS["Knights of Round"].Tank, {})
+sets.precast.WS.Atonement.Tank.Hoxne = set_combine(sets.precast.WS.Atonement.Tank, {})
+sets.precast.WS["Spirits Within"].Tank.Hoxne = set_combine(sets.precast.WS["Spirits Within"].Tank, {})

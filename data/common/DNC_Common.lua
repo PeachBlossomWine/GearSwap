@@ -1,3 +1,6 @@
+-- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
+gear.ws_earring = hoxne_earring("Ishvara Earring")
+
 autows_list = {['Aeneas']='Rudra\'s Storm',['Terpsichore']='Pyrrhic Kleos',['Mpu']='Ruthless Stroke',['MpuCento']='Ruthless Stroke',['Twash']='Rudra\'s Storm',['TwashCento']='Rudra\'s Storm'} --['Karambit']='Asuran Fists'
 
 sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
@@ -8,14 +11,6 @@ elseif item_available("Maculele Earring +1") then
 	gear.empy_earring = "Maculele Earring +1"
 else
 	gear.empy_earring = "Telos Earring"
-end
-
-if item_available("Maculele Tiara +3") then
-	gear.jse_empy_head = "Maculele Tiara +3"
-elseif item_available("Maculele Tiara +2") then
-	gear.jse_empy_head = "Maculele Tiara +2"
-else
-	gear.jse_empy_head = "Maculele Tiara +1"
 end
 
 if item_available("Skd. Jambeaux +1") then
@@ -47,7 +42,7 @@ sets.precast.Waltz = {
 	body="Gleti's Cuirass",														-- 10
 	hands="Maxixi Bangles +4",
 	legs="Dashing Subligar",													-- 10
-	feet="Maxixi Toe Shoes +3",													-- 15
+	feet="Maxixi Toe Sh. +4",													-- 15
 	neck="Etoile Gorget +2",
 	waist="Flume Belt +1",
 	left_ear="Odnowa Earring +1",
@@ -62,7 +57,7 @@ sets.Self_Waltz = {} --body="Passion Jacket"
 -- Don't need any special gear for Healing Waltz.
 sets.precast.Waltz['Healing Waltz'] = {}
 sets.precast.Samba = {head="Maxixi Tiara +4", back=gear.jse_stp_back}
-sets.precast.Jig = {legs="Horos Tights +4", feet="Maxixi Toe Shoes +3"}
+sets.precast.Jig = {legs="Horos Tights +4", feet="Maxixi Toe Sh. +4"}
 
 sets.precast.Step = {
 	ammo="Yamarang",
@@ -126,7 +121,7 @@ sets.precast.Flourish3 = {}
 sets.precast.Flourish3['Striking Flourish'] = {}
 sets.precast.Flourish3['Climactic Flourish'] = {
 	ammo="Yamarang",
-	head=gear.jse_empy_head,
+	head="Maculele Tiara +3",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
@@ -165,7 +160,7 @@ sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {})
 -- Default set for any weaponskill that isn't any more specifically defined
 sets.precast.WS = {
 	ammo="Oshasha's Treatise",
-	head=gear.jse_empy_head,
+	head="Maculele Tiara +3",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
@@ -182,7 +177,7 @@ sets.precast.WS = {
 -- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.
 sets.precast.WS["Rudra's Storm"] = {
 	ammo="Oshasha's Treatise",
-	head=gear.jse_empy_head,
+	head="Maculele Tiara +3",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
@@ -199,7 +194,7 @@ sets.precast.WS["Rudra's Storm"] = {
 sets.precast.WS['Evisceration'] = set_combine(sets.precast.WS, {})
 sets.precast.WS['Pyrrhic Kleos'] = {
 	ammo="Oshasha's Treatise",
-	head=gear.jse_empy_head,
+	head="Maculele Tiara +3",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
@@ -215,7 +210,7 @@ sets.precast.WS['Pyrrhic Kleos'] = {
 
 sets.precast.WS['Ruthless Stroke'] = {
 	ammo="Oshasha's Treatise",
-	head=gear.jse_empy_head,
+	head="Maculele Tiara +3",
 	body="Nyame Mail",
 	hands="Nyame Gauntlets",
 	legs="Nyame Flanchard",
@@ -302,7 +297,7 @@ sets.defense.PDT = {
 	right_ear="Etiolation Earring",
 	left_ring="Murky Ring",
 	right_ring="Gelatinous Ring +1",
-	back=gear.dt_moon_back,
+	back="Moonlight Cape",
 }
 
 sets.defense.MDT = sets.defense.PDT
@@ -362,7 +357,7 @@ sets.engaged.Regain = {
 
 -- Buff sets: Gear that needs to be worn to actively enhance a current player buff.
 sets.buff['Saber Dance'] = {legs="Horos Tights +4"}
-sets.buff['Climactic Flourish'] = {head=gear.jse_empy_head} --ammo="Charis Feather", 
+sets.buff['Climactic Flourish'] = {head="Maculele Tiara +3"} --ammo="Charis Feather", 
 sets.buff.Doom = set_combine(sets.buff.Doom, {})
 
 
@@ -372,4 +367,24 @@ sets.buff.Doom = set_combine(sets.buff.Doom, {})
 -- variants start from your existing set. "Sel uses:" lists pieces/capes not matched to your gear.
 -- Adjust freely; an empty set {} does nothing.
 --------------------------------------
-sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Yamarang",neck="Loricate Torque +1",hands="Kurys Gloves",ring1="Murky Ring",back="Moonlight Cape",waist="Flume Belt +1",legs="Dashing Subligar"})  -- Sel uses: head="Wh. Rarab Cap +1", ear1="Brutal Earring", ear2="Sanare Earring", body="Dread Jupon", ring2="Dark Ring", feet="Ahosi Leggings"
+sets.precast.WS.Proc = set_combine(sets.engaged, {ammo="Yamarang",neck="Loricate Torque +1",hands="Nyame Gauntlets",ring1="Murky Ring",back="Moonlight Cape",waist="Flume Belt +1",legs="Nyame Flanchard"})  -- Sel uses: head="Wh. Rarab Cap +1", ear1="Brutal Earring", ear2="Sanare Earring", body="Dread Jupon", ring2="Dark Ring", feet="Ahosi Leggings"
+
+--------------------------------------------------------------------------------------------------
+-- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).
+-- They start as copies of the normal sets. Rework them: DA gear is wasted while the effect is up,
+-- and Triple/Quad Attack procs also avoid the 1,000 gil DA charge.
+--------------------------------------------------------------------------------------------------
+-- Engaged
+sets.engaged.Hoxne = set_combine(sets.engaged, {})
+sets.engaged.DT.Hoxne = set_combine(sets.engaged.DT, {})
+sets.engaged.Regain.Hoxne = set_combine(sets.engaged.Regain, {})
+-- Weaponskills
+sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {})
+sets.precast.WS["Rudra's Storm"].Hoxne = set_combine(sets.precast.WS["Rudra's Storm"], {})
+sets.precast.WS.Evisceration.Hoxne = set_combine(sets.precast.WS.Evisceration, {})
+sets.precast.WS["Pyrrhic Kleos"].Hoxne = set_combine(sets.precast.WS["Pyrrhic Kleos"], {})
+sets.precast.WS["Ruthless Stroke"].Hoxne = set_combine(sets.precast.WS["Ruthless Stroke"], {})
+sets.precast.WS.SubtleBlow.Hoxne = set_combine(sets.precast.WS.SubtleBlow, {})
+sets.precast.WS.Proc.Hoxne = set_combine(sets.precast.WS.Proc, {})
+sets.precast.WS["Ruthless Stroke"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Ruthless Stroke"].SubtleBlow, {})
+sets.precast.WS["Rudra's Storm"].SubtleBlow.Hoxne = set_combine(sets.precast.WS["Rudra's Storm"].SubtleBlow, {})
