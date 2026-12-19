@@ -1,6 +1,15 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
+
 --autows_list = {['Gastraphetes']='Trueflight',['Armageddon']='Wildfire',['Fomalhaut']='Last Stand',['Annihilator']='Last Stand',['Yoichinoyumi']='Namas Arrow',['FailNot']='Apex Arrow',['Naegling']='Savage Blade',['DualGastra']='Trueflight',['DualArma']='Wildfire',['DualFoma']='Last Stand',['DualAnni']='Last Stand',['DualYoichi']='Namas Arrow',['DualFailNot']='Apex Arrow',['DualSavage']='Savage Blade',}
 
 if item_available("Amini Earring +2") then
@@ -56,7 +65,7 @@ sets.precast.FC = {
 	hands="Leyline Gloves",
 	legs={ name="Rawhide Trousers", augments={'MP+50','"Fast Cast"+5','"Refresh"+1',}},
 	feet={ name="Carmine Greaves +1", augments={'HP+80','MP+80','Phys. dmg. taken -4',}},
-	neck="Baetyl Pendant",
+	neck=gear.fc_neck,
 	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",
 	right_ear="Etiolation Earring",

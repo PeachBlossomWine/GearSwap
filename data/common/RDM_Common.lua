@@ -1,6 +1,15 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
+
 autows_list = {['DualMurCea']='Savage Blade',['DualMurgleis']='Savage Blade',['DualCrocea']='Seraph Blade',['DualCroDay']='Seraph Blade',['DualSequence']='Savage Blade',['DualSavage']='Savage Blade',['DualEvis']='Evisceration',['DualClubs']='Black Halo',['Murgleis']='Savage Blade',['Crocea']='Seraph Blade',['Sequence']='Savage Blade',['Naegling']='Savage Blade',['Maxentius']='Black Halo',}
 
 --Burst
@@ -71,7 +80,7 @@ sets.precast.FC = {
 	hands="Leyline Gloves",																	-- 8
 	legs="Psycloth Lappas",																	-- 7
 	feet="Nyame Sollerets",
-	neck="Baetyl Pendant",  																-- 4
+	neck=gear.fc_neck,  																-- 4
 	waist="Embla Sash",																		-- 5
 	left_ear="Malignance Earring",															-- 4
 	right_ear=gear.empy_earring,															-- 8
@@ -579,7 +588,7 @@ sets.midcast['Absorb-TP'] = {
 	feet="Leth. Houseaux +3",
 	neck="Null Loop",
 	waist="Null Belt",
-	left_ear="Crep. Earring",
+	left_ear="Alabaster Earring",
 	right_ear=gear.empy_earring,
 	left_ring="Stikini Ring +1",
 	right_ring="Metamor. Ring +1",

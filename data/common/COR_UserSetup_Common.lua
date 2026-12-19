@@ -16,9 +16,20 @@ rangedautows = 'Leaden Salute'
 
 gear.RAbullet = "Chrono Bullet"
 gear.WSbullet = "Chrono Bullet"
-gear.MAbullet = "Orichalcum Bullet"
-gear.QDbullet = "Chrono Bullet" -- Single bullet here.
-gear.MACCbullet = "Animikii Bullet" -- Devastating
+-- Living Bullet comes with Death Penalty; without it, Orichalcum for magic WS and Animikii for Quick Draw.
+if item_available("Death Penalty") then
+	gear.MAbullet = "Living Bullet"
+	gear.QDbullet = "Living Bullet" -- Single bullet here.
+else
+	gear.MAbullet = "Orichalcum Bullet"
+	gear.QDbullet = "Animikii Bullet" -- Single bullet here.
+end
+-- Devastating Bullet comes with Armageddon; otherwise Animikii.
+if item_available("Armageddon") then
+	gear.MACCbullet = "Devastating Bullet"
+else
+	gear.MACCbullet = "Animikii Bullet"
+end
 options.ammo_warning_limit = 15
 
 -- Additional local binds

@@ -214,7 +214,8 @@ function update_job_states()
 	}
 	
 	if display.labels then
-		labels = set_combine(labels, display.labels)
+		-- PBW: plain merge. set_combine keeps only gear-slot keys, so it returned an empty table and every label was lost.
+		for k, v in pairs(display.labels) do labels[k] = v end
 	end
 
 	stateBox:clear()

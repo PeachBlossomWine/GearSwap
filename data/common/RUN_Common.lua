@@ -1,6 +1,15 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
+
 autows_list = {['Epeolatry']='Dimidiation',['Lionheart']='Resolution',['Lycurgos']='Upheaval',['Helheim']='Fimbulvetr',}
 
 if item_available("Erilaz Earring +2") then
@@ -14,7 +23,7 @@ end
 -- Weapons sets
 sets.weapons.Epeolatry = {main="Epeolatry", sub="Utu Grip"}
 sets.weapons.Lionheart = {main="Lionheart", sub="Utu Grip"}
-sets.weapons.Lycurgos = {main="Lycurgos", sub="Khonsu", ammo="Hoxne Ampulla"} -- Loss of 3% DT and 11 SIRD
+sets.weapons.Lycurgos = {main="Lycurgos", sub="Khonsu"} -- Loss of 3% DT and 11 SIRD
 sets.weapons.Helheim = {main="Helheim", sub="Utu Grip"}
 
 -- 50 DT/PDT
@@ -139,7 +148,7 @@ sets.precast.FC = {
 	legs={name="Agwu's Slops",priority=45},																			-- 7
 	--legs="Sworn Brais"																								-- 8
 	feet={name="Carmine Greaves +1",priority=95},																	-- 8
-	neck="Orunmila's Torque",																						-- 4
+	neck=gear.fc_neck,																						-- 4
 	waist={name="Plat. Mog. Belt",priority=500},
 	left_ear={name="Odnowa Earring +1",priority=500},																
 	right_ear={name="Tuisto Earring",priority=500},

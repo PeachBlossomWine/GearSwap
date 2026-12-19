@@ -612,3 +612,12 @@ function extra_user_setup()
 	hoxne_ampulla_label()
 	if state.DisplayMode.value then update_job_states() end
 end
+
+-- PBW AutoMovingMode hook (Sel-Include's prerender tick calls default_tick_moving when
+-- AutoMovingMode is on; nothing defined it, so auto-WS never fired while moving).
+-- Weapon skill while moving; check_ws still needs engaged, TP and melee range.
+-- Standing still is unchanged: the normal tick's default_tick handles it after the job's own checks.
+function default_tick_moving()
+	if moving and check_ws() then return true end
+	return false
+end

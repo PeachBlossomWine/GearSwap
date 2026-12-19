@@ -1,8 +1,17 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
 
-autows_list = {['DualSavage']='Savage Blade',['DualLeaden']='Leaden Salute',['DualLeadenRanged']='Leaden Salute',['DualWildfire']='Wildfire',['DualWildfireRanged']='Wildfire',['DualLastStand']='Last Stand',['DualLastStandRanged']='Last Stand',['DeathPenalty']='Leaden Salute',['Armageddon']='Wildfire',['Fomalhaut']='Last Stand',['Naegling']='Savage Blade',['Earp']="Terminus",['Aminon']='Savage Blade',['AeolianEdge']='Aeolian Edge',}
+
+autows_list = {['DualSavage']='Savage Blade',['DualLeaden']='Leaden Salute',['DualLeadenRanged']='Leaden Salute',['DualWildfire']='Wildfire',['DualWildfireRanged']='Wildfire',['DualLastStand']='Last Stand',['DualLastStandRanged']='Last Stand',['DeathPenalty']='Leaden Salute',['Armageddon']='Wildfire',['Fomalhaut']='Last Stand',['Naegling']='Savage Blade',['Earp']="Terminus",['Aminon']='Savage Blade',['AeolianEdge']='Aeolian Edge',['RostamComp']='Evisceration',}
 
 if item_available("Chas. Earring +2") then
 	gear.empy_earring = "Chas. Earring +2"
@@ -26,15 +35,21 @@ else
 	gear.arma_gun = "Fomalhaut"
 end
 
+if item_available("Death Penalty") then
+	gear.dp_gun = "Death Penalty"
+else
+	gear.dp_gun = "Fomalhaut"
+end
+
 sets.weapons.DualSavage = 				{main="Naegling",sub="Gleti's Knife",range="Anarchy +2",ammo="Bayeux Bullet"}
-sets.weapons.DualLeaden = 				{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range="Fomalhaut"}
-sets.weapons.DualLeadenRanged = 		{main=gear.cor_leaden_rostam,sub="Tauret",range="Fomalhaut"}
+sets.weapons.DualLeaden = 				{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range=gear.dp_gun}
+sets.weapons.DualLeadenRanged = 		{main=gear.cor_leaden_rostam,sub="Tauret",range=gear.dp_gun}
 sets.weapons.DualWildfire = 			{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range=gear.arma_gun}
 sets.weapons.DualWildfireRanged = 		{main=gear.cor_leaden_rostam,sub="Tauret",range=gear.arma_gun}
 sets.weapons.DualLastStand = 			{main=gear.cor_leaden_rostam,sub="Gleti's Knife",range="Fomalhaut"}
 sets.weapons.DualLastStandRanged = 		{main=gear.cor_leaden_rostam,sub="Kustawi +1",range="Fomalhaut"}
 sets.weapons.DualEarp = 				{main=gear.cor_leaden_rostam,sub="Kustawi +1",range="Earp"}
-sets.weapons.DeathPenalty = 			{main=gear.cor_leaden_rostam,sub="Nusku Shield",range="Fomalhaut"}
+sets.weapons.DeathPenalty = 			{main=gear.cor_leaden_rostam,sub="Nusku Shield",range=gear.dp_gun}
 sets.weapons.Armageddon =				{main=gear.cor_leaden_rostam,sub="Nusku Shield",range=gear.arma_gun}
 sets.weapons.Fomalhaut = 				{main=gear.cor_leaden_rostam,sub="Nusku Shield",range="Fomalhaut"}
 sets.weapons.Naegling = 				{main="Naegling",sub="Nusku Shield",range="Anarchy +2"}
@@ -111,14 +126,16 @@ sets.precast.Waltz['Healing Waltz'] = {}
 
 -- Fast cast sets for spells
 -- 78% FC
+-- TODO: Augmented herc legs is 6%
+-- TODO: Orunmila is 5%
 
 sets.precast.FC = {
 	head="Carmine Mask +1", 								-- 14
 	body="Adhemar Jacket +1",								-- 10
-	hands="Leyline Gloves",									-- 7
+	hands="Leyline Gloves",									-- 8
 	legs="Rawhide Trousers",								-- 5
 	feet="Carmine Greaves +1",								-- 8
-	neck="Voltsurge Torque",									-- 4
+	neck=gear.fc_neck,									-- 4
 	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",								-- 2
 	right_ear="Etiolation Earring",							-- 1

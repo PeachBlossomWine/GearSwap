@@ -8,6 +8,7 @@ state.IdleMode:options('Normal','Reraise')
 state.ExtraMeleeMode = M{['description']='Extra Melee Mode','None'}
 state.Passive = M{['description']='Passive Mode','None'}
 state.AutoTomahawkMode = M(false, 'AutoTomahawkMode')
+state.AutoBloodRageMode = M(false, 'AutoBloodRageMode')
 state.AutoTPReductionMode = M(false, 'Auto TP Reduction Mode')
 
 autows = "Upheaval"

@@ -75,6 +75,8 @@ function job_setup()
 	-- Whether a warning has been given for low ammo
 	
 	autows = 'Leaden Salute'
+	autowsone = 'Savage Blade' -- PBW: AutoSwitchWS pair (gs c autowsone/autowstwo, gs c set AutoSwitchWS true)
+	autowstwo = 'Spirits Within'
 	rangedautows = 'Last Stand'
 	autofood = 'Sublime Sushi'
 	ammostock = 98
@@ -122,6 +124,16 @@ function job_precast(spell, spellMap, eventArgs)
     if spell.action_type == 'Ranged Attack' or spell.name == 'Shadowbind' or (spell.type == 'WeaponSkill' and spell.skill == 'Marksmanship') then
         do_ammo_checks(spell, spellMap, eventArgs) -- Sel renamed do_bullet_checks
     end
+	-- PBW: alternate between autowsone and autowstwo, same as MNK/WAR
+	if spell.type == 'WeaponSkill' and not spell.interrupted and state.AutoSwitchWS.value then
+		if spell.name == autowstwo then
+			add_to_chat(123,'Swapping to original WS: ' ..autowsone)
+			windower.send_command('gs c autows '..autowsone)
+		else
+			add_to_chat(123,'Swapping to alternate WS: ' ..autowstwo)
+			windower.send_command('gs c autows '..autowstwo)
+		end
+	end
 end
 
 function job_post_midcast(spell, spellMap, eventArgs)

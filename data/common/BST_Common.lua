@@ -1,6 +1,15 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
+
 if item_available("Nukumi Earring +2") then
 	gear.empy_earring = "Nukumi Earring +2"
 elseif item_available("Nukumi Earring +1") then
@@ -65,7 +74,7 @@ sets.precast.FC = {
 	hands="Leyline Gloves",				-- 6
 	legs="Malignance Tights",
 	feet="Malignance Boots",
-	neck="Baetyl Pendant",				-- 4
+	neck=gear.fc_neck,				-- 4
 	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",			-- 2
 	right_ear="Etiolation Earring",		-- 1

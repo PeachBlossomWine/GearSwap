@@ -1,6 +1,15 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
+
 --------------------------------------
 -- Start defining the sets
 --------------------------------------
@@ -18,7 +27,7 @@ else
 	gear.empy_earring = "Thrud Earring"
 end
 
-autows_list = {['Caladbolg']='Torcleaver',['Liberator']='Insurgency',['Apocalypse']='Cross Reaper',['Anguta']='Shadow of Death',['Foenaria']='Origin',['Helheim']='Torcleaver',['Loxotic']='Judgment',['Lycurgos']='Armor Break',['Naegling']='Savage Blade'}
+autows_list = {['Caladbolg']='Torcleaver',['Liberator']='Insurgency',['Apocalypse']='Cross Reaper',['Anguta']='Shadow of Death',['Foenaria']='Origin',['Helheim']='Fimbulvetr',['Loxotic']='Judgment',['Lycurgos']='Armor Break',['Naegling']='Savage Blade'}
 
 -- Weapons sets
 sets.weapons.Caladbolg = {main="Caladbolg",sub="Utu Grip"}
@@ -61,7 +70,7 @@ sets.precast.FC = {
 	hands="Leyline Gloves",																			-- 7
 	legs=gear.odyssean_fc_legs,																		-- 6
 	feet=gear.odyssean_fc_feet,																		-- 11
-	neck="Baetyl Pendant",																			-- 4
+	neck=gear.fc_neck,																			-- 4
 	waist="Flume Belt +1",
 	left_ear="Loquac. Earring",																		-- 2
 	right_ear="Malignance Earring",																	-- 4

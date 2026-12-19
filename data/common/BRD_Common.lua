@@ -1,6 +1,15 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
+
 autows_list = {['None']="Rudra's Storm",['DualCarn']='Mordant Rime',['DualSavage']='Savage Blade',['DualAeneas']="Rudra's Storm",['MpuGandring']="Rudra's Storm",['Naegling']='Savage Blade',['Aeneas']="Rudra's Storm",['Carnwenhan']='Mordant Rime',['CarnAmmurapi']='Mordant Rime'}
 
 --Weapons
@@ -8,7 +17,7 @@ if item_available("Carnwenhan") then
 	gear.song_dagger = "Carnwenhan"
 	gear.town_dagger = "Carnwenhan"
 else
-	gear.song_dagger = "Kali" -- Kali
+	gear.song_dagger = "Crepuscular Knife"
 	gear.town_dagger = "Aeneas"
 end
 
@@ -42,12 +51,12 @@ end
 
 -- Weapons sets
 sets.weapons.Aeneas = {main="Aeneas",sub="Genmei Shield"}
-sets.weapons.Carnwenhan = {main="Crepuscular Knife",sub="Genmei Shield"}
-sets.weapons.CarnAmmurapi = {main="Crepuscular Knife",sub="Ammurapi Shield"}
+sets.weapons.Carnwenhan = {main=gear.song_dagger,sub="Genmei Shield"}
+sets.weapons.CarnAmmurapi = {main=gear.song_dagger,sub="Ammurapi Shield"}
 sets.weapons.Naegling = {main="Naegling",sub="Genmei Shield"}
 sets.weapons.MpuGandring = {main="Mpu Gandring",sub="Genmei Shield"}
 sets.weapons.DualAeneas = {main="Aeneas",sub="Crepuscular Knife"}
-sets.weapons.DualCarn = {main="Aeneas",sub="Crepuscular Knife"}
+sets.weapons.DualCarn = {main=gear.song_dagger,sub="Aeneas"}
 sets.weapons.DualSavage = {main="Naegling", sub="Crepuscular Knife"}
 sets.weapons.DualMpu = {main="Mpu Gandring", sub="Crepuscular Knife"}
 sets.weapons.Xoanon = {main="Xoanon", sub="Niobid Strap"}
@@ -62,7 +71,7 @@ sets.precast.FC = {
 	hands="Gende. Gages +1",																-- 7
 	legs="Aya. Cosciales +2",																-- 6
 	feet="Fili Cothurnes +3",																-- 10
-	neck="Voltsurge Torque",																	-- 4
+	neck=gear.fc_neck,																	-- 4
 	waist="Embla Sash",																		-- 5
 	left_ear="Loquacious Earring",															-- 2
 	right_ear="Etiolation Earring",															-- 1
@@ -679,7 +688,7 @@ sets.TPEat = {neck="Chrys. Torque"}
 sets.latent_refresh_grip = {sub="Oneiros Grip"}
 sets.buff.DTSublimation = {waist="Embla Sash"}
 sets.buff.Sublimation = {waist="Embla Sash"}
-sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",head="Bunzi's Hat",neck="Voltsurge Torque",ear2="Loquac. Earring",body="Inyanga Jubbah +2",hands="Leyline Gloves",ring1="Kishar Ring",ring2="Lebeche Ring",waist="Witful Belt",legs="Aya. Cosciales +2"})  -- Sel uses: main=gear.grioavolr_fc_staff, ear1="Enchntr. Earring +1", back=gear.magic_jse_back, feet="Bihu Slippers +1"
+sets.precast.FC.DT = set_combine(sets.precast.FC, {sub="Clerisy Strap +1",ammo="Impatiens",head="Bunzi's Hat",neck=gear.fc_neck,ear2="Loquac. Earring",body="Inyanga Jubbah +2",hands="Leyline Gloves",ring1="Kishar Ring",ring2="Lebeche Ring",waist="Witful Belt",legs="Aya. Cosciales +2"})  -- Sel uses: main=gear.grioavolr_fc_staff, ear1="Enchntr. Earring +1", back=gear.magic_jse_back, feet="Bihu Slippers +1"
 
 --------------------------------------------------------------------------------------------------
 -- Hoxne Ampulla subsets: used while the Ampulla's "Double Attack"+100% is up (see user-globals.lua).

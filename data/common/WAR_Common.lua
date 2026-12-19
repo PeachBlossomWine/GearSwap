@@ -304,7 +304,7 @@ sets.engaged.DT = {
 }
 
 sets.engaged.MEVA = {
-	ammo="Hoxne Ampulla",
+	ammo="Coiste Bodhar",
 	head="Sakpata's Helm",
 	body="Sakpata's Plate",
 	hands="Sakpata's Gauntlets",

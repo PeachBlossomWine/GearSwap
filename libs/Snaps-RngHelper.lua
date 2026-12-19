@@ -206,8 +206,15 @@ local function save_profile(name)
     settings:save('all')
 end
 
+-- Quick Draw has 2 charges on one shared recast: after one shot the recast reads one charge's
+-- recharge time while the second charge is still usable. The old check ('~= Quick Draw') never
+-- matched, because a queued shot is named after the shot ("Thunder Shot"). PBW
+local quickdraw_charge_secs = 50 -- one charge's recharge on this character (Mikheko: 50 s) PBW
+
 local function able_to_use_action()
-    if pending.action_type == 'Ability' and pending.english ~= 'Quick Draw' then
+    if pending.action_type == 'Ability' and res.job_abilities[pending.id] and res.job_abilities[pending.id].type == 'CorsairShot' then -- PBW
+        return windower.ffxi.get_ability_recasts()[res.job_abilities[pending.id].recast_id] <= quickdraw_charge_secs + latency -- PBW
+    elseif pending.action_type == 'Ability' and pending.english ~= 'Quick Draw' then
         return windower.ffxi.get_ability_recasts()[res.job_abilities[pending.id].recast_id] < latency
     elseif pending.action_type == 'Magic' then
         return windower.ffxi.get_spell_recasts()[res.spells[pending.id].recast_id] < spell_latency

@@ -197,11 +197,22 @@ function job_filtered_action(spell, eventArgs)
 end
 
 function job_precast(spell, spellMap, eventArgs)
+	if spell.english == 'Warcry' then warcry_cast_at = os.clock() end
 	if spell.type == 'WeaponSkill' and state.AutoBuffMode.value ~= 'Off' then
 		local abil_recasts = windower.ffxi.get_ability_recasts()
 		if player.tp < 2250 and not buffactive['Blood Rage'] and not buffactive['Warcry'] and abil_recasts[2] < latency then
 			eventArgs.cancel = true
 			windower.chat.input('/ja "Warcry" <me>')
+			windower.chat.input:schedule(1,'/ws "'..spell.english..'" '..spell.target.raw..'')
+			tickdelay = os.clock() + 1.25
+			return
+		-- Warcry first; while it's down with more than 90 s to go, Blood Rage instead (they overwrite each other).
+		-- Not within 10 s of a Warcry: the WS re-queued 1 s after Warcry ran before its buff showed, and
+		-- Blood Rage overwrote it (twice in the 19:36 Gigelorum kill)
+		elseif state.AutoBloodRageMode and state.AutoBloodRageMode.value and not buffactive['Blood Rage'] and not buffactive['Warcry']
+			and os.clock() - (warcry_cast_at or 0) > 10 and abil_recasts[2] > 90 and abil_recasts[11] < latency then
+			eventArgs.cancel = true
+			windower.chat.input('/ja "Blood Rage" <me>')
 			windower.chat.input:schedule(1,'/ws "'..spell.english..'" '..spell.target.raw..'')
 			tickdelay = os.clock() + 1.25
 			return

@@ -1,13 +1,30 @@
 -- WS earring: Hoxne Earring at Mastery Rank 7+, otherwise the fallback (hoxne_earring() is in user-globals.lua).
 gear.ws_earring = hoxne_earring("Ishvara Earring")
 
+-- Fast Cast neck: Orunmila's Torque, else Voltsurge Torque, else Baetyl Pendant.
+if item_available("Orunmila's Torque") then
+	gear.fc_neck = "Orunmila's Torque"
+elseif item_available("Voltsurge Torque") then
+	gear.fc_neck = "Voltsurge Torque"
+else
+	gear.fc_neck = "Baetyl Pendant"
+end
 
-autows_list = {['Aegis']='Atonement',['Duban']='Atonement',['Srivatsa']='Atonement',['Excalibur']='Knights of Round',['Sakpata']='Savage Blade',['Naegling']='Savage Blade',}
 
---sets.weapons.Ochain = {main="Excalibur", sub="Ochain"}
-sets.weapons.Aegis = {main="Excalibur", sub="Aegis"}
-sets.weapons.Duban = {main="Excalibur", sub="Duban"}
-sets.weapons.Srivatsa = {main="Excalibur", sub="Genesis Shield"}
+autows_list = {['Aegis']='Atonement',['Duban']='Atonement',['Crusher']='Shell Crusher',['Srivatsa']='Atonement',['Excalibur']='Knights of Round',['Sakpata']='Savage Blade',['Naegling']='Savage Blade',}
+
+-- Tank main: Burtgang if owned, otherwise Excalibur.
+if item_available("Burtgang") then
+	gear.pld_tank_main = "Burtgang"
+else
+	gear.pld_tank_main = "Excalibur"
+end
+
+--sets.weapons.Ochain = {main=gear.pld_tank_main, sub="Ochain"}
+sets.weapons.Aegis = {main=gear.pld_tank_main, sub="Aegis"}
+sets.weapons.Duban = {main=gear.pld_tank_main, sub="Duban"}
+sets.weapons.Crusher = {main="Malignance Pole", sub="Alber Strap"} -- Shell Crusher opener (gige)
+sets.weapons.Srivatsa = {main=gear.pld_tank_main, sub="Srivatsa"}
 sets.weapons.Excalibur = {main="Excalibur", sub="Aegis"}
 sets.weapons.ExcalDuban = {main="Excalibur", sub="Duban"}
 sets.weapons.Sakpata = {main="Sakpata's Sword",sub="Duban"}
@@ -185,12 +202,30 @@ sets.precast.WS['Chant du Cygne'] = set_combine(sets.precast.WS, {})
 sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {})
 sets.precast.WS['Flat Blade'] = set_combine(sets.precast.WS, {})
 sets.precast.WS['Sanguine Blade'] = set_combine(sets.precast.WS, {})
+-- Shell Crusher (gige opener on the Crusher weapon set): only the Defense Down matters, and it's a
+-- magic-accuracy check, so this is a magic accuracy set, not a damage set. Sworn where owned, else Nyame.
+sets.precast.WS['Shell Crusher'] = {
+	ammo="Pemphredo Tathlum",
+	head="Sworn Crown",
+	body="Sworn Platemail",
+	hands="Nyame Gauntlets",
+	legs="Sworn Brais",
+	feet="Nyame Sollerets",
+	neck="Null Loop",
+	waist="Null Belt",
+	left_ear="Alabaster Earring",
+	right_ear=gear.empy_earring,
+	left_ring="Metamor. Ring +1",
+	right_ring="Stikini Ring +1",
+	back="Null Shawl",
+}
 
 sets.precast.WS['Requiescat'].Tank = set_combine(sets.precast.WS.Tank, {})
 sets.precast.WS['Chant du Cygne'].Tank = set_combine(sets.precast.WS.Tank, {})
 sets.precast.WS['Savage Blade'].Tank = set_combine(sets.precast.WS.Tank, {})
 sets.precast.WS['Flat Blade'].Tank = set_combine(sets.precast.WS.Tank, {})
 sets.precast.WS['Sanguine Blade'].Tank = set_combine(sets.precast.WS.Tank, {})
+sets.precast.WS['Shell Crusher'].Tank = sets.precast.WS['Shell Crusher']
 
 sets.precast.WS['Atonement'] = {
 	ammo="Staunch Tathlum +1",
@@ -248,6 +283,15 @@ sets.midcast.FastRecast = sets.precast.FC
 	
 sets.midcast.Flash = set_combine(sets.Enmity, {})
 sets.midcast.Flash.SIRD = set_combine(sets.Enmity.SIRD, {})
+-- Kite (gige, Gigelorum): the PLD is barely hit, so no SIRD/DT pieces - every slot for Enmity+.
+-- Normal set swaps: feet Souveran Schuhs +1 (9) -> Chev. Sabatons +3 (15), ammo Staunch (0) -> Sapience Orb (2),
+-- ear Odnowa +1 (0) -> Trux Earring (5), ring Murky Ring -> Petrov Ring (4). Flume Belt stays (Kasiri Belt isn't PLD).
+sets.midcast.Flash.Kite = set_combine(sets.Enmity, {
+	ammo="Sapience Orb",
+	feet={name="Chev. Sabatons +3",priority=42},
+	right_ear="Trux Earring",
+	left_ring="Petrov Ring",
+})
 sets.midcast.Stun = set_combine(sets.Enmity, {})
 sets.midcast.Stun.SIRD = set_combine(sets.Enmity.SIRD, {})
 
@@ -560,7 +604,7 @@ sets.Enhancing_Received = {}
 sets.Phalanx_Received = set_combine(sets.midcast.Phalanx, {main="Sakpata's Sword",hands="Souv. Handsch. +1",legs="Sakpata's Cuisses",feet="Souveran Schuhs +1"})  -- Sel uses: back="Weard Mantle"
 sets.Self_Healing.DT = set_combine(sets.midcast.Cure, {sub="Sacro Bulwark",ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: main="Deacon Sword", head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
 sets.midcast.FastRecast.DT = set_combine(sets.midcast.FastRecast, {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
-sets.precast.FC.DT = set_combine(sets.precast.FC, {main="Sakpata's Sword",ammo="Impatiens",neck="Voltsurge Torque",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
+sets.precast.FC.DT = set_combine(sets.precast.FC, {main="Sakpata's Sword",ammo="Impatiens",neck=gear.fc_neck,ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
 sets.precast.WS.DT = set_combine(sets.precast.WS, {ammo="Staunch Tathlum +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",back="Moonlight Cape",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"})  -- Sel uses: head="Souv. Schaller +1", body="Rev. Surcoat +3", waist="Creed Baudrier"
 
 --------------------------------------------------------------------------------------------------

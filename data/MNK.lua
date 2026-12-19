@@ -82,6 +82,15 @@ function job_filtered_action(spell, eventArgs)
 	if spell.type == 'WeaponSkill' then
 		local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
 		if available_ws:contains(176) then
+			-- On the staff for Shell Crusher: switching weapons resets TP, so a WS that fires before
+			-- 1000 TP must not use up the swap back (12-10: Crusher failed "not enough TP" and the
+			-- switch back left him on Verethragna). Cancel it and let him build TP on the staff.
+			if (spell.english == "Tornado Kick" or spell.english == "Howling Fist" or spell.english == "Victory Smite")
+				and player.tp < 1000 then
+				cancel_spell()
+				eventArgs.cancel = true
+				return
+			end
             if spell.english == "Tornado Kick" then
 				windower.chat.input('/ws "Shell Crusher" '..spell.target.raw)
 				windower.send_command:schedule(1.2,'gs c set weapons Verethragna;')
